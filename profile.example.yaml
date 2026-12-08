@@ -1,0 +1,80 @@
+# Copy to profile.yaml (gitignored) and replace with your own facts, then run `pnpm db:seed`.
+#
+# Each fact is one self-contained statement Claude can cite when it scores a posting.
+# Keep them specific and true: Claude quotes them back as evidence.
+#
+# key:  stable id, lowercase with - _ or . (renaming a key creates a new fact)
+# kind: summary | role | skill | achievement | education | preference
+#
+# Preferences drive the location and pay sub-scores, so include where you will
+# work and what pay you need.
+
+facts:
+  - key: summary
+    kind: summary
+    content: >-
+      Full-stack software engineer with 8 years building B2B web products,
+      strongest in TypeScript, Node.js and Postgres.
+
+  - key: role-acme-senior-engineer
+    kind: role
+    content: >-
+      Senior Software Engineer at Acme Analytics (2021-2025): led a team of 4
+      building the customer-facing reporting product in TypeScript, React and Node.js.
+    metadata:
+      start: 2021-03
+      end: 2025-06
+
+  - key: role-bright-engineer
+    kind: role
+    content: >-
+      Software Engineer at Bright Payments (2017-2021): built billing and
+      invoicing APIs in Node.js and Postgres handling 2M invoices a month.
+
+  - key: skill-typescript-node
+    kind: skill
+    content: 8 years of production TypeScript and Node.js, including API design and performance work.
+
+  - key: skill-postgres
+    kind: skill
+    content: Designs Postgres schemas and tunes queries; ran zero-downtime migrations on a 2 TB database.
+
+  - key: skill-react
+    kind: skill
+    content: 5 years of React, including design-system work and accessibility fixes.
+
+  - key: skill-llm-apps
+    kind: skill
+    content: Built and shipped two internal tools on the Claude API (document extraction and support triage).
+
+  - key: achievement-reporting-latency
+    kind: achievement
+    content: Cut p95 report load time from 9s to 1.2s by redesigning the query layer and adding caching.
+
+  - key: education-bs-cs
+    kind: education
+    content: B.S. in Computer Science, University of Texas at Austin.
+
+  - key: pref-location
+    kind: preference
+    content: Based in Austin, TX (US Central time). Open to remote in the US or hybrid in Austin; will not relocate.
+
+  - key: pref-pay
+    kind: preference
+    content: Looking for at least $170,000 base salary for full-time roles, or $95/hour for contracts.
+
+  - key: pref-roles
+    kind: preference
+    content: Wants senior or staff full-stack or backend roles, or contracts of 3+ months. Not interested in people management.
+
+resume_versions:
+  - label: general-fullstack
+    file: resumes/general-fullstack.pdf
+    notes: Default one-page resume for full-stack roles.
+    default: true
+  - label: backend-platform
+    file: resumes/backend-platform.pdf
+    notes: Leads with APIs, Postgres and performance work.
+  - label: ai-products
+    file: resumes/ai-products.pdf
+    notes: Leads with LLM application work.

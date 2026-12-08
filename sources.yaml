@@ -1,0 +1,10 @@
+# Job boards to watch. Run `pnpm db:seed` after editing.
+#
+# Greenhouse: board_token is the slug in the company's board URL, for example
+# https://job-boards.greenhouse.io/<board_token>. The worker reads the public
+# Job Board API (boards-api.greenhouse.io), one request per board per run.
+
+sources:
+  - type: greenhouse
+    name: anthropic
+    board_token: anthropic

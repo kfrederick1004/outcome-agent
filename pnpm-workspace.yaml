@@ -1,0 +1,7 @@
+packages:
+  - db
+  - worker
+  - web
+
+allowBuilds:
+  esbuild: true

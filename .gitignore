@@ -36,3 +36,11 @@ coverage/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Personal data (this repo is public)
+profile.yaml
+resumes/
+
+# Next.js
+.next/
+next-env.d.ts
