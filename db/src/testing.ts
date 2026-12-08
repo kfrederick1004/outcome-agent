@@ -1,7 +1,8 @@
 import { PGlite } from "@electric-sql/pglite";
 import { drizzle } from "drizzle-orm/pglite";
 import { migrate } from "drizzle-orm/pglite/migrator";
-import { migrationsFolder, type Db } from "./client";
+import type { Db } from "./client";
+import { migrationsFolder } from "./migrations-folder";
 import * as schema from "./schema";
 
 /** In-memory Postgres (PGlite) with all migrations applied. For tests only. */

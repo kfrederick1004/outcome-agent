@@ -1,5 +1,6 @@
 import { migrate } from "drizzle-orm/node-postgres/migrator";
-import { createDb, migrationsFolder } from "./client";
+import { createDb } from "./client";
+import { migrationsFolder } from "./migrations-folder";
 
 const { db, close } = createDb();
 try {
