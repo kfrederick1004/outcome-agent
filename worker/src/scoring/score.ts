@@ -78,7 +78,12 @@ export async function scorePosting(args: {
       if (err instanceof Anthropic.APIError) {
         return { ok: false, error: `Anthropic API error${err.status ? ` ${err.status}` : ""}: ${err.message}`, usage };
       }
-      throw err;
+      // Anything else (no credentials configured, a bad request built locally) fails the same
+      // way for every posting, so stop rather than repeat it.
+      throw new ScoringAbortError(
+        `Could not call the Anthropic API: ${(err as Error).message}\n` +
+          "Set ANTHROPIC_API_KEY in .env, or run `ant auth login`.",
+      );
     }
     usage = addUsage(usage, usageCost(config.model, res.usage));
 

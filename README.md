@@ -26,6 +26,25 @@ The agent prepares and I decide. Every outbound action, whether an application o
 - **Database:** Postgres (profile, postings, matches, outreach, outcomes)
 - **AI:** Anthropic Claude API (fit scoring, outreach drafting)
 
+## Getting started
+
+Requires Node 22, pnpm and Docker.
+
+```bash
+pnpm install
+cp .env.example .env                    # add your ANTHROPIC_API_KEY
+cp profile.example.yaml profile.yaml    # replace with your own facts (gitignored)
+docker compose up -d                    # Postgres on localhost:5433
+pnpm db:migrate
+pnpm db:seed                            # loads profile.yaml and sources.yaml
+pnpm worker:run                         # fetch postings, score up to 25 new ones
+pnpm dev                                # Today page at http://localhost:3000
+```
+
+Job boards to watch are listed in `sources.yaml`. Scoring costs about $0.05 per posting with Claude Opus 5.5; `SCORING_MAX_PER_RUN` (default 25) caps each run, and `pnpm worker:run --no-score` ingests without calling Claude.
+
+Run the tests with `pnpm test`. They use recorded fixtures and an in-memory Postgres, so they need no Docker, network or API key.
+
 ## Roadmap
 
 1. **Foundation:** profile store, posting ingestion and fit scoring

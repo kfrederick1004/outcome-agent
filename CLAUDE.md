@@ -33,11 +33,17 @@ profile_facts, resume_versions, sources, postings, scores, outreach_drafts, appl
 
 ## Commands
 
-- `docker compose up -d`: start Postgres
+Use Node 22 (`nvm use`, see `.nvmrc`).
+
+- `docker compose up -d`: start Postgres (host port 5433)
 - `pnpm db:migrate`: run migrations
-- `pnpm worker:run`: run one full worker pass now
+- `pnpm db:generate`: generate a migration after changing `db/src/schema.ts`
+- `pnpm db:seed`: load `profile.yaml` and `sources.yaml` into the database
+- `pnpm worker:run`: run one full worker pass now (`--no-score` to ingest only, `--limit N` to cap scoring)
 - `pnpm dev`: run the review app
-- `pnpm test`: run tests
+- `pnpm test`: run tests (in-memory PGlite; no Docker or network needed)
+- `pnpm typecheck`: typecheck every package
+- `pnpm fixtures:record-claude`: replace the Claude test fixture with a real recorded response (one paid API call)
 
 Keep this list accurate as scripts change.
 

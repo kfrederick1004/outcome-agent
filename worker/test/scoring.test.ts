@@ -191,6 +191,11 @@ describe("scorePosting", () => {
     expect(result).toMatchObject({ ok: false, error: expect.stringMatching(/Anthropic API error 500/) });
   });
 
+  it("aborts the run when the client can't make a request at all (no credentials)", async () => {
+    const noCreds = new Anthropic.AnthropicError("Could not resolve authentication method.");
+    await expect(score(fakeCreate(noCreds))).rejects.toThrow(/Could not call the Anthropic API[\s\S]*ant auth login/);
+  });
+
   it("aborts the run on bad credentials", async () => {
     const authError = new Anthropic.AuthenticationError(401, { message: "invalid x-api-key" }, "invalid x-api-key", new Headers());
     await expect(score(fakeCreate(authError))).rejects.toBeInstanceOf(ScoringAbortError);
