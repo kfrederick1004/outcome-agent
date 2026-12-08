@@ -1,0 +1,57 @@
+# Outcome Agent
+
+An AI agent that runs my job and contract search with a human in the loop. It finds postings, scores fit against my profile with Claude, drafts outreach, and sends me a morning digest. I approve everything: it never sends email or submits applications on its own.
+
+## Architecture
+
+- **Worker** (`worker/`): TypeScript, runs once a day at 6 AM Central. Steps, in order:
+  1. **Ingest**: pull postings from sources (Greenhouse, Ashby and Lever public job-board APIs, HN Who's Hiring, RSS), normalize, de-duplicate by content hash.
+  2. **Score fit**: Claude scores each new posting against `profile_facts` with tool use. Output: overall score 0–100, sub-scores (skills, seniority, domain, location, pay), reasons that cite the posting line and the profile fact used.
+  3. **Draft outreach**: for scores of 75 and up, find a contact and draft a short email; pick the best resume version.
+  4. **Notify**: send one morning email digest of new matches.
+- **Review app** (`web/`): Next.js. Screens: Today, Match detail, Pipeline, Profile, Analytics, Sources and settings.
+- **Inbox watcher**: reads replies from Gmail, Claude classifies them (interview, question, rejection), updates `applications` and `events`.
+- **Database**: Postgres, one schema shared by worker and web via `db/`.
+
+## Stack
+
+TypeScript (strict), Node 22, Next.js (App Router), Postgres 16, Drizzle ORM and migrations, Zod for all external data, Anthropic TypeScript SDK (`@anthropic-ai/sdk`), Vitest. Local dev with Docker Compose. pnpm.
+
+## Data model
+
+profile_facts, resume_versions, sources, postings, scores, outreach_drafts, applications, events, runs. Every Claude call records model, input and output tokens and cost on its row or in `runs`.
+
+## Rules (never break these)
+
+- Never send an email. Outreach is saved as a Gmail **draft** only; I press Send.
+- Never submit an application. The app links to the posting; I click Apply.
+- Contacts come from the company's team page or the hiring team or job poster named on the posting. Do not scrape LinkedIn: at most, generate a LinkedIn search link for me to open.
+- Respect each source's terms and rate limits; use public APIs, not scraping, wherever one exists.
+- Secrets live in `.env` only (`ANTHROPIC_API_KEY`, `DATABASE_URL`, Gmail OAuth). Never commit them; keep `.env.example` current.
+- Validate every external payload (job APIs, Claude tool output) with Zod before it touches the database.
+- Claude prompts live in `worker/prompts/` as versioned files, and each score stores the prompt version that produced it.
+
+## Commands
+
+- `docker compose up -d`: start Postgres
+- `pnpm db:migrate`: run migrations
+- `pnpm worker:run`: run one full worker pass now
+- `pnpm dev`: run the review app
+- `pnpm test`: run tests
+
+Keep this list accurate as scripts change.
+
+## How to work in this repo
+
+- Build one milestone at a time; finish it with tests before starting the next.
+- Small commits with clear messages.
+- Write tests for parsing, de-duplication and scoring output validation. Use recorded fixtures, not live APIs, in tests.
+- When unsure about a product decision, ask me instead of guessing.
+
+## Milestones
+
+1. Profile store, one Greenhouse source, ingest + de-dupe, Claude fit scoring, results visible in a simple Today page.
+2. All job sources, threshold, morning email digest.
+3. Outreach drafts saved to Gmail, resume version selection, Match detail page.
+4. Inbox watcher, Pipeline page, Analytics (reply rate by resume version).
+5. Deploy (where it runs is still open: VPS with Docker Compose is the current plan).
