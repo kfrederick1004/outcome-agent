@@ -1,0 +1,108 @@
+{
+  "id": "msg_fixture_fullstack_01",
+  "type": "message",
+  "role": "assistant",
+  "model": "claude-opus-5-5",
+  "content": [
+    {
+      "type": "thinking",
+      "thinking": "",
+      "signature": "fixture-signature"
+    },
+    {
+      "type": "tool_use",
+      "id": "toolu_fixture_01",
+      "name": "record_fit_score",
+      "input": {
+        "overall": 58,
+        "sub_scores": {
+          "skills": 85,
+          "seniority": 80,
+          "domain": 70,
+          "location": 20,
+          "pay": 100
+        },
+        "reasons": [
+          {
+            "polarity": "strength",
+            "dimension": "skills",
+            "claim": "The role asks for depth in React and TypeScript, which matches eight years of TypeScript and five of React.",
+            "posting_quote": "Are technically proficient in modern frontend and backend development, with demonstrated depth in key languages and frameworks (ie. React, Typescript)",
+            "fact_keys": [
+              "skill-typescript-node",
+              "skill-react"
+            ]
+          },
+          {
+            "polarity": "strength",
+            "dimension": "seniority",
+            "claim": "The posting's six-year minimum is below the candidate's eight years, including a senior role leading a team.",
+            "posting_quote": "Have a minimum of 6 years of practical full-stack engineering experience",
+            "fact_keys": [
+              "summary",
+              "role-acme-senior-engineer"
+            ]
+          },
+          {
+            "polarity": "strength",
+            "dimension": "domain",
+            "claim": "The candidate led delivery of a customer-facing B2B reporting product end to end.",
+            "posting_quote": "Have led the design and delivery of complex, consumer or B2B user-facing products across the full stack",
+            "fact_keys": [
+              "role-acme-senior-engineer"
+            ]
+          },
+          {
+            "polarity": "gap",
+            "dimension": "location",
+            "claim": "The role needs office time in SF, NY or Seattle, and the candidate will not relocate from Austin.",
+            "posting_quote": "Location-based hybrid policy: Currently, we expect all staff to be in one of our offices at least 25% of the time.",
+            "fact_keys": [
+              "pref-location"
+            ]
+          },
+          {
+            "polarity": "strength",
+            "dimension": "pay",
+            "claim": "Listed pay is well above the candidate's $170,000 minimum.",
+            "posting_quote": "$320,000 — $320,000 USD",
+            "fact_keys": [
+              "pref-pay"
+            ]
+          },
+          {
+            "polarity": "gap",
+            "dimension": "domain",
+            "claim": "The profile shows no early-stage or zero-to-one product work.",
+            "posting_quote": "Have worked in early start-up or otherwise fast moving, rapidly evolving environments, and have ideally built products from 0 to 1",
+            "fact_keys": []
+          }
+        ],
+        "employment_type": "full_time",
+        "recommended_resume_label": "general-fullstack",
+        "summary": "Strong skills and seniority match for a well-paid full-stack role. The required office time in SF, NY or Seattle conflicts with staying in Austin."
+      },
+      "caller": {
+        "type": "direct"
+      }
+    }
+  ],
+  "stop_reason": "tool_use",
+  "stop_sequence": null,
+  "stop_details": null,
+  "container": null,
+  "context_management": null,
+  "usage": {
+    "input_tokens": 2914,
+    "output_tokens": 1187,
+    "cache_creation_input_tokens": 1302,
+    "cache_read_input_tokens": 0,
+    "cache_creation": null,
+    "server_tool_use": null,
+    "service_tier": "standard",
+    "inference_geo": null,
+    "iterations": null,
+    "fallback_credit": null,
+    "speed": null
+  }
+}
