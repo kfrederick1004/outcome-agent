@@ -17,11 +17,14 @@ import {
   type Db,
 } from "@outcome/db";
 import { createTestDb } from "@outcome/db/testing";
-import { eq } from "drizzle-orm";
+import { and, eq, like, notLike } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { runWorker, type WorkerOptions } from "../src/run";
 import { DEFAULT_SCORING_CONFIG, type CreateMessage } from "../src/scoring/score";
-import { fakeFetch, fixturePath, greenhouseFixture, readFixture } from "./helpers";
+import { fakeEmbedder, fakeFetch, fixturePath, greenhouseFixture, readFixture } from "./helpers";
+
+const claudeRows = (db: Db) => db.select().from(scores).where(notLike(scores.model, "local:%"));
+const localRows = (db: Db) => db.select().from(scores).where(like(scores.model, "local:%"));
 
 const recorded = () => readFixture<BetaMessage>("claude/fit-score-fullstack.json");
 
@@ -61,9 +64,12 @@ function fakeClaude(): CreateMessage & { calls: number } {
   return Object.defineProperty(fn, "calls", { get: () => state.calls }) as CreateMessage & { calls: number };
 }
 
-async function seedExample(db: Db) {
+function exampleProfile() {
   const profilePath = fixturePath("../profile.example.yaml");
-  const profile = parseYamlFile(profilePath, readFileSync(profilePath, "utf8"), ProfileFileSchema);
+  return parseYamlFile(profilePath, readFileSync(profilePath, "utf8"), ProfileFileSchema);
+}
+
+async function seedExample(db: Db, profile = exampleProfile()) {
   const src = SourcesFileSchema.parse({ sources: [{ type: "greenhouse", name: "anthropic", board_token: "anthropic" }] });
   await seed(db, profile, src);
 }
@@ -79,6 +85,7 @@ describe("runWorker", () => {
     options = (overrides = {}) => ({
       db,
       fetchFn: fakeFetch(greenhouseFixture()),
+      embedder: fakeEmbedder(),
       createMessage: fakeClaude(),
       scoring: DEFAULT_SCORING_CONFIG,
       concurrency: 3,
@@ -88,14 +95,19 @@ describe("runWorker", () => {
   });
   afterEach(() => close());
 
-  it("ingests, scores every new non-duplicate posting, and records usage and cost", async () => {
+  it("ingests, ranks and scores every new non-duplicate posting, and records usage and cost", async () => {
     const result = await runWorker(options());
 
     expect(result.status).toBe("succeeded");
     expect(result.stats.sources.anthropic).toMatchObject({ fetched: 7, new: 7, duplicates: 1, invalid: 0 });
+    expect(result.stats.ranking).toMatchObject({ version: "ranker.v1", model: "local:fake-hash-embedder", ranked: 6, failed: [] });
     expect(result.stats.scoring).toMatchObject({ candidates: 6, attempted: 6, scored: 6, failed: [], remaining: 0 });
 
-    const rows = await db.select().from(scores);
+    const ranks = await localRows(db);
+    expect(ranks).toHaveLength(6);
+    for (const r of ranks) expect(r).toMatchObject({ promptVersion: "ranker.v1", costUsd: 0, inputTokens: 0 });
+
+    const rows = await claudeRows(db);
     expect(rows).toHaveLength(6);
     for (const row of rows) {
       expect(row).toMatchObject({ runId: result.runId, promptVersion: "fit-score.v1", model: "claude-opus-5-5" });
@@ -117,35 +129,63 @@ describe("runWorker", () => {
       .select({ resumeId: scores.recommendedResumeVersionId, overall: scores.overall })
       .from(scores)
       .innerJoin(postings, eq(scores.postingId, postings.id))
-      .where(eq(postings.externalId, "5174743008"));
+      .where(and(eq(postings.externalId, "5174743008"), notLike(scores.model, "local:%")));
     const [general] = await db.select().from(resumeVersions).where(eq(resumeVersions.label, "general-fullstack"));
     expect(fullStack!.resumeId).toBe(general!.id);
     expect(result.stats.scoring).toMatchObject({ unknownResumeLabels: ["not-a-real-resume"] });
   });
 
-  it("does not rescore on the next run", async () => {
+  it("does not re-rank or rescore on the next run", async () => {
     await runWorker(options());
     const claude = fakeClaude();
     const second = await runWorker(options({ createMessage: claude }));
 
     expect(second.status).toBe("succeeded");
+    expect(second.stats.ranking).toMatchObject({ candidates: 0, ranked: 0 });
     expect(second.stats.scoring).toMatchObject({ candidates: 0, scored: 0 });
     expect(second.stats.sources.anthropic).toMatchObject({ new: 0, unchanged: 7 });
     expect(claude.calls).toBe(0);
-    expect(await db.select().from(scores)).toHaveLength(6);
+    expect(await db.select().from(scores)).toHaveLength(12);
   });
 
-  it("scores at most maxToScore postings and leaves the rest for later", async () => {
+  it("re-ranks everything for free after the profile changes, without calling Claude again", async () => {
+    await runWorker(options());
+    const profile = exampleProfile();
+    await seedExample(db, { ...profile, preferences: { ...profile.preferences!, remote: false } });
+    const claude = fakeClaude();
+    const second = await runWorker(options({ createMessage: claude }));
+    expect(second.stats.ranking).toMatchObject({ candidates: 6, ranked: 6 });
+    expect(claude.calls).toBe(0);
+    expect(await localRows(db)).toHaveLength(12);
+  });
+
+  it("has Claude score the best-ranked postings first, at most maxToScore, and leaves the rest for later", async () => {
     const result = await runWorker(options({ maxToScore: 2 }));
     expect(result.stats.scoring).toMatchObject({ candidates: 6, scored: 2, remaining: 4 });
+
+    const ranks = (await localRows(db)).sort((a, b) => b.overall - a.overall);
+    const scoredIds = (await claudeRows(db)).map((r) => r.postingId).sort();
+    expect(scoredIds).toEqual(ranks.slice(0, 2).map((r) => r.postingId).sort());
+
     const next = await runWorker(options({ maxToScore: 25 }));
     expect(next.stats.scoring).toMatchObject({ candidates: 4, scored: 4, remaining: 0 });
   });
 
-  it("ingests only when scoring is off", async () => {
-    const result = await runWorker(options({ createMessage: undefined }));
+  it("ranks for free and makes no Claude calls when Claude is off", async () => {
+    const claude = fakeClaude();
+    const result = await runWorker(options({ createMessage: claude, maxToScore: 0 }));
     expect(result.status).toBe("succeeded");
-    expect(result.stats.scoring).toEqual({ skipped: "scoring disabled" });
+    expect(result.stats.ranking).toMatchObject({ ranked: 6 });
+    expect(result.stats.scoring).toMatchObject({ skipped: expect.stringMatching(/Claude scoring off/) });
+    expect(claude.calls).toBe(0);
+    expect(result.usage.costUsd).toBe(0);
+    expect(await claudeRows(db)).toHaveLength(0);
+  });
+
+  it("ingests only when ranking is off", async () => {
+    const result = await runWorker(options({ embedder: undefined, createMessage: undefined }));
+    expect(result.status).toBe("succeeded");
+    expect(result.stats.ranking).toEqual({ skipped: "ranking disabled" });
     expect(await db.select().from(postings)).toHaveLength(7);
     expect(await db.select().from(scores)).toHaveLength(0);
   });
@@ -195,10 +235,11 @@ describe("listTodayPostings", () => {
     await runWorker({
       db,
       fetchFn: fakeFetch(greenhouseFixture()),
+      embedder: fakeEmbedder(),
       createMessage: fakeClaude(),
       scoring: DEFAULT_SCORING_CONFIG,
       concurrency: 2,
-      maxToScore: 25,
+      maxToScore: 3,
     });
   });
   afterEach(() => close());
@@ -206,11 +247,13 @@ describe("listTodayPostings", () => {
   it("lists scored postings best first, with the locations of their duplicates", async () => {
     const items = await listTodayPostings(db);
     expect(items).toHaveLength(6);
+    // Claude's score wins where there is one; the rest show their local rank.
+    expect(items.filter((i) => i.score.model.startsWith("local:"))).toHaveLength(3);
     const overall = items.map((i) => i.score.overall);
     expect(overall).toEqual([...overall].sort((a, b) => b - a));
 
     const fullStack = items.find((i) => i.title === "Senior Software Engineer, Full-stack")!;
-    expect(fullStack.recommendedResume).toBe("general-fullstack");
+    expect(fullStack.recommendedResume).toBeTruthy();
     expect(fullStack.score.reasons.length).toBeGreaterThan(0);
 
     const economist = items.find((i) => i.title.startsWith("Regional Research Economist"))!;

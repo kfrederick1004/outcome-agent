@@ -1,6 +1,6 @@
 import { and, desc, eq, gte, inArray, isNotNull } from "drizzle-orm";
 import type { Db } from "./client";
-import { postings, resumeVersions, scores } from "./schema";
+import { LOCAL_MODEL_PREFIX, postings, resumeVersions, scores } from "./schema";
 
 export type TodayItem = {
   postingId: number;
@@ -17,7 +17,8 @@ export type TodayItem = {
 
 /**
  * Scored, non-duplicate postings, best first. By default only postings first seen in the
- * last 24 hours; pass `all: true` for everything. Uses the newest score per posting.
+ * last 24 hours; pass `all: true` for everything. Uses the newest Claude score per posting,
+ * or the newest local rank when Claude hasn't scored it.
  */
 export async function listTodayPostings(
   db: Db,
@@ -32,8 +33,13 @@ export async function listTodayPostings(
     .where(opts.all ? undefined : gte(postings.firstSeenAt, since))
     .orderBy(desc(scores.createdAt));
 
+  const isLocal = (r: (typeof rows)[number]) => r.score.model.startsWith(LOCAL_MODEL_PREFIX);
   const latest = new Map<number, (typeof rows)[number]>();
-  for (const row of rows) if (!latest.has(row.posting.id)) latest.set(row.posting.id, row);
+  for (const row of rows) {
+    const current = latest.get(row.posting.id);
+    // Rows are newest first, so the first row wins unless a Claude score turns up after a local one.
+    if (!current || (isLocal(current) && !isLocal(row))) latest.set(row.posting.id, row);
+  }
 
   const ids = [...latest.keys()];
   const dupes = ids.length

@@ -5,7 +5,8 @@ const EnvSchema = z.object({
   SCORING_MODEL: z.string().min(1).default(DEFAULT_SCORING_CONFIG.model),
   SCORING_EFFORT: z.enum(["low", "medium", "high", "xhigh", "max"]).default(DEFAULT_SCORING_CONFIG.effort),
   SCORING_CONCURRENCY: z.coerce.number().int().min(1).max(10).default(3),
-  SCORING_MAX_PER_RUN: z.coerce.number().int().min(0).default(25),
+  // 0 = Claude off: postings are only ranked locally, for free.
+  SCORING_MAX_PER_RUN: z.coerce.number().int().min(0).default(0),
 });
 
 export type WorkerConfig = { scoring: ScoringConfig; concurrency: number; maxToScore: number };

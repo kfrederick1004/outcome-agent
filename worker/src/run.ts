@@ -1,4 +1,7 @@
 import {
+  LOCAL_MODEL_PREFIX,
+  PREFERENCES_FACT_KEY,
+  PreferencesSchema,
   postings,
   profileFacts,
   resumeVersions,
@@ -8,8 +11,11 @@ import {
   type Db,
   type RunStatus,
 } from "@outcome/db";
-import { and, desc, eq, isNull, sql } from "drizzle-orm";
+import { and, desc, eq, isNull, notLike, sql } from "drizzle-orm";
+import { createHash } from "node:crypto";
 import { ingestPostings, type IngestStats } from "./ingest";
+import type { Embedder } from "./ranking/embedder";
+import { RANKER_VERSION, prepareRanker, rankPosting, type RankerProfile } from "./ranking/rank";
 import { addUsage, zeroUsage, type TokenUsage } from "./scoring/pricing";
 import { loadPrompt, profileHash, renderSystemPrompt, type ProfileForScoring } from "./scoring/prompt";
 import { ScoringAbortError, scorePosting, type CreateMessage, type ScoringConfig } from "./scoring/score";
@@ -19,11 +25,13 @@ import type { FetchFn } from "./sources/types";
 export type WorkerOptions = {
   db: Db;
   fetchFn?: FetchFn;
-  /** Omit to skip scoring (ingest only). */
+  /** Free local ranking of every new posting. Omit to skip ranking (and Claude, which ranks follow). */
+  embedder?: Embedder;
+  /** Claude scoring of the best-ranked postings. Omit, or set maxToScore to 0, to skip it. */
   createMessage?: CreateMessage;
   scoring: ScoringConfig;
   concurrency: number;
-  /** Most postings to score in one run, to bound cost. */
+  /** Most postings Claude scores in one run, to bound cost. */
   maxToScore: number;
   log?: (line: string) => void;
 };
@@ -31,6 +39,9 @@ export type WorkerOptions = {
 export type RunStats = {
   sources: Record<string, IngestStats & { invalid: number }>;
   sourceErrors: { source: string; error: string }[];
+  ranking:
+    | { skipped: string }
+    | { version: string; model: string; candidates: number; ranked: number; failed: { postingId: number; error: string }[] };
   scoring:
     | { skipped: string }
     | {
@@ -53,7 +64,12 @@ export async function runWorker(opts: WorkerOptions): Promise<RunResult> {
   const log = opts.log ?? (() => {});
   const [run] = await db.insert(runs).values({}).returning({ id: runs.id });
   const runId = run!.id;
-  const stats: RunStats = { sources: {}, sourceErrors: [], scoring: { skipped: "not started" } };
+  const stats: RunStats = {
+    sources: {},
+    sourceErrors: [],
+    ranking: { skipped: "not started" },
+    scoring: { skipped: "not started" },
+  };
   let usage = zeroUsage();
   let error: string | undefined;
 
@@ -77,9 +93,18 @@ export async function runWorker(opts: WorkerOptions): Promise<RunResult> {
       }
     }
 
-    // 2. Score
-    if (!opts.createMessage) {
-      stats.scoring = { skipped: "scoring disabled" };
+    // 2. Rank locally (free)
+    if (!opts.embedder) {
+      stats.ranking = { skipped: "ranking disabled" };
+    } else {
+      stats.ranking = await rankNewPostings(db, runId, opts.embedder, log);
+    }
+
+    // 3. Claude scores the best-ranked postings
+    if (!opts.createMessage || opts.maxToScore === 0) {
+      stats.scoring = { skipped: "Claude scoring off (set SCORING_MAX_PER_RUN above 0 to turn it on)" };
+    } else if (!opts.embedder) {
+      stats.scoring = { skipped: "Claude scoring needs local ranking to pick postings" };
     } else {
       const result = await scoreNewPostings(db, runId, opts, opts.createMessage, log);
       stats.scoring = result.stats;
@@ -104,23 +129,114 @@ function runStatus(stats: RunStats, error: string | undefined, opts: WorkerOptio
   if (error) return "failed";
   const anySourceOk = Object.keys(stats.sources).length > 0;
   if (stats.sourceErrors.length && !anySourceOk) return "failed";
-  const failedScores = "failed" in stats.scoring ? stats.scoring.failed.length : 0;
+  const failedScores =
+    ("failed" in stats.scoring ? stats.scoring.failed.length : 0) +
+    ("failed" in stats.ranking ? stats.ranking.failed.length : 0);
   const invalidJobs = Object.values(stats.sources).some((s) => s.invalid > 0);
-  const skippedForMissingProfile = "skipped" in stats.scoring && !!opts.createMessage;
+  const skippedForMissingProfile =
+    "skipped" in stats.ranking && stats.ranking.skipped === "no profile facts" && !!opts.embedder;
   return stats.sourceErrors.length || failedScores || invalidJobs || skippedForMissingProfile ? "partial" : "succeeded";
 }
 
-async function loadProfile(db: Db): Promise<ProfileForScoring & { resumeIds: Map<string, number> }> {
-  const facts = await db
-    .select({ key: profileFacts.key, kind: profileFacts.kind, content: profileFacts.content })
+type LoadedProfile = ProfileForScoring & RankerProfile & { resumeIds: Map<string, number> };
+
+async function loadProfile(db: Db): Promise<LoadedProfile> {
+  const rows = await db
+    .select({ key: profileFacts.key, kind: profileFacts.kind, content: profileFacts.content, metadata: profileFacts.metadata })
     .from(profileFacts)
     .orderBy(profileFacts.key);
   const resumes = await db.select().from(resumeVersions).orderBy(resumeVersions.label);
+  const prefRow = rows.find((r) => r.key === PREFERENCES_FACT_KEY);
+  const parsed = PreferencesSchema.safeParse(prefRow?.metadata ?? {});
   return {
-    facts,
+    facts: rows.map(({ key, kind, content }) => ({ key, kind, content })),
+    preferences: parsed.success ? parsed.data : PreferencesSchema.parse({}),
     resumes: resumes.map((r) => ({ label: r.label, notes: r.notes, isDefault: r.isDefault })),
     resumeIds: new Map(resumes.map((r) => [r.label, r.id])),
   };
+}
+
+/** Identifies a ranking: same profile, ranker version and model means no need to re-rank. */
+function rankerHash(profile: LoadedProfile, model: string): string {
+  return createHash("sha256").update(`${profileHash(profile)}|${RANKER_VERSION}|${model}`).digest("hex");
+}
+
+/**
+ * Ranks every non-duplicate posting that has no local rank for the current profile,
+ * so editing profile.yaml re-ranks everything on the next run. Free, so no cap.
+ */
+async function rankNewPostings(
+  db: Db,
+  runId: number,
+  embedder: Embedder,
+  log: (line: string) => void,
+): Promise<RunStats["ranking"]> {
+  const profile = await loadProfile(db);
+  if (profile.facts.length === 0) {
+    log("Ranking skipped: no profile facts. Copy profile.example.yaml to profile.yaml and run pnpm db:seed.");
+    return { skipped: "no profile facts" };
+  }
+  const model = `${LOCAL_MODEL_PREFIX}${embedder.model}`;
+  const hash = rankerHash(profile, embedder.model);
+
+  const live = and(isNull(postings.duplicateOfId), eq(sources.enabled, true));
+  const corpus = await db
+    .select({ text: postings.descriptionText })
+    .from(postings)
+    .innerJoin(sources, eq(postings.sourceId, sources.id))
+    .where(live);
+  const candidates = await db
+    .select({
+      id: postings.id,
+      title: postings.title,
+      company: postings.company,
+      location: postings.location,
+      descriptionText: postings.descriptionText,
+    })
+    .from(postings)
+    .innerJoin(sources, eq(postings.sourceId, sources.id))
+    .leftJoin(
+      scores,
+      and(eq(scores.postingId, postings.id), eq(scores.promptVersion, RANKER_VERSION), eq(scores.profileHash, hash)),
+    )
+    .where(and(live, isNull(scores.id)))
+    .orderBy(desc(postings.firstSeenAt), desc(postings.id));
+
+  const stats = { version: RANKER_VERSION, model, candidates: candidates.length, ranked: 0, failed: [] as { postingId: number; error: string }[] };
+  if (!candidates.length) return stats;
+  log(`Ranking ${candidates.length} postings locally with ${embedder.model} (${RANKER_VERSION})`);
+
+  const ctx = await prepareRanker(embedder, profile, corpus.map((c) => c.text));
+  const started = Date.now();
+  for (const posting of candidates) {
+    try {
+      const r = await rankPosting(ctx, posting);
+      await db
+        .insert(scores)
+        .values({
+          postingId: posting.id,
+          runId,
+          model,
+          promptVersion: RANKER_VERSION,
+          profileHash: hash,
+          overall: r.overall,
+          subScores: r.subScores,
+          reasons: r.reasons,
+          employmentType: r.employmentType,
+          recommendedResumeVersionId: r.recommendedResumeLabel ? (profile.resumeIds.get(r.recommendedResumeLabel) ?? null) : null,
+          summary: r.summary,
+          costUsd: 0,
+        })
+        .onConflictDoNothing();
+      stats.ranked++;
+    } catch (err) {
+      stats.failed.push({ postingId: posting.id, error: (err as Error).message });
+      log(`  ✗ ${posting.title}: ${(err as Error).message}`);
+    }
+    if (stats.ranked % 100 === 0 && stats.ranked) log(`  ${stats.ranked}/${candidates.length} ranked`);
+  }
+  log(`Ranked ${stats.ranked} postings in ${((Date.now() - started) / 1000).toFixed(1)}s`);
+  return stats;
 }
 
 async function scoreNewPostings(
@@ -141,7 +257,18 @@ async function scoreNewPostings(
   const hash = profileHash(profile);
   const factKeys = new Set(profile.facts.map((f) => f.key));
 
-  // "New" = never scored. Duplicates are skipped; their original carries the score.
+  // Postings Claude has never scored, best local rank first. Duplicates are skipped; their original carries the score.
+  const claudeScores = db
+    .select({ postingId: scores.postingId })
+    .from(scores)
+    .where(notLike(scores.model, `${LOCAL_MODEL_PREFIX}%`))
+    .as("claude_scores");
+  const rank = db
+    .select({ postingId: scores.postingId, overall: sql<number>`max(${scores.overall})`.as("rank_overall") })
+    .from(scores)
+    .where(and(eq(scores.promptVersion, RANKER_VERSION), eq(scores.profileHash, rankerHash(profile, opts.embedder!.model))))
+    .groupBy(scores.postingId)
+    .as("rank");
   const unscored = db
     .select({
       id: postings.id,
@@ -152,12 +279,13 @@ async function scoreNewPostings(
     })
     .from(postings)
     .innerJoin(sources, and(eq(postings.sourceId, sources.id), eq(sources.enabled, true)))
-    .leftJoin(scores, eq(scores.postingId, postings.id))
-    .where(and(isNull(postings.duplicateOfId), isNull(scores.id)));
+    .innerJoin(rank, eq(rank.postingId, postings.id))
+    .leftJoin(claudeScores, eq(claudeScores.postingId, postings.id))
+    .where(and(isNull(postings.duplicateOfId), isNull(claudeScores.postingId)));
   const [{ count }] = (await db.select({ count: sql<number>`count(*)::int` }).from(unscored.as("u"))) as [
     { count: number },
   ];
-  const batch = await unscored.orderBy(desc(postings.firstSeenAt), desc(postings.id)).limit(opts.maxToScore);
+  const batch = await unscored.orderBy(desc(rank.overall), desc(postings.firstSeenAt)).limit(opts.maxToScore);
 
   const stats = {
     promptVersion: prompt.version,
@@ -172,7 +300,7 @@ async function scoreNewPostings(
   };
   let usage = zeroUsage();
   let abort: string | undefined;
-  log(`Scoring ${batch.length} of ${count} unscored postings with ${opts.scoring.model} (${prompt.version})`);
+  log(`Claude scoring the top ${batch.length} of ${count} ranked postings with ${opts.scoring.model} (${prompt.version})`);
 
   await forEachConcurrent(batch, opts.concurrency, async (posting) => {
     if (abort) return;
