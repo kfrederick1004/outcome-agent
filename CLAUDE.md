@@ -6,9 +6,10 @@ An AI agent that runs my job and contract search with a human in the loop. It fi
 
 - **Worker** (`worker/`): TypeScript, runs once a day at 6 AM Central. Steps, in order:
   1. **Ingest**: pull postings from sources (Greenhouse, Ashby and Lever public job-board APIs, HN Who's Hiring, RSS), normalize, de-duplicate by content hash.
-  2. **Score fit**: Claude scores each new posting against `profile_facts` with tool use. Output: overall score 0–100, sub-scores (skills, seniority, domain, location, pay), reasons that cite the posting line and the profile fact used.
-  3. **Draft outreach**: for scores of 75 and up, find a contact and draft a short email; pick the best resume version.
-  4. **Notify**: send one morning email digest of new matches.
+  2. **Rank locally (free)**: `worker/src/ranking/` scores every new posting against `profile_facts` with no API calls: local embeddings (bge-small via Transformers.js) match requirement lines to profile facts, BM25 adds keyword overlap, and rules read seniority, location and pay against the `preferences:` section of profile.yaml. Same output shape as Claude's. Stored in `scores` with model `local:…` and prompt version `ranker.vN`; bump `RANKER_VERSION` when ranking logic changes.
+  3. **Score fit with Claude**: Claude scores the best-ranked postings (at most `SCORING_MAX_PER_RUN`, default 0 = off) against `profile_facts` with tool use. Output: overall score 0–100, sub-scores (skills, seniority, domain, location, pay), reasons that cite the posting line and the profile fact used.
+  4. **Draft outreach**: for scores of 75 and up, find a contact and draft a short email; pick the best resume version.
+  5. **Notify**: send one morning email digest of new matches.
 - **Review app** (`web/`): Next.js. Screens: Today, Match detail, Pipeline, Profile, Analytics, Sources and settings.
 - **Inbox watcher**: reads replies from Gmail, Claude classifies them (interview, question, rejection), updates `applications` and `events`.
 - **Database**: Postgres, one schema shared by worker and web via `db/`.
@@ -39,7 +40,7 @@ Use Node 22 (`nvm use`, see `.nvmrc`).
 - `pnpm db:migrate`: run migrations
 - `pnpm db:generate`: generate a migration after changing `db/src/schema.ts`
 - `pnpm db:seed`: load `profile.yaml` and `sources.yaml` into the database
-- `pnpm worker:run`: run one full worker pass now (`--no-score` to ingest only, `--limit N` to cap scoring)
+- `pnpm worker:run`: run one full worker pass now (`--no-score` to ingest only, `--no-claude` to rank without Claude, `--limit N` to have Claude score up to N)
 - `pnpm dev`: run the review app
 - `pnpm test`: run tests (in-memory PGlite; no Docker or network needed)
 - `pnpm typecheck`: typecheck every package

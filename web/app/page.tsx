@@ -1,4 +1,4 @@
-import { SUB_SCORE_KEYS, listTodayPostings, type TodayItem } from "@outcome/db";
+import { LOCAL_MODEL_PREFIX, SUB_SCORE_KEYS, listTodayPostings, type TodayItem } from "@outcome/db";
 import Link from "next/link";
 import { getDb } from "../lib/db";
 
@@ -13,14 +13,14 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
       <header>
         <h1>Today</h1>
         <span className="muted">
-          {items.length} scored {all ? "postings" : "in the last 24 hours"} ·{" "}
+          {items.length} ranked {all ? "postings" : "in the last 24 hours"} ·{" "}
           <Link href={all ? "/" : "/?all=1"}>{all ? "show last 24 hours" : "show all"}</Link>
         </span>
       </header>
       {items.length === 0 ? (
         <p className="muted">
-          No scored postings {all ? "yet" : "in the last 24 hours"}. Run <code>pnpm worker:run</code> to fetch and
-          score new postings.
+          No ranked postings {all ? "yet" : "in the last 24 hours"}. Run <code>pnpm worker:run</code> to fetch and
+          rank new postings.
         </p>
       ) : (
         items.map((item) => <Posting key={item.postingId} item={item} />)
@@ -31,6 +31,7 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
 
 function Posting({ item }: { item: TodayItem }) {
   const { score } = item;
+  const local = score.model.startsWith(LOCAL_MODEL_PREFIX);
   const strengths = score.reasons.filter((r) => r.polarity === "strength");
   const gaps = score.reasons.filter((r) => r.polarity === "gap");
   return (
@@ -39,7 +40,10 @@ function Posting({ item }: { item: TodayItem }) {
         {score.overall}
       </div>
       <div>
-        <h2>{item.title}</h2>
+        <h2>
+          {item.title}{" "}
+          <span className={local ? "badge local" : "badge claude"}>{local ? "ranked locally" : "scored by Claude"}</span>
+        </h2>
         <div className="muted">
           {item.company}
           {item.location ? ` · ${item.location}` : ""}
@@ -69,8 +73,8 @@ function Posting({ item }: { item: TodayItem }) {
           {item.recommendedResume && <span className="muted"> · use resume: {item.recommendedResume}</span>}
         </div>
         <div className="muted" style={{ fontSize: "0.8rem", marginTop: "0.35rem" }}>
-          {score.model} · {score.promptVersion}
-          {score.costUsd !== null ? ` · $${score.costUsd.toFixed(4)}` : ""}
+          {local ? score.model.slice(LOCAL_MODEL_PREFIX.length) : score.model} · {score.promptVersion}
+          {local ? " · free" : score.costUsd !== null ? ` · $${score.costUsd.toFixed(4)}` : ""}
           {score.rejectedReasons.length ? ` · ${score.rejectedReasons.length} reason(s) dropped for bad citations` : ""}
         </div>
       </div>

@@ -46,3 +46,14 @@ ul.reasons li { margin-bottom: 0.35rem; }
 .gap::marker { content: "−  "; color: var(--bad); font-weight: 700; }
 q { color: var(--muted); font-style: italic; }
 .apply { font-weight: 600; }
+.badge {
+  font-size: 0.7rem;
+  font-weight: 500;
+  padding: 0.1rem 0.45rem;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  vertical-align: middle;
+  white-space: nowrap;
+  color: var(--muted);
+}
+.badge.claude { border-color: color-mix(in srgb, #7c5cd6 50%, transparent); color: #7c5cd6; }
