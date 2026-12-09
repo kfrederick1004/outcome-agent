@@ -11,8 +11,17 @@
 #   lever       site:        the name in jobs.lever.co/<site>
 #   hn_whos_hiring           the newest monthly "Ask HN: Who is hiring?" thread, read through
 #                            Algolia's public HN API (two requests per run)
+#   remotive                 Remotive's public remote-jobs API (one request per run). Its terms
+#                            ask for at most a few requests a day, a link back to the Remotive
+#                            URL and credit to Remotive; postings keep both.
+#
+# We Work Remotely is not included: its site blocks automated readers and its terms
+# couldn't be checked.
 
 sources:
+  - type: remotive
+    name: remotive
+
   - type: hn_whos_hiring
     name: hn-whos-hiring
 

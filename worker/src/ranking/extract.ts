@@ -157,9 +157,16 @@ function amount(digits: string, k: string | undefined): number {
   return Number(digits.replace(/,/g, "")) * (k ? 1000 : 1);
 }
 
-/** First US-dollar pay figure in the posting. Non-USD amounts (£, €, "CAD") are ignored. */
+/** Lines a job board wrote from its own pay field ("Salary: …", "Compensation: …"). */
+const PAY_LABEL = /^(salary|compensation|pay|annual salary|base pay|pay range)\s*:/i;
+
+/**
+ * First US-dollar pay figure in the posting, preferring labelled pay lines over figures in
+ * the prose. Non-USD amounts (£, €, "CAD") are ignored.
+ */
 export function parsePay(lines: string[]): PayFinding | null {
-  for (const text of lines) {
+  const ordered = [...lines.filter((l) => PAY_LABEL.test(l)), ...lines.filter((l) => !PAY_LABEL.test(l))];
+  for (const text of ordered) {
     if (!text.includes("$") || /\b(CAD|AUD|SGD|NZD|HKD|MXN)\b|C\$|A\$/.test(text)) continue;
     const range = text.match(RANGE);
     const single = range ? null : text.match(SINGLE);

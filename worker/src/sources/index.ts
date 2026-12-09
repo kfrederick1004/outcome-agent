@@ -5,6 +5,7 @@ import { fetchGreenhouseBoard } from "./greenhouse";
 import { fetchHnWhosHiring } from "./hn";
 import type { SourceResult } from "./http";
 import { fetchLeverSite } from "./lever";
+import { fetchRemotive } from "./remotive";
 import type { FetchFn } from "./types";
 
 type SourceRow = typeof sources.$inferSelect;
@@ -35,6 +36,8 @@ export async function fetchSource(source: SourceRow, fetchFn?: FetchFn): Promise
     }
     case "hn_whos_hiring":
       return fetchHnWhosHiring({ fetchFn });
+    case "remotive":
+      return fetchRemotive({ fetchFn });
     default:
       throw new Error(`Unknown source type "${source.type satisfies never}"`);
   }

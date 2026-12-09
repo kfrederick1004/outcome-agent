@@ -5,6 +5,7 @@ import { SourceFetchError } from "../src/sources/http";
 import { fetchSource } from "../src/sources/index";
 import { leverSiteUrl, parseLeverSite } from "../src/sources/lever";
 import { parsePay } from "../src/ranking/extract";
+import { REMOTIVE_ATTRIBUTION, REMOTIVE_URL, parseRemotive } from "../src/sources/remotive";
 import { fakeFetch, readFixture } from "./helpers";
 
 const ashby = () => readFixture("ashby/linear-jobs.json");
@@ -113,5 +114,33 @@ describe("fetchSource", () => {
     await expect(fetchSource(row("lever", { site: "gone" }), fakeFetch({}, 404))).rejects.toThrow(
       'Lever site "gone" returned HTTP 404',
     );
+  });
+});
+
+describe("Remotive source", () => {
+  const remotive = () => readFixture("remotive/remote-jobs.json");
+
+  it("normalizes jobs as remote, with region, pay, type and attribution as quotable lines", () => {
+    const { postings, invalid } = parseRemotive(remotive());
+    expect(postings).toHaveLength(4);
+    expect(invalid).toHaveLength(1);
+    const [first] = postings;
+    expect(first).toMatchObject({
+      company: "VXI Global Solutions",
+      location: "Remote | USA",
+      url: expect.stringMatching(/^https:\/\/remotive\.com\//),
+    });
+    expect(first!.descriptionText).toContain("Employment type: Full-time");
+    expect(first!.descriptionText).toContain("Salary: $25k - $35k");
+    expect(parsePay(lines(first!.descriptionText))).toMatchObject({ kind: "annual", low: 25000, high: 35000 });
+    // Remotive's terms: link back and name Remotive as the source.
+    for (const p of postings) expect(p.descriptionText).toContain(REMOTIVE_ATTRIBUTION);
+  });
+
+  it("makes one request per run", async () => {
+    const f = fakeFetch(remotive());
+    const row = { id: 1, type: "remotive", name: "remotive", config: {}, enabled: true, lastFetchedAt: null, createdAt: new Date() };
+    await fetchSource(row as never, f);
+    expect(f.calls).toEqual([REMOTIVE_URL]);
   });
 });
