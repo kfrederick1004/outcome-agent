@@ -57,7 +57,7 @@ Keep this list accurate as scripts change.
 
 ## Milestones
 
-1. Profile store, one Greenhouse source, ingest + de-dupe, Claude fit scoring, results visible in a simple Today page.
+1. Profile store, one Greenhouse source, ingest + de-dupe, Claude fit scoring, results visible in a simple Today page. **Done**, plus free local ranking. Claude scoring is built and tested against a hand-written fixture; checking it against the live API (`pnpm fixtures:record-claude`, then a run with `SCORING_MAX_PER_RUN` above 0) is deferred until MVP, when Claude gets turned on.
 2. All job sources, threshold, morning email digest.
 3. Outreach drafts saved to Gmail, resume version selection, Match detail page.
 4. Inbox watcher, Pipeline page, Analytics (reply rate by resume version).
