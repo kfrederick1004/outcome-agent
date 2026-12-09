@@ -129,13 +129,18 @@ export function detectWorkplace(location: string | null, lines: string[]): Locat
   return { remote: false, hybrid: !!hybrid, evidence: hybrid ?? null };
 }
 
-/** Pref "Austin, TX" matches a posting location containing "austin". */
+/**
+ * Pref "Austin, TX" matches a posting location containing the whole word "austin".
+ * Whole words, so a stray "LA" can't match "Dallas" or "Atlanta".
+ */
 export function matchLocation(postingLocation: string | null, wanted: string[]): string | null {
   if (!postingLocation) return null;
   const where = postingLocation.toLowerCase();
   for (const w of wanted) {
     const city = w.split(",")[0]!.trim().toLowerCase();
-    if (city && where.includes(city)) return w;
+    if (city.length < 3) continue; // too short to be a city on its own
+    const escaped = city.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    if (new RegExp(`(^|[^a-z])${escaped}([^a-z]|$)`).test(where)) return w;
   }
   return null;
 }

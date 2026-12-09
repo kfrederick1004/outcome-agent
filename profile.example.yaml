@@ -12,7 +12,7 @@
 preferences:
   titles: [software engineer, full-stack engineer, backend engineer, platform engineer]
   seniority: [senior, staff]   # intern | junior | mid | senior | staff | principal | manager
-  locations: [Austin, TX]      # a posting in any of these is a match
+  locations: ["Austin, TX"]    # a posting in any of these is a match; quote each place
   remote: true                 # remote postings count as a location match
   min_base_pay_usd: 170000
   min_hourly_usd: 95

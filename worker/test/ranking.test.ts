@@ -147,6 +147,14 @@ describe("location and employment", () => {
     expect(matchLocation("San Francisco, CA", ["Austin, TX"])).toBeNull();
   });
 
+  it("matches whole words only, so an unquoted YAML list can't match by accident", () => {
+    // `[New Orleans, LA]` in YAML is two items: "New Orleans" and "LA".
+    expect(matchLocation("Dallas, TX", ["New Orleans", "LA"])).toBeNull();
+    expect(matchLocation("Atlanta, GA", ["New Orleans", "LA"])).toBeNull();
+    expect(matchLocation("New Orleans, LA (Hybrid)", ["New Orleans, LA"])).toBe("New Orleans, LA");
+    expect(matchLocation("Remote; Kansas City, MO", ["Kansas City, KS"])).toBe("Kansas City, KS");
+  });
+
   it("detects remote from the location or the text, but not 'not remote'", () => {
     expect(detectWorkplace("Remote - US", [])).toMatchObject({ remote: true });
     expect(detectWorkplace("Denver, CO", lines("Where\nThis role is remote within the US."))).toMatchObject({ remote: true });
