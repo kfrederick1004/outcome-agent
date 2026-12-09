@@ -1,26 +1,41 @@
-import { LOCAL_MODEL_PREFIX, SUB_SCORE_KEYS, listTodayPostings, type TodayItem } from "@outcome/db";
+import { LOCAL_MODEL_PREFIX, SUB_SCORE_KEYS, listTodayPostings, readMatchThreshold, type TodayItem } from "@outcome/db";
 import Link from "next/link";
 import { getDb } from "../lib/db";
 
 export const dynamic = "force-dynamic";
 
-export default async function TodayPage({ searchParams }: { searchParams: Promise<{ all?: string }> }) {
-  const all = (await searchParams).all === "1";
-  const items = await listTodayPostings(getDb(), { all });
+type Params = { all?: string; below?: string };
+
+function href(p: { all: boolean; below: boolean }) {
+  const q = new URLSearchParams();
+  if (p.all) q.set("all", "1");
+  if (p.below) q.set("below", "1");
+  return q.size ? `/?${q}` : "/";
+}
+
+export default async function TodayPage({ searchParams }: { searchParams: Promise<Params> }) {
+  const params = await searchParams;
+  const all = params.all === "1";
+  const below = params.below === "1";
+  const threshold = readMatchThreshold();
+  const items = await listTodayPostings(getDb(), { all, minScore: below ? undefined : threshold });
+  const what = below ? "ranked" : `matches (${threshold}+)`;
 
   return (
     <main>
       <header>
         <h1>Today</h1>
         <span className="muted">
-          {items.length} ranked {all ? "postings" : "in the last 24 hours"} ·{" "}
-          <Link href={all ? "/" : "/?all=1"}>{all ? "show last 24 hours" : "show all"}</Link>
+          {items.length} {what} {all ? "in total" : "in the last 24 hours"} ·{" "}
+          <Link href={href({ all: !all, below })}>{all ? "last 24 hours" : "all time"}</Link> ·{" "}
+          <Link href={href({ all, below: !below })}>{below ? `only ${threshold}+` : "include below threshold"}</Link>
         </span>
       </header>
       {items.length === 0 ? (
         <p className="muted">
-          No ranked postings {all ? "yet" : "in the last 24 hours"}. Run <code>pnpm worker:run</code> to fetch and
-          rank new postings.
+          No {below ? "ranked postings" : `matches at ${threshold} or above`} {all ? "yet" : "in the last 24 hours"}.
+          Run <code>pnpm worker:run</code> to fetch and rank new postings
+          {below ? "" : ", or include postings below the threshold"}.
         </p>
       ) : (
         items.map((item) => <Posting key={item.postingId} item={item} />)

@@ -1,5 +1,5 @@
 import { and, desc, eq, gte, inArray, isNotNull } from "drizzle-orm";
-import type { Db } from "./client";
+import { loadRootEnv, type Db } from "./client";
 import { LOCAL_MODEL_PREFIX, postings, resumeVersions, scores } from "./schema";
 
 export type TodayItem = {
@@ -15,14 +15,31 @@ export type TodayItem = {
   alsoPostedIn: string[];
 };
 
+export const DEFAULT_MATCH_THRESHOLD = 60;
+
+/** MATCH_THRESHOLD from the environment: the overall score a posting needs to count as a match. */
+export function readMatchThreshold(env?: NodeJS.ProcessEnv): number {
+  if (!env) {
+    loadRootEnv();
+    env = process.env;
+  }
+  const raw = env.MATCH_THRESHOLD?.trim();
+  if (!raw) return DEFAULT_MATCH_THRESHOLD;
+  const n = Number(raw);
+  if (!Number.isInteger(n) || n < 0 || n > 100) {
+    throw new Error(`MATCH_THRESHOLD must be a whole number from 0 to 100, not "${raw}"`);
+  }
+  return n;
+}
+
 /**
  * Scored, non-duplicate postings, best first. By default only postings first seen in the
- * last 24 hours; pass `all: true` for everything. Uses the newest Claude score per posting,
- * or the newest local rank when Claude hasn't scored it.
+ * last 24 hours; pass `all: true` for everything, and `minScore` to keep only matches.
+ * Uses the newest Claude score per posting, or the newest local rank when Claude hasn't scored it.
  */
 export async function listTodayPostings(
   db: Db,
-  opts: { all?: boolean; now?: Date } = {},
+  opts: { all?: boolean; now?: Date; minScore?: number } = {},
 ): Promise<TodayItem[]> {
   const since = new Date((opts.now ?? new Date()).getTime() - 24 * 60 * 60 * 1000);
   const rows = await db
@@ -63,5 +80,6 @@ export async function listTodayPostings(
         .filter((d) => d.of === posting.id && d.location)
         .map((d) => d.location as string),
     }))
+    .filter((item) => opts.minScore === undefined || item.score.overall >= opts.minScore)
     .sort((a, b) => b.score.overall - a.score.overall);
 }

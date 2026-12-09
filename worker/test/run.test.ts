@@ -8,6 +8,7 @@ import {
   ProfileFileSchema,
   SourcesFileSchema,
   listTodayPostings,
+  readMatchThreshold,
   parseYamlFile,
   postings,
   resumeVersions,
@@ -266,5 +267,24 @@ describe("listTodayPostings", () => {
     const tomorrow = new Date(Date.now() + 25 * 60 * 60 * 1000);
     expect(await listTodayPostings(db, { now: tomorrow })).toHaveLength(0);
     expect(await listTodayPostings(db, { now: tomorrow, all: true })).toHaveLength(6);
+  });
+
+  it("keeps only postings at or above minScore", async () => {
+    const all = await listTodayPostings(db);
+    const cut = all[2]!.score.overall;
+    const matches = await listTodayPostings(db, { minScore: cut });
+    expect(matches.length).toBeGreaterThanOrEqual(3);
+    expect(matches.every((m) => m.score.overall >= cut)).toBe(true);
+    expect(await listTodayPostings(db, { minScore: 101 })).toEqual([]);
+  });
+});
+
+describe("readMatchThreshold", () => {
+  it("defaults to 60 and rejects values outside 0–100", () => {
+    expect(readMatchThreshold({})).toBe(60);
+    expect(readMatchThreshold({ MATCH_THRESHOLD: "" })).toBe(60);
+    expect(readMatchThreshold({ MATCH_THRESHOLD: "72" })).toBe(72);
+    expect(() => readMatchThreshold({ MATCH_THRESHOLD: "120" })).toThrow(/0 to 100/);
+    expect(() => readMatchThreshold({ MATCH_THRESHOLD: "high" })).toThrow(/whole number/);
   });
 });
