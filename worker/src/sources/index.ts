@@ -1,19 +1,36 @@
 import type { sources } from "@outcome/db";
 import { z } from "zod";
+import { fetchAshbyBoard } from "./ashby";
 import { fetchGreenhouseBoard } from "./greenhouse";
-import type { FetchFn, NormalizedPosting } from "./types";
+import type { SourceResult } from "./http";
+import { fetchLeverSite } from "./lever";
+import type { FetchFn } from "./types";
 
 type SourceRow = typeof sources.$inferSelect;
 
-const GreenhouseConfig = z.object({ boardToken: z.string().min(1) });
+export type SourceFetch = SourceResult;
 
-export type SourceFetch = { postings: NormalizedPosting[]; invalid: { id: unknown; issues: string[] }[] };
+const common = { company: z.string().nullish() };
+const GreenhouseConfig = z.object({ boardToken: z.string().min(1), ...common });
+const AshbyConfig = z.object({ board: z.string().min(1), ...common });
+const LeverConfig = z.object({ site: z.string().min(1), ...common });
 
 export async function fetchSource(source: SourceRow, fetchFn?: FetchFn): Promise<SourceFetch> {
   switch (source.type) {
     case "greenhouse": {
-      const config = GreenhouseConfig.parse(source.config);
-      return fetchGreenhouseBoard(config.boardToken, { fetchFn, companyFallback: source.name });
+      const c = GreenhouseConfig.parse(source.config);
+      const result = await fetchGreenhouseBoard(c.boardToken, { fetchFn, companyFallback: c.company ?? source.name });
+      // A company name set in sources.yaml wins over the board's own.
+      if (c.company) for (const p of result.postings) p.company = c.company;
+      return result;
+    }
+    case "ashby": {
+      const c = AshbyConfig.parse(source.config);
+      return fetchAshbyBoard(c.board, { fetchFn, company: c.company ?? source.name });
+    }
+    case "lever": {
+      const c = LeverConfig.parse(source.config);
+      return fetchLeverSite(c.site, { fetchFn, company: c.company ?? source.name });
     }
     default:
       throw new Error(`Unknown source type "${source.type satisfies never}"`);

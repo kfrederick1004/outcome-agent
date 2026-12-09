@@ -87,17 +87,56 @@ export const ProfileFileSchema = z.strictObject({
 });
 export type ProfileFile = z.infer<typeof ProfileFileSchema>;
 
-export const SourcesFileSchema = z.strictObject({
-  sources: z.array(
-    z.strictObject({
-      type: z.enum(SOURCE_TYPES),
-      name: slug,
-      board_token: z.string().min(1),
-      enabled: z.boolean().default(true),
-    }),
-  ),
-});
+/** Fields every source has. */
+const sourceCommon = {
+  name: slug,
+  /** Company name shown on postings; defaults to the source name. */
+  company: z.string().trim().min(1).optional(),
+  /** Free-text note, such as approximate headcount ("~150"), for your own pruning. */
+  size: z.string().trim().min(1).optional(),
+  enabled: z.boolean().default(true),
+};
+
+export const SourceEntrySchema = z.discriminatedUnion("type", [
+  z.strictObject({ type: z.literal("greenhouse"), board_token: z.string().min(1), ...sourceCommon }),
+  z.strictObject({ type: z.literal("ashby"), board: z.string().min(1), ...sourceCommon }),
+  z.strictObject({ type: z.literal("lever"), site: z.string().min(1), ...sourceCommon }),
+]);
+export type SourceEntry = z.infer<typeof SourceEntrySchema>;
+
+export const SourcesFileSchema = z
+  .strictObject({ sources: z.array(SourceEntrySchema) })
+  .superRefine((file, ctx) => {
+    const seen = new Set<string>();
+    for (const s of file.sources) {
+      const id = `${s.type}/${s.name}`;
+      if (seen.has(id)) ctx.addIssue({ code: "custom", path: ["sources"], message: `duplicate source "${id}"` });
+      seen.add(id);
+    }
+  });
 export type SourcesFile = z.infer<typeof SourcesFileSchema>;
+
+/** The `sources.config` JSON the worker reads for each entry. Type-specific keys go in camelCase. */
+export function sourceConfig(s: SourceEntry): Record<string, unknown> {
+  const common = { company: s.company ?? null, size: s.size ?? null };
+  switch (s.type) {
+    case "greenhouse":
+      return { boardToken: s.board_token, ...common };
+    case "ashby":
+      return { board: s.board, ...common };
+    case "lever":
+      return { site: s.site, ...common };
+  }
+}
+
+// SOURCE_TYPES and the union above must list the same types.
+type _SameTypes = [SourceEntry["type"]] extends [(typeof SOURCE_TYPES)[number]]
+  ? [(typeof SOURCE_TYPES)[number]] extends [SourceEntry["type"]]
+    ? true
+    : never
+  : never;
+const _sameTypes: _SameTypes = true;
+void _sameTypes;
 
 export class FileValidationError extends Error {
   constructor(file: string, issues: string[]) {
