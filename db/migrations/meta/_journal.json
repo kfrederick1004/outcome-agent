@@ -15,6 +15,13 @@
       "when": 1796854133611,
       "tag": "0001_digests",
       "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796860029238,
+      "tag": "0002_discovery",
+      "breakpoints": true
     }
   ]
 }

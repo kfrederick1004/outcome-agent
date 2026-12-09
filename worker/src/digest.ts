@@ -1,5 +1,5 @@
-import { digests, listTodayPostings, type Db, type TodayItem } from "@outcome/db";
-import { eq } from "drizzle-orm";
+import { digests, listTodayPostings, sources, type Db, type TodayItem } from "@outcome/db";
+import { and, asc, desc, eq, gt } from "drizzle-orm";
 import type { SelfMailer } from "./gmail/gmail";
 
 /** Most matches in one email; the rest come the next morning, best first. */
@@ -18,6 +18,29 @@ export async function newMatches(db: Db, threshold: number): Promise<TodayItem[]
   return matches.filter((m) => !already.has(m.postingId));
 }
 
+/** Companies whose job boards YC discovery added since the last sent digest, oldest first. */
+export async function newBoards(db: Db): Promise<string[]> {
+  const [last] = await db
+    .select({ at: digests.createdAt })
+    .from(digests)
+    .where(eq(digests.status, "sent"))
+    .orderBy(desc(digests.createdAt))
+    .limit(1);
+  const rows = await db
+    .select({ name: sources.name, config: sources.config })
+    .from(sources)
+    .where(and(eq(sources.origin, "yc"), ...(last ? [gt(sources.createdAt, last.at)] : [])))
+    .orderBy(asc(sources.createdAt), asc(sources.id));
+  return rows.map((r) => (typeof r.config.company === "string" ? r.config.company : r.name));
+}
+
+/** "Acme, Beta and Gamma", or "Acme, Beta, … and 12 more". */
+export function listNames(names: string[], max = 12): string {
+  if (names.length <= 1) return names.join("");
+  if (names.length <= max) return `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
+  return `${names.slice(0, max).join(", ")} and ${names.length - max} more`;
+}
+
 const esc = (s: string) =>
   s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
@@ -33,6 +56,8 @@ export function renderDigest(opts: {
   total: number;
   threshold: number;
   problems?: string[];
+  /** Companies whose boards were added by YC discovery since the last digest. */
+  newBoards?: string[];
 }): DigestEmail {
   const { items, total, threshold } = opts;
   const problems = opts.problems ?? [];
@@ -52,8 +77,12 @@ export function renderDigest(opts: {
   const intro = top
     ? `${total} new posting${total === 1 ? "" : "s"} scored ${threshold} or higher since your last digest.`
     : `Nothing new scored ${threshold} or higher since your last digest. The run finished; there's nothing to review.`;
+  const boards = opts.newBoards ?? [];
   const footer = [
     more > 0 ? `${more} more will come in tomorrow's digest, best first.` : null,
+    boards.length
+      ? `Now watching ${boards.length} new startup job board${boards.length === 1 ? "" : "s"} found through YC: ${listNames(boards)}.`
+      : null,
     `Full list with reasons: ${TODAY_URL}`,
     "Nothing has been sent or applied for. Open a posting to apply.",
   ].filter(Boolean) as string[];
@@ -108,7 +137,13 @@ export async function sendDigest(
 ): Promise<DigestStats> {
   const all = await newMatches(db, opts.threshold);
   const items = all.slice(0, DIGEST_MAX_ITEMS);
-  const email = renderDigest({ items, total: all.length, threshold: opts.threshold, problems: opts.problems });
+  const email = renderDigest({
+    items,
+    total: all.length,
+    threshold: opts.threshold,
+    problems: opts.problems,
+    newBoards: await newBoards(db),
+  });
   const base = {
     runId: opts.runId,
     recipient: opts.mailer.address,

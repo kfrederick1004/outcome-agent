@@ -14,6 +14,7 @@ import {
 import { and, desc, eq, isNull, notLike, sql } from "drizzle-orm";
 import { createHash } from "node:crypto";
 import { sendDigest, type DigestStats } from "./digest";
+import { discoverYc, type DiscoveryConfig, type DiscoveryStats } from "./discovery/yc";
 import type { SelfMailer } from "./gmail/gmail";
 import { ingestPostings, type IngestStats } from "./ingest";
 import type { Embedder } from "./ranking/embedder";
@@ -23,6 +24,7 @@ import { loadPrompt, profileHash, renderSystemPrompt, type ProfileForScoring } f
 import { ScoringAbortError, scorePosting, type CreateMessage, type ScoringConfig } from "./scoring/score";
 import { fetchSource } from "./sources";
 import type { FetchFn } from "./sources/types";
+import { forEachConcurrent } from "./concurrency";
 
 export type WorkerOptions = {
   db: Db;
@@ -35,12 +37,15 @@ export type WorkerOptions = {
   concurrency: number;
   /** Most postings Claude scores in one run, to bound cost. */
   maxToScore: number;
+  /** Find YC startups' job boards and add them as sources before ingesting. Omit to skip it. */
+  discovery?: DiscoveryConfig;
   /** The morning email to yourself. Omit to skip it. */
   digest?: { mailer: SelfMailer; threshold: number };
   log?: (line: string) => void;
 };
 
 export type RunStats = {
+  discovery: DiscoveryStats | { skipped: string } | { failed: string };
   sources: Record<string, IngestStats & { invalid: number }>;
   sourceErrors: { source: string; error: string }[];
   ranking:
@@ -70,6 +75,7 @@ export async function runWorker(opts: WorkerOptions): Promise<RunResult> {
   const [run] = await db.insert(runs).values({}).returning({ id: runs.id });
   const runId = run!.id;
   const stats: RunStats = {
+    discovery: { skipped: "not started" },
     sources: {},
     sourceErrors: [],
     ranking: { skipped: "not started" },
@@ -80,6 +86,26 @@ export async function runWorker(opts: WorkerOptions): Promise<RunResult> {
   let error: string | undefined;
 
   try {
+    // 0. Discover new startup job boards (YC). A failure here doesn't stop the run.
+    if (!opts.discovery) {
+      stats.discovery = { skipped: "discovery off" };
+    } else {
+      try {
+        const d = await discoverYc(db, { config: opts.discovery, fetchFn: opts.fetchFn, log });
+        stats.discovery = d;
+        if (d.checked) {
+          log(
+            `YC discovery: checked ${d.checked}, found ${d.found} boards (${d.added.length} new)` +
+              (d.errors.length ? `, ${d.errors.length} errors (retried tomorrow)` : "") +
+              (d.backlog ? `; ${d.backlog} companies left for later runs` : ""),
+          );
+        }
+      } catch (err) {
+        stats.discovery = { failed: (err as Error).message };
+        log(`YC discovery failed: ${(err as Error).message}`);
+      }
+    }
+
     // 1. Ingest
     const enabled = await db.select().from(sources).where(eq(sources.enabled, true));
     if (enabled.length === 0) log("No enabled sources. Add one to sources.yaml and run pnpm db:seed.");
@@ -123,6 +149,9 @@ export async function runWorker(opts: WorkerOptions): Promise<RunResult> {
       stats.digest = { skipped: "digest off" };
     } else {
       const problems = [
+        ...("failed" in stats.discovery && typeof stats.discovery.failed === "string"
+          ? [`YC discovery failed: ${stats.discovery.failed}`]
+          : []),
         ...stats.sourceErrors.map((e) => `couldn't fetch ${e.source}: ${e.error}`),
         ...("failed" in stats.ranking && stats.ranking.failed.length ? [`${stats.ranking.failed.length} postings failed to rank`] : []),
         ...(error ? [`Claude scoring stopped: ${error}`] : []),
@@ -162,7 +191,8 @@ function runStatus(stats: RunStats, error: string | undefined, opts: WorkerOptio
   const skippedForMissingProfile =
     "skipped" in stats.ranking && stats.ranking.skipped === "no profile facts" && !!opts.embedder;
   const digestFailed = "status" in stats.digest && stats.digest.status === "failed";
-  return stats.sourceErrors.length || failedScores || invalidJobs || skippedForMissingProfile || digestFailed
+  const discoveryFailed = "failed" in stats.discovery;
+  return stats.sourceErrors.length || failedScores || invalidJobs || skippedForMissingProfile || digestFailed || discoveryFailed
     ? "partial"
     : "succeeded";
 }
@@ -383,10 +413,3 @@ async function scoreNewPostings(
   return { stats, usage, abort };
 }
 
-async function forEachConcurrent<T>(items: T[], limit: number, fn: (item: T) => Promise<void>): Promise<void> {
-  let next = 0;
-  const worker = async () => {
-    while (next < items.length) await fn(items[next++]!);
-  };
-  await Promise.all(Array.from({ length: Math.max(1, Math.min(limit, items.length)) }, worker));
-}

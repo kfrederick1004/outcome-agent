@@ -53,7 +53,7 @@ export async function seed(db: Db, profile: ProfileFile, sourceFile?: SourcesFil
         .from(sources)
         .where(and(eq(sources.type, s.type), eq(sources.name, s.name)));
       if (existing) {
-        await tx.update(sources).set({ config, enabled: s.enabled }).where(eq(sources.id, existing.id));
+        await tx.update(sources).set({ config, enabled: s.enabled, origin: "config" }).where(eq(sources.id, existing.id));
       } else {
         await tx.insert(sources).values({ type: s.type, name: s.name, config, enabled: s.enabled });
       }

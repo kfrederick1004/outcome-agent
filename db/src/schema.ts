@@ -48,6 +48,8 @@ export const resumeVersions = pgTable("resume_versions", {
 
 export const SOURCE_TYPES = ["greenhouse", "ashby", "lever", "hn_whos_hiring", "remotive"] as const;
 export type SourceType = (typeof SOURCE_TYPES)[number];
+export const SOURCE_ORIGINS = ["config", "yc"] as const;
+export type SourceOrigin = (typeof SOURCE_ORIGINS)[number];
 
 export const sources = pgTable(
   "sources",
@@ -57,6 +59,8 @@ export const sources = pgTable(
     name: text("name").notNull(),
     config: jsonb("config").$type<Record<string, unknown>>().notNull(),
     enabled: boolean("enabled").notNull().default(true),
+    /** "config": from sources.yaml. "yc": found by YC discovery and added automatically. */
+    origin: text("origin").$type<SourceOrigin>().notNull().default("config"),
     lastFetchedAt: timestamp("last_fetched_at", { withTimezone: true }),
     createdAt: createdAt(),
   },
@@ -190,3 +194,25 @@ export const digests = pgTable("digests", {
   error: text("error"),
   createdAt: createdAt(),
 });
+
+export const DISCOVERY_OUTCOMES = ["found", "none", "error"] as const;
+export type DiscoveryOutcome = (typeof DISCOVERY_OUTCOMES)[number];
+
+/**
+ * One check of one company for a public job board (YC discovery). "found" links the source it
+ * added or matched; "none" and "error" are retried later. One row per company, updated in place.
+ */
+export const discoveryChecks = pgTable(
+  "discovery_checks",
+  {
+    id: serial("id").primaryKey(),
+    origin: text("origin").$type<SourceOrigin>().notNull(),
+    key: text("key").notNull(),
+    company: text("company").notNull(),
+    outcome: text("outcome").$type<DiscoveryOutcome>().notNull(),
+    sourceId: integer("source_id").references(() => sources.id, { onDelete: "set null" }),
+    detail: text("detail"),
+    checkedAt: timestamp("checked_at", { withTimezone: true }).notNull().defaultNow(),
+  },
+  (t) => [unique("discovery_checks_origin_key_unique").on(t.origin, t.key)],
+);

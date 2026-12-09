@@ -2,6 +2,7 @@ import { parseArgs } from "node:util";
 import Anthropic from "@anthropic-ai/sdk";
 import { createDb, loadRootEnv, readMatchThreshold } from "@outcome/db";
 import { readWorkerConfig } from "./config";
+import { readDiscoveryConfig } from "./discovery/yc";
 import { createGmailSelfMailer, readGmailEnv } from "./gmail/gmail";
 import { createLocalEmbedder, type Embedder } from "./ranking/embedder";
 import { runWorker, type WorkerOptions } from "./run";
@@ -12,21 +13,23 @@ const { values } = parseArgs({
     "no-score": { type: "boolean", default: false },
     "no-claude": { type: "boolean", default: false },
     "no-digest": { type: "boolean", default: false },
+    "no-discover": { type: "boolean", default: false },
     limit: { type: "string" },
     help: { type: "boolean", short: "h", default: false },
   },
 });
 
 if (values.help) {
-  console.log(`Usage: pnpm worker:run [--no-score] [--no-claude] [--no-digest] [--limit N]
+  console.log(`Usage: pnpm worker:run [--no-score] [--no-claude] [--no-digest] [--no-discover] [--limit N]
 
-  Ingests postings, ranks them locally for free, has Claude score the top ones if
+  Finds new YC startup job boards (YC_DISCOVERY, on by default), ingests postings, ranks them locally for free, has Claude score the top ones if
   SCORING_MAX_PER_RUN (or --limit) is above 0, then emails you a digest of new matches
   if Gmail is set up (pnpm gmail:auth).
 
   --no-score   ingest only; no ranking, Claude calls or digest
   --no-claude  no Claude calls
   --no-digest  don't send the digest email
+  --no-discover  don't look for new YC startup job boards this run
   --limit N    Claude scores at most N postings this run (default SCORING_MAX_PER_RUN, 0)`);
   process.exit(0);
 }
@@ -71,9 +74,11 @@ if (embedder && !values["no-digest"]) {
   }
 }
 
+const discovery = values["no-discover"] ? undefined : (readDiscoveryConfig() ?? undefined);
+
 const { db, close } = createDb();
 try {
-  const result = await runWorker({ db, embedder, createMessage, digest, ...config, log: (line) => console.log(line) });
+  const result = await runWorker({ db, embedder, createMessage, digest, discovery, ...config, log: (line) => console.log(line) });
   const r = result.stats.ranking;
   const s = result.stats.scoring;
   console.log(`\nRun ${result.runId}: ${result.status}`);

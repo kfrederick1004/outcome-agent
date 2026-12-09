@@ -15,6 +15,10 @@
 #                            ask for at most a few requests a day, a link back to the Remotive
 #                            URL and credit to Remotive; postings keep both.
 #
+# YC discovery (YC_DISCOVERY in .env, on by default) adds hiring YC startups' boards to the
+# database on its own; they don't appear here. To stop one, add it here with enabled: false and
+# run `pnpm db:seed`: an entry here always wins.
+#
 # We Work Remotely is not included: its site blocks automated readers and its terms
 # couldn't be checked.
 

@@ -1,0 +1,101 @@
+[
+  {
+    "id": 28409,
+    "name": "LiteLLM",
+    "slug": "litellm",
+    "website": "https://www.litellm.ai/",
+    "team_size": 20,
+    "status": "Active",
+    "isHiring": true,
+    "batch": "Winter 2023",
+    "one_liner": "Call every LLM API like it's OpenAI [100+ LLMs]",
+    "industries": [
+      "B2B"
+    ],
+    "all_locations": "San Francisco, CA, USA"
+  },
+  {
+    "id": 13119,
+    "name": "Ditto",
+    "slug": "ditto",
+    "website": "http://dittowords.com",
+    "team_size": 14,
+    "status": "Active",
+    "isHiring": true,
+    "batch": "Winter 2020",
+    "one_liner": "Manage the words across your team’s product from design to production.",
+    "industries": [
+      "B2B",
+      "Engineering, Product and Design"
+    ],
+    "all_locations": "San Francisco, CA, USA; Remote"
+  },
+  {
+    "id": 24746,
+    "name": "Atlas",
+    "slug": "atlas",
+    "website": "https://atlas.kitchen",
+    "team_size": 12,
+    "status": "Active",
+    "isHiring": true,
+    "batch": "Summer 2021",
+    "one_liner": "Operating system for restaurants, focusing on Southeast Asia",
+    "industries": [
+      "B2B"
+    ],
+    "all_locations": "Singapore, Singapore"
+  },
+  {
+    "id": 258,
+    "name": "RentHop",
+    "slug": "renthop",
+    "website": "http://renthop.com",
+    "team_size": 9,
+    "status": "Active",
+    "isHiring": true,
+    "batch": "Summer 2009",
+    "one_liner": "Apartment rental marketplace",
+    "industries": [
+      "Real Estate and Construction",
+      "Housing and Real Estate"
+    ],
+    "all_locations": "New York City, NY, USA; New York, NY, USA"
+  },
+  {
+    "id": 24,
+    "name": "Gusto",
+    "slug": "gusto",
+    "website": "https://gusto.com",
+    "team_size": 2400,
+    "status": "Active",
+    "isHiring": true,
+    "batch": "Winter 2012",
+    "one_liner": "Provides growing businesses with everything to take care of their team",
+    "industries": [
+      "B2B",
+      "Human Resources"
+    ],
+    "all_locations": "San Francisco, CA, USA"
+  },
+  {
+    "id": 40,
+    "name": "Amplitude",
+    "slug": "amplitude",
+    "website": "https://amplitude.com",
+    "team_size": 750,
+    "status": "Public",
+    "isHiring": true,
+    "batch": "Winter 2012",
+    "one_liner": "Digital Analytics Platform",
+    "industries": [
+      "B2B",
+      "Analytics"
+    ],
+    "all_locations": "San Francisco, CA, USA"
+  },
+  {
+    "id": 999999,
+    "name": "Malformed",
+    "slug": 42
+  }
+]

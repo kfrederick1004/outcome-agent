@@ -5,6 +5,7 @@ An AI agent that runs my job and contract search with a human in the loop. It fi
 ## Architecture
 
 - **Worker** (`worker/`): TypeScript, runs once a day at 6 AM Central. Steps, in order:
+  0. **Discover**: `worker/src/discovery/yc.ts` checks hiring YC startups (team size `YC_TEAM_SIZE`, default 11-500, from the public yc-oss mirror of YC's directory) for an Ashby, Greenhouse or Lever board and adds each one found as an enabled source with origin `yc`. A board counts only with proof: the company's own site links it (robots.txt respected), or its postings mention the company's website. A matching name alone is not enough. Up to `YC_DISCOVERY_MAX_PER_RUN` companies per run; misses are rechecked after 30 days; each check is recorded in `discovery_checks`. An existing source for the same board is left as it is.
   1. **Ingest**: pull postings from sources (Greenhouse, Ashby and Lever public job-board APIs, HN Who's Hiring, RSS), normalize, de-duplicate by content hash.
   2. **Rank locally (free)**: `worker/src/ranking/` scores every new posting against `profile_facts` with no API calls: local embeddings (bge-small via Transformers.js) match requirement lines to profile facts, BM25 adds keyword overlap, and rules read seniority, location and pay against the `preferences:` section of profile.yaml. Same output shape as Claude's. Stored in `scores` with model `local:…` and prompt version `ranker.vN`; bump `RANKER_VERSION` when ranking logic changes.
   3. **Score fit with Claude**: Claude scores the best-ranked postings (at most `SCORING_MAX_PER_RUN`, default 0 = off) against `profile_facts` with tool use. Output: overall score 0–100, sub-scores (skills, seniority, domain, location, pay), reasons that cite the posting line and the profile fact used.
@@ -20,7 +21,7 @@ TypeScript (strict), Node 22, Next.js (App Router), Postgres 16, Drizzle ORM and
 
 ## Data model
 
-profile_facts, resume_versions, sources, postings, scores, outreach_drafts, applications, events, runs, digests. Every Claude call records model, input and output tokens and cost on its row or in `runs`.
+profile_facts, resume_versions, sources, postings, scores, outreach_drafts, applications, events, runs, digests, discovery_checks. `sources.origin` is `config` (sources.yaml) or `yc` (discovered). Every Claude call records model, input and output tokens and cost on its row or in `runs`.
 
 ## Rules (never break these)
 
@@ -40,7 +41,7 @@ Use Node 22 (`nvm use`, see `.nvmrc`).
 - `pnpm db:migrate`: run migrations
 - `pnpm db:generate`: generate a migration after changing `db/src/schema.ts`
 - `pnpm db:seed`: load `profile.yaml` and `sources.yaml` into the database
-- `pnpm worker:run`: run one full worker pass now (`--no-score` to ingest only, `--no-claude` to rank without Claude, `--no-digest` to skip the email, `--limit N` to have Claude score up to N)
+- `pnpm worker:run`: run one full worker pass now (`--no-score` to ingest only, `--no-claude` to rank without Claude, `--no-digest` to skip the email, `--no-discover` to skip YC discovery, `--limit N` to have Claude score up to N)
 - `pnpm schedule:install` / `schedule:uninstall` / `schedule:status`: the macOS launchd job that runs `scripts/daily-run.sh` (starts Docker and Postgres, then `worker:run`) daily at 6:00 local time; logs in `logs/`
 - `pnpm gmail:auth`: sign in to Gmail once so the worker can email you the digest (see `docs/gmail-setup.md`)
 - `pnpm dev`: run the review app
