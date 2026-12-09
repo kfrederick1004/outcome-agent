@@ -67,35 +67,93 @@ const PLACE_LIST = /^[A-Z][\w.' -]*,\s*[A-Z]/;
 const ROLE_IN_TEXT =
   /\b(?:(?:[Ss]enior|[Ss]taff|[Ll]ead|[Pp]rincipal|[Ff]ounding|[Jj]unior|[Ss]r\.?)\s+)?(?:(?!(?:Our|The|We|Your|Many|All|Some)\b)[A-Z][\w/+.-]*\s+){1,3}(?:[Ee]ngineer|[Dd]eveloper|[Aa]rchitect|[Dd]esigner|[Ss]cientist)s?\b/;
 export const NO_TITLE = "Open roles (see posting)";
+export const UNKNOWN_COMPANY = "Unknown company";
+/** A segment that is a job title, not a company. Stricter than ROLE: "Fortech Engineering" is a company. */
+const ROLE_TITLE =
+  /\b(engineers?|developers?|programmers?|architects?|designers?|scientists?|researchers?|analysts?|recruiters?|interns?)\b/i;
+const URL_OR_DOMAIN = /^(?:https?:\/\/)?(?:www\.)?([a-z0-9-]+(?:\.[a-z0-9-]+)*\.[a-z]{2,})(?:\/\S*)?/i;
+/** Hosts that are job boards or link shorteners, never the company. */
+const NOT_COMPANY_HOST =
+  /(^|\.)(ycombinator\.com|greenhouse\.io|ashbyhq\.com|lever\.co|workable\.com|bamboohr\.com|rippling\.com|wellfound\.com|linkedin\.com|notion\.site|notion\.so|google\.com|forms\.gle|bit\.ly|calendly\.com|github\.com|typeform\.com|docs\.google\.com|jobs\.\w+)$/i;
+
+export function companyHost(url: string): string | null {
+  const m = url.match(URL_OR_DOMAIN);
+  if (!m) return null;
+  const host = m[1]!.toLowerCase();
+  return NOT_COMPANY_HOST.test(host) ? null : host;
+}
+
+/** A company named inside a sentence: "Backed by X, Peregrine is…", "several roles at StudyTurtle". */
+function companyInSentence(text: string): string | null {
+  const at = text.match(/\b(?:roles?|positions?|hiring|engineers?|join(?: us)?) at ([A-Z][\w.&-]*(?: [A-Z][\w.&-]*){0,2})/);
+  if (at) return at[1]!;
+  const verb = text.match(/(?:^|[,.] )([A-Z][\w.&-]*(?: [A-Z][\w.&-]*){0,2}) (?:is|are|builds|helps|makes|creates|provides)\b/);
+  if (verb && !/^(We|Our|The|This|It|They)\b/.test(verb[1]!)) return verb[1]!;
+  return null;
+}
 
 /** "Shepherd (Series B) | Senior SRE | NYC/SF ONSITE | Full-time" → company, title, location. */
 export function parseHeader(header: string): { company: string; title: string; location: string | null } {
   const cleaned = header.replace(/^[*_\s]+|[*_\s]+$/g, "");
-  // Most headers use pipes; some use dashes ("Tether – Senior Node.js Engineer – Remote").
-  const parts = (cleaned.includes("|") ? cleaned.split("|") : cleaned.split(/\s[–—-]\s/))
+  // Most headers use pipes; others use dashes, "--" or "<>" ("Tether – Senior Node.js Engineer – Remote").
+  const parts = (cleaned.includes("|") ? cleaned.split("|") : cleaned.split(/\s(?:--|<>|[–—-]|·)\s/))
     .map((p) => p.trim())
     .filter(Boolean);
-  let company = (parts[0] ?? "").replace(/\s*\([^)]*\)\s*$/, "").trim();
+  const isTitle = (p: string) => ROLE.test(p) && !PLACE_HINT.test(p) && !NOT_PLACE.test(p) && p.length <= 120;
+  const isPlace = (p: string) => {
+    if (NOT_PLACE.test(p)) return false;
+    const bare = p.replace(/\s*\([^)]*\)/g, ""); // "San Francisco (U.S. Person Required)"
+    return PLACE_HINT.test(p) || PLACE_LIST.test(bare) || PLACE_NAME.test(bare);
+  };
+
+  // The company is usually first, but some headers lead with the role ("Full Stack Engineer | Ajax | NYC").
+  let companyIndex = 0;
+  const first = parts[0] ?? "";
+  if (ROLE_TITLE.test(first) && !/\bis hiring\b|:\s/i.test(first) && !URL_OR_DOMAIN.test(first)) {
+    // A lone capitalised word ("Ajax") reads as a company here, not a city.
+    const clearlyPlace = (p: string) => PLACE_HINT.test(p) || PLACE_LIST.test(p);
+    const other = parts.findIndex((p, i) => i > 0 && !ROLE_TITLE.test(p) && !clearlyPlace(p) && !NOT_PLACE.test(p) && p.length <= 60);
+    companyIndex = other; // -1: no company in the header
+  }
+  let company = companyIndex >= 0 ? (parts[companyIndex] ?? "") : "";
+  const host = companyHost(company);
+  if (host) company = host; // "https://huq.io/ Senior Full Stack engineer…" → "huq.io"
+  company = company.replace(/\s*\([^)]*\)\s*$/, "").trim();
   // "Thinkwell Is Hiring: AI Engineers…" → "Thinkwell"
-  company = company.split(/\s+is hiring\b|:\s/i)[0]!.trim() || "Unknown company";
-  const rest = parts.slice(1);
-  const title = rest.find((p) => ROLE.test(p) && !PLACE_HINT.test(p) && !NOT_PLACE.test(p) && p.length <= 120) ?? NO_TITLE;
-  const places = rest.filter(
-    (p) => {
-      if (p === title || NOT_PLACE.test(p)) return false;
-      const bare = p.replace(/\s*\([^)]*\)/g, ""); // "San Francisco (U.S. Person Required)"
-      return PLACE_HINT.test(p) || PLACE_LIST.test(bare) || PLACE_NAME.test(bare);
-    },
-  );
+  company = company.split(/\s+is hiring\b|:\s/i)[0]!.trim();
+  // A whole sentence instead of a name: pull the name out of it, or give up.
+  if (company.length > 60 || company.split(/\s+/).length > 7) company = companyInSentence(company) ?? "";
+  company ||= UNKNOWN_COMPANY;
+
+  const rest = parts.filter((_, i) => i !== companyIndex);
+  let title = rest.find(isTitle) ?? NO_TITLE;
+  if (title !== NO_TITLE) {
+    title = title.replace(/^(?:we(?:'re| are) )?hiring:?\s+(?:an?\s+)?/i, "");
+    // "AI Integration Engineer New York, NY or …": keep just the role.
+    if (title.length > 60) title = title.match(ROLE_IN_TEXT)?.[0] ?? title;
+  }
+  const places = rest.filter((p) => p !== title && isPlace(p));
   return { company, title, location: places.length ? places.join(" | ") : null };
 }
+
+/** Comments that are talk about the thread, not job posts, mention none of these. */
+const JOB_SIGNAL =
+  /\b(hiring|apply|applications?|roles?|positions?|openings?|remote|onsite|on-site|hybrid|in[- ]office|full[- ]time|part[- ]time|contract|salary|equity|visa|engineers?|developers?)\b|[$€£]\s?\d/i;
 
 export function normalizeHnComment(c: HnComment): NormalizedPosting | null {
   if (!c.text?.trim()) return null; // deleted or dead
   const firstParagraph = c.text.split(/<p>/i)[0]!;
   const header = he.decode(firstParagraph.replace(/<[^>]+>/g, " ")).replace(/\s+/g, " ").trim();
-  const { company, location, ...header_ } = parseHeader(header);
   const descriptionText = htmlToText(c.text.replace(/<p>/gi, "\n<p>"));
+  if (!JOB_SIGNAL.test(descriptionText)) return null; // commentary, not a posting
+  const parsed = parseHeader(header);
+  const { location, ...header_ } = parsed;
+  let company = parsed.company;
+  if (company === UNKNOWN_COMPANY) {
+    // Fall back to the first company website linked in the post.
+    const links = [...c.text.matchAll(/href="([^"]+)"/g)].map((m) => he.decode(m[1]!));
+    company = links.map(companyHost).find(Boolean) ?? UNKNOWN_COMPANY;
+  }
   let title = header_.title;
   if (title === NO_TITLE) {
     const found = descriptionText.slice(0, 600).match(ROLE_IN_TEXT)?.[0];

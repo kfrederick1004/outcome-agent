@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   HN_SEARCH_URL,
   NO_TITLE,
+  UNKNOWN_COMPANY,
   hnItemUrl,
   latestHiringThread,
   normalizeHnComment,
@@ -69,8 +70,44 @@ describe("HN Who's Hiring", () => {
       { company: "Thinkwell", location: "Remote (US)" },
     ],
     ["Mesmer | Founding Engineer | Berlin | ONSITE | QEMU", { company: "Mesmer", location: "Berlin | ONSITE" }],
+    // Real headers from the December 2026 thread that used to be misread:
+    [
+      "Full Stack Engineer | Ajax | NYC Onsite | $210K–$270K + Equity",
+      { company: "Ajax", title: "Full Stack Engineer", location: "NYC Onsite" },
+    ],
+    [
+      "Zoo -- https://zoo.dev/ -- Los Angeles (hybrid) or US remote, all roles",
+      { company: "Zoo", location: "Los Angeles (hybrid) or US remote, all roles" },
+    ],
+    [
+      "Order Editing (Shopify app) <> orderediting.com <> Hiring a Senior Software Engineer",
+      { company: "Order Editing", title: "Senior Software Engineer" },
+    ],
+    ["https://huq.io/ Senior Full Stack engineer, with geospatial experience. £80k", { company: "huq.io" }],
+    [
+      "Backed by Sequoia Capital, Peregrine is the operational AI platform powering decision making and operations SF / NYC / DC | In-office 4 days | $175,000 - $300,000",
+      { company: "Peregrine", location: "In-office 4 days" },
+    ],
+    [
+      "We are hiring for several roles at StudyTurtle, an edutainment brand building learning videos for Education.",
+      { company: "StudyTurtle" },
+    ],
+    ["Software Engineer, Platform | We're Hiring (100% US Remote)", { company: UNKNOWN_COMPANY, title: "Software Engineer, Platform" }],
+    ["Fortech Engineering | Full-Stack Software Developer | Waterloo, ON | REMOTE (Canada)", { company: "Fortech Engineering", title: "Full-Stack Software Developer" }],
   ])("parses the header %s", (header, expected) => {
     expect(parseHeader(header)).toMatchObject(expected);
+  });
+
+  it("skips comments about the thread, and names the company from a link when the header doesn't", () => {
+    const base = { id: 1, author: "someone", created_at: "2026-12-01T16:00:00Z" };
+    expect(
+      normalizeHnComment({ ...base, text: "Interesting to see that two-thirds of the companies have some AI angle this year." }),
+    ).toBeNull();
+    const posting = normalizeHnComment({
+      ...base,
+      text: 'Software Engineer | Remote (US)<p>Apply at <a href="https://jobs.ashbyhq.com/x">our board</a>, learn more at <a href="https://www.acme.dev/about">acme.dev</a>',
+    });
+    expect(posting).toMatchObject({ company: "acme.dev", title: "Software Engineer", location: "Remote (US)" });
   });
 
   it("makes two requests: one search, one thread", async () => {
