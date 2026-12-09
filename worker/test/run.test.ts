@@ -150,6 +150,17 @@ describe("runWorker", () => {
     expect(await db.select().from(scores)).toHaveLength(12);
   });
 
+  it("re-ranks a posting whose text changed, keeping its Claude score", async () => {
+    await runWorker(options());
+    const changed = greenhouseFixture();
+    changed.jobs[0]!.title = `${changed.jobs[0]!.title} (updated)`;
+    const second = await runWorker(options({ fetchFn: fakeFetch(changed), maxToScore: 0 }));
+
+    expect(second.stats.sources.anthropic).toMatchObject({ updated: 1 });
+    expect(second.stats.ranking).toMatchObject({ candidates: 1, ranked: 1 });
+    expect(await db.select().from(scores)).toHaveLength(12);
+  });
+
   it("re-ranks everything for free after the profile changes, without calling Claude again", async () => {
     await runWorker(options());
     const profile = exampleProfile();
