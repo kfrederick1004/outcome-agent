@@ -16,7 +16,10 @@ import {
 } from "./extract";
 
 /** Bump when the ranking logic or weights change, so postings get re-ranked. */
-export const RANKER_VERSION = "ranker.v1";
+export const RANKER_VERSION = "ranker.v2";
+
+/** Titles that name a hands-on technical role. */
+const ENGINEERING_ROLE = /\b(engineer|engineering|developer|architect|programmer|sre|devops)\b/i;
 
 /**
  * Overall = fit × logistics. Fit (can you do this work?) sets the score; logistics
@@ -195,8 +198,21 @@ export async function rankPosting(ctx: RankerContext, posting: PostingToRank): P
   const titleFit = exactTitle ? 1 : ctx.targets.length ? stretch(bestTarget.sim, CALIBRATION.title) : 0.5;
   const contentSim = postingVector && ctx.profileVector ? dot(postingVector, ctx.profileVector) : null;
   const contentFit = contentSim === null ? titleFit : stretch(contentSim, CALIBRATION.content);
-  const domain = pct(0.5 * titleFit + 0.5 * contentFit);
-  if (domain >= 70) {
+  let domain = pct(0.5 * titleFit + 0.5 * contentFit);
+  // Meaning alone can't tell "Recruiter, Applied AI" from "AI integration engineer". If every
+  // title you target is an engineering role, a posting whose title isn't one scores far lower.
+  const offTrack =
+    prefs.titles.length > 0 && prefs.titles.every((t) => ENGINEERING_ROLE.test(t)) && !ENGINEERING_ROLE.test(posting.title);
+  if (offTrack) {
+    domain = Math.round(domain * 0.4);
+    reasons.push({
+      polarity: "gap",
+      dimension: "domain",
+      claim: "Not an engineering role, and all your target titles are.",
+      postingQuote: posting.title,
+      factKeys: ["preferences"],
+    });
+  } else if (domain >= 70) {
     reasons.push({
       polarity: "strength",
       dimension: "domain",

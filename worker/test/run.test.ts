@@ -19,6 +19,7 @@ import {
 import { createTestDb } from "@outcome/db/testing";
 import { and, eq, like, notLike } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { RANKER_VERSION } from "../src/ranking/rank";
 import { runWorker, type WorkerOptions } from "../src/run";
 import { DEFAULT_SCORING_CONFIG, type CreateMessage } from "../src/scoring/score";
 import { fakeEmbedder, fakeFetch, fixturePath, greenhouseFixture, readFixture } from "./helpers";
@@ -100,12 +101,12 @@ describe("runWorker", () => {
 
     expect(result.status).toBe("succeeded");
     expect(result.stats.sources.anthropic).toMatchObject({ fetched: 7, new: 7, duplicates: 1, invalid: 0 });
-    expect(result.stats.ranking).toMatchObject({ version: "ranker.v1", model: "local:fake-hash-embedder", ranked: 6, failed: [] });
+    expect(result.stats.ranking).toMatchObject({ version: RANKER_VERSION, model: "local:fake-hash-embedder", ranked: 6, failed: [] });
     expect(result.stats.scoring).toMatchObject({ candidates: 6, attempted: 6, scored: 6, failed: [], remaining: 0 });
 
     const ranks = await localRows(db);
     expect(ranks).toHaveLength(6);
-    for (const r of ranks) expect(r).toMatchObject({ promptVersion: "ranker.v1", costUsd: 0, inputTokens: 0 });
+    for (const r of ranks) expect(r).toMatchObject({ promptVersion: RANKER_VERSION, costUsd: 0, inputTokens: 0 });
 
     const rows = await claudeRows(db);
     expect(rows).toHaveLength(6);

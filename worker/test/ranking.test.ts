@@ -271,6 +271,24 @@ describe("rankPosting", () => {
     expect(await at("Chicago, IL")).toBe(15);
   });
 
+  it("scores non-engineering titles far lower when every target title is an engineering role", async () => {
+    const base = exampleRankerProfile();
+    const profile = { ...base, preferences: { ...base.preferences, titles: ["ai integration engineer"] } };
+    const ctx = await prepareRanker(fakeEmbedder(), profile, corpus());
+    const text = "About\nYou will work with customers deploying AI integrations in TypeScript.";
+    const rank = (title: string) => rankPosting(ctx, { title, company: "Acme", location: "Austin, TX", descriptionText: text });
+
+    const engineer = await rank("Applied AI Engineer");
+    const recruiter = await rank("Recruiter, Applied AI");
+    expect(recruiter.subScores.domain!).toBeLessThan(engineer.subScores.domain! * 0.5);
+    expect(recruiter.reasons).toContainEqual(expect.objectContaining({ dimension: "domain", polarity: "gap", postingQuote: "Recruiter, Applied AI" }));
+
+    // With a non-engineering target title in the list, the check stays off.
+    const mixed = await prepareRanker(fakeEmbedder(), { ...base, preferences: { ...base.preferences, titles: ["ai integration engineer", "solutions consultant"] } }, corpus());
+    const r = await rankPosting(mixed, { title: "Solutions Consultant", company: "Acme", location: "Austin, TX", descriptionText: text });
+    expect(r.reasons.some((x) => x.claim.startsWith("Not an engineering role"))).toBe(false);
+  });
+
   it("penalises phrases you said to avoid", async () => {
     const ctx = await prepareRanker(fakeEmbedder(), exampleRankerProfile(), corpus());
     const base = { title: "Senior Software Engineer", company: "Acme", location: "Austin, TX" };
