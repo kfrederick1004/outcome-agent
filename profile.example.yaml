@@ -12,8 +12,10 @@
 preferences:
   titles: [software engineer, full-stack engineer, backend engineer, platform engineer]
   seniority: [senior, staff]   # intern | junior | mid | senior | staff | principal | manager
-  locations: ["Austin, TX"]    # a posting in any of these is a match; quote each place
+  locations: ["Austin, TX"]    # preferred places to work in person; quote each place
+  acceptable_locations: []     # places you'd accept but would rather not: ranked lower, not ruled out
   remote: true                 # remote postings count as a location match
+  prefer_remote: false         # true: remote ranks above your preferred cities
   min_base_pay_usd: 170000
   min_hourly_usd: 95
   avoid: [security clearance, people manager]   # phrases that mark a posting as a bad fit

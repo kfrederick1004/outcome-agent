@@ -236,6 +236,41 @@ describe("rankPosting", () => {
     expect(none.subScores.pay).toBeNull();
   });
 
+  it("ranks preferred locations, then remote, then acceptable ones, then everywhere else", async () => {
+    const base = exampleRankerProfile();
+    const profile = {
+      ...base,
+      preferences: { ...base.preferences, locations: ["Austin, TX"], acceptable_locations: ["New Orleans, LA"], remote: true },
+    };
+    const ctx = await prepareRanker(fakeEmbedder(), profile, corpus());
+    const at = async (location: string) =>
+      (await rankPosting(ctx, { title: "Senior Software Engineer", company: "Acme", location, descriptionText: "About\nYou will build APIs in TypeScript." }))
+        .subScores.location;
+
+    expect(await at("Austin, TX")).toBe(100);
+    expect(await at("Remote - US")).toBe(95);
+    expect(await at("New Orleans, LA")).toBe(65);
+    expect(await at("Chicago, IL")).toBe(15);
+  });
+
+  it("puts remote above preferred cities when remote is your first choice", async () => {
+    const base = exampleRankerProfile();
+    const profile = {
+      ...base,
+      preferences: { ...base.preferences, locations: ["Austin, TX"], acceptable_locations: ["New Orleans, LA"], prefer_remote: true },
+    };
+    const ctx = await prepareRanker(fakeEmbedder(), profile, corpus());
+    const at = async (location: string) =>
+      (await rankPosting(ctx, { title: "Senior Software Engineer", company: "Acme", location, descriptionText: "About\nYou will build APIs in TypeScript." }))
+        .subScores.location;
+
+    expect(await at("Remote - US")).toBe(100);
+    expect(await at("Austin, TX | Remote")).toBe(100);
+    expect(await at("Austin, TX")).toBe(90);
+    expect(await at("New Orleans, LA")).toBe(65);
+    expect(await at("Chicago, IL")).toBe(15);
+  });
+
   it("penalises phrases you said to avoid", async () => {
     const ctx = await prepareRanker(fakeEmbedder(), exampleRankerProfile(), corpus());
     const base = { title: "Senior Software Engineer", company: "Acme", location: "Austin, TX" };

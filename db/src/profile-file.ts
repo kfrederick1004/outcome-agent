@@ -14,8 +14,13 @@ export type SeniorityLevel = (typeof SENIORITY_LEVELS)[number];
 export const PreferencesSchema = z.strictObject({
   titles: z.array(z.string().trim().min(1)).default([]),
   seniority: z.array(z.enum(SENIORITY_LEVELS)).default([]),
+  /** Where you want to work in person. */
   locations: z.array(z.string().trim().min(1)).default([]),
+  /** Places you would accept but would rather not: ranked below `locations`, not ruled out. */
+  acceptable_locations: z.array(z.string().trim().min(1)).default([]),
   remote: z.boolean().default(false),
+  /** Remote is your first choice: remote postings rank above your preferred cities. Implies remote. */
+  prefer_remote: z.boolean().default(false),
   min_base_pay_usd: z.number().int().positive().optional(),
   min_hourly_usd: z.number().positive().optional(),
   avoid: z.array(z.string().trim().min(1)).default([]),
@@ -29,8 +34,9 @@ export function renderPreferences(p: Preferences): string {
   const parts = [
     p.titles.length && `Target titles: ${p.titles.join(", ")}.`,
     p.seniority.length && `Seniority: ${p.seniority.join(" or ")}.`,
-    p.locations.length && `Locations: ${p.locations.join("; ")}.`,
-    `Remote: ${p.remote ? "yes" : "no"}.`,
+    p.locations.length && `Preferred locations: ${p.locations.join("; ")}.`,
+    p.acceptable_locations.length && `Acceptable but less preferred: ${p.acceptable_locations.join("; ")}.`,
+    p.prefer_remote ? "Remote: yes, first choice (anywhere)." : `Remote: ${p.remote ? "yes" : "no"}.`,
     p.min_base_pay_usd && `Minimum base pay: $${p.min_base_pay_usd.toLocaleString("en-US")} a year.`,
     p.min_hourly_usd && `Minimum contract rate: $${p.min_hourly_usd}/hour.`,
     p.avoid.length && `Avoid: ${p.avoid.join("; ")}.`,

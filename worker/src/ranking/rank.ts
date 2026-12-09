@@ -296,15 +296,35 @@ function scoreSeniority(title: string, chunks: Chunk[], prefs: Preferences, reas
 function scoreLocation(location: string | null, lines: string[], prefs: Preferences, reasons: ScoreReason[]): number {
   const match = matchLocation(location, prefs.locations);
   const workplace = detectWorkplace(location, lines);
+  const remoteOk = workplace.remote && (prefs.remote || prefs.prefer_remote);
+  // Remote comes first when you prefer it; otherwise a preferred city does.
+  if (remoteOk && (prefs.prefer_remote || !match)) {
+    reasons.push({
+      polarity: "strength",
+      dimension: "location",
+      claim: prefs.prefer_remote ? "Remote, your first choice." : "Remote, which you're open to.",
+      postingQuote: workplace.evidence!,
+      factKeys: ["preferences"],
+    });
+    return prefs.prefer_remote ? 100 : 95;
+  }
   if (match) {
     reasons.push({ polarity: "strength", dimension: "location", claim: `In ${match}.`, postingQuote: location!, factKeys: ["preferences"] });
-    return 100;
+    return prefs.prefer_remote ? 90 : 100;
   }
-  if (workplace.remote && prefs.remote) {
-    reasons.push({ polarity: "strength", dimension: "location", claim: "Remote, which you're open to.", postingQuote: workplace.evidence!, factKeys: ["preferences"] });
-    return 95;
+  const acceptable = matchLocation(location, prefs.acceptable_locations);
+  if (acceptable) {
+    reasons.push({
+      polarity: "gap",
+      dimension: "location",
+      claim: `In ${acceptable}: acceptable, but not one of your preferred locations.`,
+      postingQuote: location!,
+      factKeys: ["preferences"],
+    });
+    return 65;
   }
-  if (!location || (prefs.locations.length === 0 && !prefs.remote)) return 50;
+  const anyPlace = prefs.locations.length || prefs.acceptable_locations.length;
+  if (!location || (!anyPlace && !prefs.remote)) return 50;
   reasons.push({
     polarity: "gap",
     dimension: "location",
