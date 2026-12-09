@@ -101,6 +101,8 @@ export const SourceEntrySchema = z.discriminatedUnion("type", [
   z.strictObject({ type: z.literal("greenhouse"), board_token: z.string().min(1), ...sourceCommon }),
   z.strictObject({ type: z.literal("ashby"), board: z.string().min(1), ...sourceCommon }),
   z.strictObject({ type: z.literal("lever"), site: z.string().min(1), ...sourceCommon }),
+  // Each posting names its own company, so `company` doesn't apply.
+  z.strictObject({ type: z.literal("hn_whos_hiring"), name: slug, size: z.string().optional(), enabled: z.boolean().default(true) }),
 ]);
 export type SourceEntry = z.infer<typeof SourceEntrySchema>;
 
@@ -118,6 +120,7 @@ export type SourcesFile = z.infer<typeof SourcesFileSchema>;
 
 /** The `sources.config` JSON the worker reads for each entry. Type-specific keys go in camelCase. */
 export function sourceConfig(s: SourceEntry): Record<string, unknown> {
+  if (s.type === "hn_whos_hiring") return { size: s.size ?? null };
   const common = { company: s.company ?? null, size: s.size ?? null };
   switch (s.type) {
     case "greenhouse":

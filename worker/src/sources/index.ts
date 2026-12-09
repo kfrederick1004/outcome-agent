@@ -2,6 +2,7 @@ import type { sources } from "@outcome/db";
 import { z } from "zod";
 import { fetchAshbyBoard } from "./ashby";
 import { fetchGreenhouseBoard } from "./greenhouse";
+import { fetchHnWhosHiring } from "./hn";
 import type { SourceResult } from "./http";
 import { fetchLeverSite } from "./lever";
 import type { FetchFn } from "./types";
@@ -32,6 +33,8 @@ export async function fetchSource(source: SourceRow, fetchFn?: FetchFn): Promise
       const c = LeverConfig.parse(source.config);
       return fetchLeverSite(c.site, { fetchFn, company: c.company ?? source.name });
     }
+    case "hn_whos_hiring":
+      return fetchHnWhosHiring({ fetchFn });
     default:
       throw new Error(`Unknown source type "${source.type satisfies never}"`);
   }

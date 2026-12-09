@@ -9,8 +9,13 @@
 #   greenhouse  board_token: the slug in job-boards.greenhouse.io/<board_token>
 #   ashby       board:       the name in jobs.ashbyhq.com/<board>
 #   lever       site:        the name in jobs.lever.co/<site>
+#   hn_whos_hiring           the newest monthly "Ask HN: Who is hiring?" thread, read through
+#                            Algolia's public HN API (two requests per run)
 
 sources:
+  - type: hn_whos_hiring
+    name: hn-whos-hiring
+
   - type: greenhouse
     name: anthropic
     board_token: anthropic
