@@ -28,3 +28,242 @@ sources:
   - type: greenhouse
     name: anthropic
     board_token: anthropic
+
+  # Startups (about 11-500 people) in AI, developer tools and SaaS, many hiring forward deployed,
+  # solutions or integration engineers. Every board was checked against its public API on
+  # 2026-12-09. Sizes are rough estimates; "maybe 500+" means the company may have outgrown the
+  # range. These start disabled: set enabled: true (or delete the line) for the ones you want,
+  # then run `pnpm db:seed`.
+  # Left out: Glean and ClickHouse (well over 500 people); Pylon on Ashby is a mortgage company,
+  # not the support-tool startup.
+
+  - type: ashby
+    name: decagon
+    board: decagon
+    company: Decagon
+    size: "~300, AI customer support"
+    enabled: false
+
+  - type: ashby
+    name: sierra
+    board: sierra
+    company: Sierra
+    size: "maybe 500+ now, AI customer agents"
+    enabled: false
+
+  - type: ashby
+    name: harvey
+    board: harvey
+    company: Harvey
+    size: "maybe 500+ now, legal AI"
+    enabled: false
+
+  - type: ashby
+    name: writer
+    board: writer
+    company: Writer
+    size: "~300, enterprise AI"
+    enabled: false
+
+  - type: ashby
+    name: cohere
+    board: cohere
+    company: Cohere
+    size: "maybe 500+ now, enterprise LLMs"
+    enabled: false
+
+  - type: ashby
+    name: perplexity
+    board: perplexity
+    company: Perplexity
+    size: "maybe 500+ now, AI search"
+    enabled: false
+
+  - type: ashby
+    name: elevenlabs
+    board: elevenlabs
+    company: ElevenLabs
+    size: "~400, voice AI"
+    enabled: false
+
+  - type: ashby
+    name: cognition
+    board: cognition
+    company: Cognition
+    size: "~300, AI coding agents"
+    enabled: false
+
+  - type: ashby
+    name: rogo
+    board: rogo
+    company: Rogo
+    size: "~150, AI for finance"
+    enabled: false
+
+  - type: ashby
+    name: tennr
+    board: tennr
+    company: Tennr
+    size: "~100, healthcare AI"
+    enabled: false
+
+  - type: ashby
+    name: mercor
+    board: mercor
+    company: Mercor
+    size: "~200, AI talent and data"
+    enabled: false
+
+  - type: ashby
+    name: factory
+    board: factory
+    company: Factory
+    size: "~100, AI coding agents"
+    enabled: false
+
+  - type: ashby
+    name: unify
+    board: unify
+    company: Unify
+    size: "~50, AI outbound"
+    enabled: false
+
+  - type: ashby
+    name: vapi
+    board: vapi
+    company: Vapi
+    size: "~50, voice AI"
+    enabled: false
+
+  - type: ashby
+    name: bland
+    board: bland
+    company: Bland
+    size: "~100, voice AI"
+    enabled: false
+
+  - type: ashby
+    name: rilla
+    board: rilla
+    company: Rilla
+    size: "~150, sales coaching AI"
+    enabled: false
+
+  - type: ashby
+    name: baseten
+    board: baseten
+    company: Baseten
+    size: "~200, AI inference"
+    enabled: false
+
+  - type: ashby
+    name: modal
+    board: modal
+    company: Modal
+    size: "~100, AI infrastructure"
+    enabled: false
+
+  - type: ashby
+    name: fireworks
+    board: fireworks
+    company: Fireworks AI
+    size: "~200, AI inference"
+    enabled: false
+
+  - type: ashby
+    name: anyscale
+    board: anyscale
+    company: Anyscale
+    size: "~200, Ray / AI compute"
+    enabled: false
+
+  - type: greenhouse
+    name: togetherai
+    board_token: togetherai
+    company: Together AI
+    size: "~300, AI cloud"
+    enabled: false
+
+  - type: ashby
+    name: langchain
+    board: langchain
+    company: LangChain
+    size: "~200, LLM tooling"
+    enabled: false
+
+  - type: ashby
+    name: pinecone
+    board: pinecone
+    company: Pinecone
+    size: "~150, vector database"
+    enabled: false
+
+  - type: ashby
+    name: n8n
+    board: n8n
+    company: n8n
+    size: "~300, workflow automation"
+    enabled: false
+
+  - type: ashby
+    name: lovable
+    board: lovable
+    company: Lovable
+    size: "~200, AI app builder"
+    enabled: false
+
+  - type: ashby
+    name: replit
+    board: replit
+    company: Replit
+    size: "~200, AI app builder"
+    enabled: false
+
+  - type: ashby
+    name: supabase
+    board: supabase
+    company: Supabase
+    size: "~200, developer platform"
+    enabled: false
+
+  - type: ashby
+    name: temporal
+    board: temporal
+    company: Temporal
+    size: "~300, developer platform"
+    enabled: false
+
+  - type: ashby
+    name: hex
+    board: hex
+    company: Hex
+    size: "~150, data platform"
+    enabled: false
+
+  - type: ashby
+    name: attio
+    board: attio
+    company: Attio
+    size: "~150, CRM"
+    enabled: false
+
+  - type: ashby
+    name: linear
+    board: linear
+    company: Linear
+    size: "~100, developer tools"
+    enabled: false
+
+  - type: ashby
+    name: mintlify
+    board: mintlify
+    company: Mintlify
+    size: "~50, developer docs"
+    enabled: false
+
+  - type: greenhouse
+    name: vercel
+    board_token: vercel
+    company: Vercel
+    size: "maybe 500+ now, developer platform"
+    enabled: false
