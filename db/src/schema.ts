@@ -151,6 +151,9 @@ export const scores = pgTable(
   ],
 );
 
+/** Scores whose model starts with this came from the free local ranker, not Claude. */
+export const LOCAL_MODEL_PREFIX = "local:";
+
 export const SUB_SCORE_KEYS = ["skills", "seniority", "domain", "location", "pay"] as const;
 export type SubScoreKey = (typeof SUB_SCORE_KEYS)[number];
 /** 0–100 each; `null` means the posting gives nothing to judge it on (for example, no pay listed). */

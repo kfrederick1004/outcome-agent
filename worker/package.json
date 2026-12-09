@@ -9,6 +9,7 @@
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.18.0",
+    "@huggingface/transformers": "^4.3.2",
     "@outcome/db": "workspace:*",
     "drizzle-orm": "^0.45.4",
     "he": "^1.2.0",

@@ -4,6 +4,7 @@ import { z } from "zod";
 
 export const TOOL_NAME = "record_fit_score";
 export const EMPLOYMENT_TYPES = ["full_time", "contract", "part_time", "internship", "unknown"] as const;
+export type EmploymentType = (typeof EMPLOYMENT_TYPES)[number];
 
 const score = z.number().int().min(0).max(100);
 
