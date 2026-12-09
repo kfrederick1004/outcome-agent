@@ -6,8 +6,17 @@
 # key:  stable id, lowercase with - _ or . (renaming a key creates a new fact)
 # kind: summary | role | skill | achievement | education | preference
 #
-# Preferences drive the location and pay sub-scores, so include where you will
-# work and what pay you need.
+# The preferences: section drives the free local ranker's seniority, location, pay
+# and domain sub-scores. Preference facts below add nuance Claude can read.
+
+preferences:
+  titles: [software engineer, full-stack engineer, backend engineer, platform engineer]
+  seniority: [senior, staff]   # intern | junior | mid | senior | staff | principal | manager
+  locations: [Austin, TX]      # a posting in any of these is a match
+  remote: true                 # remote postings count as a location match
+  min_base_pay_usd: 170000
+  min_hourly_usd: 95
+  avoid: [security clearance, people manager]   # phrases that mark a posting as a bad fit
 
 facts:
   - key: summary

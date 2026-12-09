@@ -7,7 +7,39 @@ const slug = z
   .string()
   .regex(/^[a-z0-9]+(?:[-_.][a-z0-9]+)*$/, "use lowercase letters, digits and - _ . (for example role-acme-2022)");
 
+export const SENIORITY_LEVELS = ["intern", "junior", "mid", "senior", "staff", "principal", "manager"] as const;
+export type SeniorityLevel = (typeof SENIORITY_LEVELS)[number];
+
+/** Structured preferences the local ranker can match exactly. Claude reads them as a fact too. */
+export const PreferencesSchema = z.strictObject({
+  titles: z.array(z.string().trim().min(1)).default([]),
+  seniority: z.array(z.enum(SENIORITY_LEVELS)).default([]),
+  locations: z.array(z.string().trim().min(1)).default([]),
+  remote: z.boolean().default(false),
+  min_base_pay_usd: z.number().int().positive().optional(),
+  min_hourly_usd: z.number().positive().optional(),
+  avoid: z.array(z.string().trim().min(1)).default([]),
+});
+export type Preferences = z.infer<typeof PreferencesSchema>;
+
+/** Fact key the structured preferences are stored under. Reserved: profile.yaml facts can't use it. */
+export const PREFERENCES_FACT_KEY = "preferences";
+
+export function renderPreferences(p: Preferences): string {
+  const parts = [
+    p.titles.length && `Target titles: ${p.titles.join(", ")}.`,
+    p.seniority.length && `Seniority: ${p.seniority.join(" or ")}.`,
+    p.locations.length && `Locations: ${p.locations.join("; ")}.`,
+    `Remote: ${p.remote ? "yes" : "no"}.`,
+    p.min_base_pay_usd && `Minimum base pay: $${p.min_base_pay_usd.toLocaleString("en-US")} a year.`,
+    p.min_hourly_usd && `Minimum contract rate: $${p.min_hourly_usd}/hour.`,
+    p.avoid.length && `Avoid: ${p.avoid.join("; ")}.`,
+  ];
+  return parts.filter(Boolean).join(" ");
+}
+
 export const ProfileFileSchema = z.strictObject({
+  preferences: PreferencesSchema.optional(),
   facts: z
     .array(
       z.strictObject({
@@ -35,6 +67,13 @@ export const ProfileFileSchema = z.strictObject({
   }
   for (const label of new Set(dupes(profile.resume_versions.map((r) => r.label)))) {
     ctx.addIssue({ code: "custom", path: ["resume_versions"], message: `duplicate resume label "${label}"` });
+  }
+  if (profile.facts.some((f) => f.key === PREFERENCES_FACT_KEY)) {
+    ctx.addIssue({
+      code: "custom",
+      path: ["facts"],
+      message: `"${PREFERENCES_FACT_KEY}" is reserved; put structured preferences under the top-level preferences: section`,
+    });
   }
   if (profile.resume_versions.filter((r) => r.default).length > 1) {
     ctx.addIssue({ code: "custom", path: ["resume_versions"], message: "only one resume version can be default" });

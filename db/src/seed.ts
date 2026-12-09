@@ -1,6 +1,6 @@
 import { and, eq, notInArray, sql } from "drizzle-orm";
 import type { Db } from "./client";
-import type { ProfileFile, SourcesFile } from "./profile-file";
+import { PREFERENCES_FACT_KEY, renderPreferences, type ProfileFile, type SourcesFile } from "./profile-file";
 import { profileFacts, resumeVersions, sources } from "./schema";
 
 export type SeedResult = { facts: number; factsRemoved: number; resumeVersions: number; sources: number };
@@ -11,8 +11,17 @@ export type SeedResult = { facts: number; factsRemoved: number; resumeVersions: 
  * not deleted, because scores may point at them. Sources are upserted, never deleted.
  */
 export async function seed(db: Db, profile: ProfileFile, sourceFile?: SourcesFile): Promise<SeedResult> {
+  const facts = [...profile.facts];
+  if (profile.preferences) {
+    facts.push({
+      key: PREFERENCES_FACT_KEY,
+      kind: "preference",
+      content: renderPreferences(profile.preferences),
+      metadata: profile.preferences,
+    });
+  }
   return db.transaction(async (tx) => {
-    for (const fact of profile.facts) {
+    for (const fact of facts) {
       await tx
         .insert(profileFacts)
         .values({ key: fact.key, kind: fact.kind, content: fact.content, metadata: fact.metadata ?? {} })
@@ -23,7 +32,7 @@ export async function seed(db: Db, profile: ProfileFile, sourceFile?: SourcesFil
     }
     const removed = await tx
       .delete(profileFacts)
-      .where(notInArray(profileFacts.key, profile.facts.map((f) => f.key)))
+      .where(notInArray(profileFacts.key, facts.map((f) => f.key)))
       .returning({ id: profileFacts.id });
 
     if (profile.resume_versions.some((r) => r.default)) {
@@ -51,7 +60,7 @@ export async function seed(db: Db, profile: ProfileFile, sourceFile?: SourcesFil
     }
 
     return {
-      facts: profile.facts.length,
+      facts: facts.length,
       factsRemoved: removed.length,
       resumeVersions: profile.resume_versions.length,
       sources: sourceFile?.sources.length ?? 0,

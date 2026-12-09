@@ -1,5 +1,6 @@
 import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
+import { eq } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import {
   FileValidationError,
@@ -67,6 +68,19 @@ resume_versions:
     ).toThrow(/contnet|content/);
   });
 
+  it("reserves the preferences fact key and validates the preferences section", () => {
+    expect(() =>
+      parseYamlFile("profile.yaml", "facts:\n  - key: preferences\n    kind: preference\n    content: x\n", ProfileFileSchema),
+    ).toThrow(/reserved/);
+    expect(() =>
+      parseYamlFile(
+        "profile.yaml",
+        "preferences:\n  seniority: [wizard]\n  min_base_pay_usd: lots\nfacts:\n  - key: a\n    kind: skill\n    content: x\n",
+        ProfileFileSchema,
+      ),
+    ).toThrow(/preferences\.seniority\.0[\s\S]*preferences\.min_base_pay_usd/);
+  });
+
   it("reports YAML syntax errors", () => {
     expect(() => parseYamlFile("profile.yaml", "facts: [\n", ProfileFileSchema)).toThrow(/YAML syntax/);
   });
@@ -85,13 +99,14 @@ describe("seed", () => {
     await seed(db, profile, s);
     const second = await seed(db, profile, s);
 
+    // +1: the preferences: section is stored as a "preferences" fact.
     expect(second).toEqual({
-      facts: profile.facts.length,
+      facts: profile.facts.length + 1,
       factsRemoved: 0,
       resumeVersions: profile.resume_versions.length,
       sources: 1,
     });
-    expect(await db.select().from(profileFacts)).toHaveLength(profile.facts.length);
+    expect(await db.select().from(profileFacts)).toHaveLength(profile.facts.length + 1);
     expect(await db.select().from(resumeVersions)).toHaveLength(profile.resume_versions.length);
     const [source] = await db.select().from(sources);
     expect(source).toMatchObject({ type: "greenhouse", name: "acme", config: { boardToken: "acme" } });
@@ -107,8 +122,22 @@ describe("seed", () => {
 
     expect(result.factsRemoved).toBe(1);
     const rows = await db.select().from(profileFacts);
-    expect(rows).toHaveLength(profile.facts.length - 1);
+    expect(rows).toHaveLength(profile.facts.length); // one removed, plus the preferences fact
     expect(rows.find((r) => r.key === first!.key)?.content).toBe("Edited summary");
+  });
+
+  it("stores preferences as a readable fact with the structure in metadata, and removes it when dropped", async () => {
+    const profile = exampleProfile();
+    await seed(db, profile);
+    const [prefs] = await db.select().from(profileFacts).where(eq(profileFacts.key, "preferences"));
+    expect(prefs).toMatchObject({ kind: "preference", metadata: { remote: true, min_base_pay_usd: 170000 } });
+    expect(prefs!.content).toContain("Minimum base pay: $170,000 a year.");
+    expect(prefs!.content).toContain("Seniority: senior or staff.");
+
+    const { preferences: _, ...withoutPrefs } = profile;
+    const result = await seed(db, withoutPrefs);
+    expect(result.factsRemoved).toBe(1);
+    expect(await db.select().from(profileFacts).where(eq(profileFacts.key, "preferences"))).toHaveLength(0);
   });
 
   it("keeps a single default resume version", async () => {
