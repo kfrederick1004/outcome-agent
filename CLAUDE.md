@@ -41,6 +41,7 @@ Use Node 22 (`nvm use`, see `.nvmrc`).
 - `pnpm db:generate`: generate a migration after changing `db/src/schema.ts`
 - `pnpm db:seed`: load `profile.yaml` and `sources.yaml` into the database
 - `pnpm worker:run`: run one full worker pass now (`--no-score` to ingest only, `--no-claude` to rank without Claude, `--no-digest` to skip the email, `--limit N` to have Claude score up to N)
+- `pnpm schedule:install` / `schedule:uninstall` / `schedule:status`: the macOS launchd job that runs `scripts/daily-run.sh` (starts Docker and Postgres, then `worker:run`) daily at 6:00 local time; logs in `logs/`
 - `pnpm gmail:auth`: sign in to Gmail once so the worker can email you the digest (see `docs/gmail-setup.md`)
 - `pnpm dev`: run the review app
 - `pnpm test`: run tests (in-memory PGlite; no Docker or network needed)
