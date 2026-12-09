@@ -170,3 +170,23 @@ export type ScoreReason = {
 };
 
 export type RejectedReason = ScoreReason & { problems: string[] };
+
+export const DIGEST_STATUSES = ["sent", "failed"] as const;
+export type DigestStatus = (typeof DIGEST_STATUSES)[number];
+
+/**
+ * One morning digest email to yourself. `postingIds` lists the matches it included, so the
+ * next digest only carries postings you haven't been sent. Failed sends don't count as sent.
+ */
+export const digests = pgTable("digests", {
+  id: serial("id").primaryKey(),
+  runId: integer("run_id").references(() => runs.id, { onDelete: "set null" }),
+  status: text("status").$type<DigestStatus>().notNull(),
+  recipient: text("recipient").notNull(),
+  subject: text("subject").notNull(),
+  threshold: integer("threshold").notNull(),
+  postingIds: jsonb("posting_ids").$type<number[]>().notNull().default([]),
+  gmailMessageId: text("gmail_message_id"),
+  error: text("error"),
+  createdAt: createdAt(),
+});

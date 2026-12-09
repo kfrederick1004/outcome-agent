@@ -13,6 +13,8 @@ import {
 } from "@outcome/db";
 import { and, desc, eq, isNull, notLike, sql } from "drizzle-orm";
 import { createHash } from "node:crypto";
+import { sendDigest, type DigestStats } from "./digest";
+import type { SelfMailer } from "./gmail/gmail";
 import { ingestPostings, type IngestStats } from "./ingest";
 import type { Embedder } from "./ranking/embedder";
 import { RANKER_VERSION, prepareRanker, rankPosting, type RankerProfile } from "./ranking/rank";
@@ -33,6 +35,8 @@ export type WorkerOptions = {
   concurrency: number;
   /** Most postings Claude scores in one run, to bound cost. */
   maxToScore: number;
+  /** The morning email to yourself. Omit to skip it. */
+  digest?: { mailer: SelfMailer; threshold: number };
   log?: (line: string) => void;
 };
 
@@ -55,6 +59,7 @@ export type RunStats = {
         unknownResumeLabels: string[];
         remaining: number;
       };
+  digest: DigestStats;
 };
 
 export type RunResult = { runId: number; status: RunStatus; stats: RunStats; usage: TokenUsage; error?: string };
@@ -69,6 +74,7 @@ export async function runWorker(opts: WorkerOptions): Promise<RunResult> {
     sourceErrors: [],
     ranking: { skipped: "not started" },
     scoring: { skipped: "not started" },
+    digest: { skipped: "not started" },
   };
   let usage = zeroUsage();
   let error: string | undefined;
@@ -111,6 +117,26 @@ export async function runWorker(opts: WorkerOptions): Promise<RunResult> {
       usage = result.usage;
       error = result.abort;
     }
+
+    // 4. Morning digest to yourself. Sent even after problems, with a note about them.
+    if (!opts.digest) {
+      stats.digest = { skipped: "digest off" };
+    } else {
+      const problems = [
+        ...stats.sourceErrors.map((e) => `couldn't fetch ${e.source}: ${e.error}`),
+        ...("failed" in stats.ranking && stats.ranking.failed.length ? [`${stats.ranking.failed.length} postings failed to rank`] : []),
+        ...(error ? [`Claude scoring stopped: ${error}`] : []),
+      ];
+      const digest = await sendDigest(db, { runId, ...opts.digest, problems });
+      stats.digest = digest;
+      if ("status" in digest) {
+        log(
+          digest.status === "sent"
+            ? `Digest sent to ${digest.recipient}: ${digest.included} of ${digest.matches} new matches`
+            : `Digest failed: ${digest.error}`,
+        );
+      }
+    }
   } catch (err) {
     error = (err as Error).message;
     throw err;
@@ -135,7 +161,10 @@ function runStatus(stats: RunStats, error: string | undefined, opts: WorkerOptio
   const invalidJobs = Object.values(stats.sources).some((s) => s.invalid > 0);
   const skippedForMissingProfile =
     "skipped" in stats.ranking && stats.ranking.skipped === "no profile facts" && !!opts.embedder;
-  return stats.sourceErrors.length || failedScores || invalidJobs || skippedForMissingProfile ? "partial" : "succeeded";
+  const digestFailed = "status" in stats.digest && stats.digest.status === "failed";
+  return stats.sourceErrors.length || failedScores || invalidJobs || skippedForMissingProfile || digestFailed
+    ? "partial"
+    : "succeeded";
 }
 
 type LoadedProfile = ProfileForScoring & RankerProfile & { resumeIds: Map<string, number> };

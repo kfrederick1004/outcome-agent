@@ -14,6 +14,7 @@
     "fixtures:record-claude": "pnpm --filter @outcome/worker record-claude-fixture",
     "dev": "pnpm --filter @outcome/web dev",
     "test": "vitest run",
+    "gmail:auth": "pnpm --filter @outcome/worker gmail-auth",
     "typecheck": "pnpm -r typecheck"
   },
   "devDependencies": {

@@ -9,7 +9,7 @@ An AI agent that runs my job and contract search with a human in the loop. It fi
   2. **Rank locally (free)**: `worker/src/ranking/` scores every new posting against `profile_facts` with no API calls: local embeddings (bge-small via Transformers.js) match requirement lines to profile facts, BM25 adds keyword overlap, and rules read seniority, location and pay against the `preferences:` section of profile.yaml. Same output shape as Claude's. Stored in `scores` with model `local:…` and prompt version `ranker.vN`; bump `RANKER_VERSION` when ranking logic changes.
   3. **Score fit with Claude**: Claude scores the best-ranked postings (at most `SCORING_MAX_PER_RUN`, default 0 = off) against `profile_facts` with tool use. Output: overall score 0–100, sub-scores (skills, seniority, domain, location, pay), reasons that cite the posting line and the profile fact used.
   4. **Draft outreach**: for scores of 75 and up, find a contact and draft a short email; pick the best resume version.
-  5. **Notify**: send one morning email digest of new matches.
+  5. **Notify**: email one morning digest of new matches (score ≥ `MATCH_THRESHOLD`, default 60, not in an earlier digest) through the Gmail API, to my own address only (`worker/src/gmail/`, setup in `docs/gmail-setup.md`). Each attempt is recorded in `digests`.
 - **Review app** (`web/`): Next.js. Screens: Today, Match detail, Pipeline, Profile, Analytics, Sources and settings.
 - **Inbox watcher**: reads replies from Gmail, Claude classifies them (interview, question, rejection), updates `applications` and `events`.
 - **Database**: Postgres, one schema shared by worker and web via `db/`.
@@ -20,7 +20,7 @@ TypeScript (strict), Node 22, Next.js (App Router), Postgres 16, Drizzle ORM and
 
 ## Data model
 
-profile_facts, resume_versions, sources, postings, scores, outreach_drafts, applications, events, runs. Every Claude call records model, input and output tokens and cost on its row or in `runs`.
+profile_facts, resume_versions, sources, postings, scores, outreach_drafts, applications, events, runs, digests. Every Claude call records model, input and output tokens and cost on its row or in `runs`.
 
 ## Rules (never break these)
 
@@ -40,7 +40,8 @@ Use Node 22 (`nvm use`, see `.nvmrc`).
 - `pnpm db:migrate`: run migrations
 - `pnpm db:generate`: generate a migration after changing `db/src/schema.ts`
 - `pnpm db:seed`: load `profile.yaml` and `sources.yaml` into the database
-- `pnpm worker:run`: run one full worker pass now (`--no-score` to ingest only, `--no-claude` to rank without Claude, `--limit N` to have Claude score up to N)
+- `pnpm worker:run`: run one full worker pass now (`--no-score` to ingest only, `--no-claude` to rank without Claude, `--no-digest` to skip the email, `--limit N` to have Claude score up to N)
+- `pnpm gmail:auth`: sign in to Gmail once so the worker can email you the digest (see `docs/gmail-setup.md`)
 - `pnpm dev`: run the review app
 - `pnpm test`: run tests (in-memory PGlite; no Docker or network needed)
 - `pnpm typecheck`: typecheck every package

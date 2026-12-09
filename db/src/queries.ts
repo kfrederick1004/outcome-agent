@@ -1,6 +1,6 @@
 import { and, desc, eq, gte, inArray, isNotNull } from "drizzle-orm";
 import { loadRootEnv, type Db } from "./client";
-import { LOCAL_MODEL_PREFIX, postings, resumeVersions, scores } from "./schema";
+import { LOCAL_MODEL_PREFIX, postings, resumeVersions, scores, sources, type SourceType } from "./schema";
 
 export type TodayItem = {
   postingId: number;
@@ -8,6 +8,8 @@ export type TodayItem = {
   company: string;
   location: string | null;
   url: string;
+  /** Where the posting came from, for attribution ("via Remotive"). */
+  sourceType: SourceType;
   firstSeenAt: Date;
   score: typeof scores.$inferSelect;
   recommendedResume: string | null;
@@ -43,9 +45,10 @@ export async function listTodayPostings(
 ): Promise<TodayItem[]> {
   const since = new Date((opts.now ?? new Date()).getTime() - 24 * 60 * 60 * 1000);
   const rows = await db
-    .select({ posting: postings, score: scores, resumeLabel: resumeVersions.label })
+    .select({ posting: postings, score: scores, resumeLabel: resumeVersions.label, sourceType: sources.type })
     .from(scores)
     .innerJoin(postings, eq(scores.postingId, postings.id))
+    .innerJoin(sources, eq(postings.sourceId, sources.id))
     .leftJoin(resumeVersions, eq(scores.recommendedResumeVersionId, resumeVersions.id))
     .where(opts.all ? undefined : gte(postings.firstSeenAt, since))
     .orderBy(desc(scores.createdAt));
@@ -67,12 +70,13 @@ export async function listTodayPostings(
     : [];
 
   return [...latest.values()]
-    .map(({ posting, score, resumeLabel }) => ({
+    .map(({ posting, score, resumeLabel, sourceType }) => ({
       postingId: posting.id,
       title: posting.title,
       company: posting.company,
       location: posting.location,
       url: posting.url,
+      sourceType,
       firstSeenAt: posting.firstSeenAt,
       score,
       recommendedResume: resumeLabel,
