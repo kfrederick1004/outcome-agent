@@ -1,6 +1,6 @@
-import { digests, listTodayPostings, sources, type Db, type TodayItem } from "@outcome/db";
+import { digests, listOutbox, listTodayPostings, sources, type Db, type OutboxItem, type TodayItem } from "@outcome/db";
 import { and, asc, desc, eq, gt } from "drizzle-orm";
-import type { SelfMailer } from "./gmail/gmail";
+import type { SelfMailer } from "@outcome/db";
 
 /** Most matches in one email; the rest come the next morning, best first. */
 export const DIGEST_MAX_ITEMS = 25;
@@ -58,14 +58,25 @@ export function renderDigest(opts: {
   problems?: string[];
   /** Companies whose boards were added by YC discovery since the last digest. */
   newBoards?: string[];
+  /** Emails waiting for you to review and send. */
+  outbox?: OutboxItem[];
 }): DigestEmail {
   const { items, total, threshold } = opts;
+  const outbox = opts.outbox ?? [];
+  const OUTBOX_URL = `${TODAY_URL}/outbox`;
+  const outboxLines = outbox.map(
+    (d) => `${d.kind === "outreach" ? "Outreach" : `Follow-up ${d.sequence}`}: ${d.title} at ${d.company}${d.toEmail ? ` (to ${d.toEmail})` : " (needs a recipient)"}`,
+  );
+  const outboxIntro = outbox.length
+    ? `${outbox.length} email${outbox.length === 1 ? "" : "s"} ready for you to review and send: ${OUTBOX_URL}`
+    : null;
   const problems = opts.problems ?? [];
   const more = total - items.length;
   const top = items[0];
+  const toSend = outbox.length ? `${outbox.length} email${outbox.length === 1 ? "" : "s"} to send · ` : "";
   const subject = top
-    ? `Outcome Agent: ${total} new match${total === 1 ? "" : "es"} · top ${top.score.overall}: ${top.title} at ${top.company}`
-    : "Outcome Agent: no new matches today";
+    ? `Outcome Agent: ${toSend}${total} new match${total === 1 ? "" : "es"} · top ${top.score.overall}: ${top.title} at ${top.company}`
+    : `Outcome Agent: ${toSend}no new matches${toSend ? "" : " today"}`;
 
   const meta = (i: TodayItem) =>
     [i.company, i.location, i.score.employmentType !== "unknown" && i.score.employmentType.replace("_", " "), VIA[i.sourceType]]
@@ -88,6 +99,7 @@ export function renderDigest(opts: {
   ].filter(Boolean) as string[];
 
   const text = [
+    ...(outboxIntro ? [outboxIntro, ...outboxLines.map((l) => `  - ${l}`), ""] : []),
     intro,
     ...problems.map((p) => `Note: ${p}`),
     "",
@@ -106,6 +118,11 @@ export function renderDigest(opts: {
 
   const muted = "color:#666;font-size:13px";
   const html = `<!doctype html><html><body style="font:15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;max-width:640px;margin:0 auto;padding:16px;color:#1a1a1a">
+${
+  outboxIntro
+    ? `<div style="background:#eff6ff;border-radius:8px;padding:10px 14px;margin-bottom:12px"><b>${outbox.length} email${outbox.length === 1 ? "" : "s"} ready to send.</b> <a href="${OUTBOX_URL}">Review in your Outbox</a><ul style="margin:6px 0 0;padding-left:18px">${outboxLines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></div>`
+    : ""
+}
 <p>${esc(intro)}</p>
 ${problems.map((p) => `<p style="color:#b42318;font-size:13px">Note: ${esc(p)}</p>`).join("\n")}
 ${items
@@ -143,6 +160,7 @@ export async function sendDigest(
     threshold: opts.threshold,
     problems: opts.problems,
     newBoards: await newBoards(db),
+    outbox: await listOutbox(db),
   });
   const base = {
     runId: opts.runId,

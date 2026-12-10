@@ -107,9 +107,23 @@ export type Packet = {
 const usd = (n: number) => `$${n.toLocaleString("en-US")}`;
 
 /** "x" or "x." → "x." */
-const sentence = (s: string) => (/[.!?]$/.test(s.trim()) ? s.trim() : `${s.trim()}.`);
+export const sentence = (s: string) => (/[.!?]$/.test(s.trim()) ? s.trim() : `${s.trim()}.`);
 /** A posting line quoted at the end of a sentence: one period, inside the quotes. */
-const quotedEnd = (q: string) => `"${q.trim().replace(/[.,;:!?]+$/, "")}."`;
+export const quotedEnd = (q: string) => `"${q.trim().replace(/[.,;:!?]+$/, "")}."`;
+
+/**
+ * What the posting asks for, paired with your facts that show it: from the score's strengths
+ * about experience (skills, domain, seniority), not preferences like location or pay.
+ */
+export function evidencePairs(m: Pick<MatchDetail, "score" | "facts">): { quote: string; facts: string[] }[] {
+  return (m.score?.reasons ?? [])
+    .filter((r) => r.polarity === "strength" && ["skills", "domain", "seniority"].includes(r.dimension))
+    .map((r) => ({
+      quote: r.postingQuote,
+      facts: r.factKeys.map((k) => m.facts.get(k)).filter((f) => f && f.kind !== "preference").map((f) => f!.content),
+    }))
+    .filter((e) => e.facts.length);
+}
 
 /** Drafts to copy into the company's form. Built from your profile and the score; nothing is sent anywhere. */
 export function buildPacket(m: MatchDetail): Packet {
@@ -133,15 +147,7 @@ export function buildPacket(m: MatchDetail): Packet {
     (k) => a?.[k] === undefined,
   );
 
-  // Requirement → evidence pairs from the score's strengths that cite experience, not preferences.
-  const reasons = m.score?.reasons ?? [];
-  const evidence = reasons
-    .filter((r) => r.polarity === "strength" && ["skills", "domain", "seniority"].includes(r.dimension))
-    .map((r) => ({
-      quote: r.postingQuote,
-      facts: r.factKeys.map((k) => m.facts.get(k)).filter((f) => f && f.kind !== "preference").map((f) => f!.content),
-    }))
-    .filter((e) => e.facts.length);
+  const evidence = evidencePairs(m);
   const pairs = evidence.slice(0, 3);
   const experience = [...new Set(evidence.flatMap((e) => e.facts))].slice(0, 4);
 

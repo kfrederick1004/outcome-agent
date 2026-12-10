@@ -1,7 +1,16 @@
-import { LOCAL_MODEL_PREFIX, SUB_SCORE_KEYS, buildPacket, getMatch } from "@outcome/db";
+import {
+  LOCAL_MODEL_PREFIX,
+  SUB_SCORE_KEYS,
+  buildPacket,
+  draftsForPosting,
+  getMatch,
+  linkedinSearches,
+  refreshContacts,
+} from "@outcome/db";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { getDb } from "../../../lib/db";
+import { AddContact } from "./contacts";
 import { ApplyPanel } from "./packet";
 
 export const dynamic = "force-dynamic";
@@ -16,6 +25,8 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
 
   const { posting, score, application, resume } = match;
   const packet = buildPacket(match);
+  const people = await refreshContacts(getDb(), id);
+  const emails = await draftsForPosting(getDb(), id);
   const local = score?.model.startsWith(LOCAL_MODEL_PREFIX) ?? false;
   // Once applied, show what you kept, not fresh drafts.
   const answers = application?.status === "applied" && application.answers.length ? application.answers : packet.answers;
@@ -64,6 +75,56 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
         status={application?.status ?? null}
         appliedAt={application?.appliedAt?.toISOString() ?? null}
       />
+
+      <section>
+        <h2>Contacts and follow-up</h2>
+        {people.length > 0 ? (
+          <ul>
+            {people.map((c) => (
+              <li key={c.id}>
+                {c.name ? `${c.name} ` : ""}
+                {c.email && <code>{c.email}</code>}{" "}
+                <span className="muted small">{c.source === "manual" ? "added by you" : c.note ? `from the posting: “${c.note}”` : ""}</span>
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="muted">
+            The posting names no one to write to. Look yourself, then add them here:{" "}
+            {linkedinSearches(posting.company).map((l, i) => (
+              <span key={l.url}>
+                {i > 0 && " · "}
+                <a href={l.url} target="_blank" rel="noreferrer">
+                  {l.label} ↗
+                </a>
+              </span>
+            ))}
+          </p>
+        )}
+        <AddContact postingId={posting.id} />
+        {emails.length > 0 ? (
+          <ul className="emails">
+            {emails.map((e) => (
+              <li key={e.id}>
+                {e.kind === "outreach" ? "Outreach" : `Follow-up ${e.sequence}`}: <strong>{e.status}</strong>
+                {e.toEmail ? ` to ${e.toEmail}` : ""}
+                {e.sentAt ? ` on ${e.sentAt.toLocaleDateString()}` : ""}
+                {e.status === "draft" && (
+                  <>
+                    {" "}
+                    · <Link href="/outbox">review in Outbox</Link>
+                  </>
+                )}
+              </li>
+            ))}
+          </ul>
+        ) : (
+          <p className="muted small">
+            When you mark this applied, the agent drafts an introduction to the best contact here, and follow-ups 5 and 12
+            weekdays later. They wait in your Outbox until you send them.
+          </p>
+        )}
+      </section>
 
       {score && score.reasons.length > 0 && (
         <section>

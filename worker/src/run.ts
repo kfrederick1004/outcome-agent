@@ -1,4 +1,5 @@
 import {
+  scheduleFollowUps,
   LOCAL_MODEL_PREFIX,
   PREFERENCES_FACT_KEY,
   PreferencesSchema,
@@ -15,7 +16,7 @@ import { and, desc, eq, isNull, notLike, sql } from "drizzle-orm";
 import { createHash } from "node:crypto";
 import { sendDigest, type DigestStats } from "./digest";
 import { discoverYc, type DiscoveryConfig, type DiscoveryStats } from "./discovery/yc";
-import type { SelfMailer } from "./gmail/gmail";
+import type { SelfMailer } from "@outcome/db";
 import { ingestPostings, type IngestStats } from "./ingest";
 import type { Embedder } from "./ranking/embedder";
 import { RANKER_VERSION, prepareRanker, rankPosting, type RankerProfile } from "./ranking/rank";
@@ -64,6 +65,7 @@ export type RunStats = {
         unknownResumeLabels: string[];
         remaining: number;
       };
+  followThrough: { outreach: number; followUps: number } | { failed: string };
   digest: DigestStats;
 };
 
@@ -80,6 +82,7 @@ export async function runWorker(opts: WorkerOptions): Promise<RunResult> {
     sourceErrors: [],
     ranking: { skipped: "not started" },
     scoring: { skipped: "not started" },
+    followThrough: { outreach: 0, followUps: 0 },
     digest: { skipped: "not started" },
   };
   let usage = zeroUsage();
@@ -144,7 +147,17 @@ export async function runWorker(opts: WorkerOptions): Promise<RunResult> {
       error = result.abort;
     }
 
-    // 4. Morning digest to yourself. Sent even after problems, with a note about them.
+    // 4. Follow-through: outreach and follow-up drafts for your Outbox. Nothing is sent here.
+    try {
+      stats.followThrough = await scheduleFollowUps(db);
+      const f = stats.followThrough;
+      if (f.outreach || f.followUps) log(`Follow-through: drafted ${f.outreach} outreach and ${f.followUps} follow-up emails for your Outbox`);
+    } catch (err) {
+      stats.followThrough = { failed: (err as Error).message };
+      log(`Follow-through failed: ${(err as Error).message}`);
+    }
+
+    // 5. Morning digest to yourself. Sent even after problems, with a note about them.
     if (!opts.digest) {
       stats.digest = { skipped: "digest off" };
     } else {
@@ -191,7 +204,7 @@ function runStatus(stats: RunStats, error: string | undefined, opts: WorkerOptio
   const skippedForMissingProfile =
     "skipped" in stats.ranking && stats.ranking.skipped === "no profile facts" && !!opts.embedder;
   const digestFailed = "status" in stats.digest && stats.digest.status === "failed";
-  const discoveryFailed = "failed" in stats.discovery;
+  const discoveryFailed = "failed" in stats.discovery || "failed" in stats.followThrough;
   return stats.sourceErrors.length || failedScores || invalidJobs || skippedForMissingProfile || digestFailed || discoveryFailed
     ? "partial"
     : "succeeded";

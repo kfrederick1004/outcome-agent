@@ -1,6 +1,6 @@
 "use server";
 
-import { markApplied, recordOpened, unmarkApplied, type PacketAnswer } from "@outcome/db";
+import { addContact, draftOutreach, markApplied, recordOpened, unmarkApplied, type PacketAnswer } from "@outcome/db";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
 import { getDb } from "../../../lib/db";
@@ -22,13 +22,28 @@ export async function submittedApplication(
   resumeVersionId: number | null,
   answers: PacketAnswer[],
 ): Promise<void> {
-  await markApplied(getDb(), Id.parse(postingId), { resumeVersionId: ResumeId.parse(resumeVersionId), answers: Answers.parse(answers) });
-  revalidatePath(`/match/${postingId}`);
-  revalidatePath("/");
+  const id = Id.parse(postingId);
+  await markApplied(getDb(), id, { resumeVersionId: ResumeId.parse(resumeVersionId), answers: Answers.parse(answers) });
+  // The agent's next step: an outreach draft for your Outbox. Nothing is sent.
+  await draftOutreach(getDb(), id);
+  revalidatePath("/", "layout");
 }
 
 export async function undoSubmitted(postingId: number): Promise<void> {
   await unmarkApplied(getDb(), Id.parse(postingId));
   revalidatePath(`/match/${postingId}`);
   revalidatePath("/");
+}
+
+const Contact = z.object({ name: z.string().max(200).nullable(), email: z.string().max(320) });
+
+export async function addContactAction(postingId: number, contact: { name: string | null; email: string }): Promise<{ ok: boolean; error?: string }> {
+  try {
+    const c = Contact.parse(contact);
+    await addContact(getDb(), Id.parse(postingId), c);
+    revalidatePath(`/match/${postingId}`);
+    return { ok: true };
+  } catch (err) {
+    return { ok: false, error: (err as Error).message };
+  }
 }

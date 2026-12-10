@@ -11,7 +11,7 @@ import {
   emailFromIdToken,
   readGmailEnv,
   type SelfMailer,
-} from "../src/gmail/gmail";
+} from "@outcome/db";
 import { runWorker } from "../src/run";
 import { DEFAULT_SCORING_CONFIG } from "../src/scoring/score";
 import { fakeEmbedder, fakeFetch, fixturePath, greenhouseFixture } from "./helpers";
@@ -137,6 +137,23 @@ describe("digest", () => {
     expect(email.html).toContain("Engineer &lt;script&gt;");
     expect(email.html).not.toContain("<script>");
     expect(email.text).toContain("Nothing has been sent or applied for.");
+  });
+
+  it("puts emails waiting in your Outbox at the top, and in the subject", async () => {
+    const items = await newMatches(db, 0);
+    const outbox = [
+      { id: 1, kind: "follow_up", sequence: 1, toEmail: "jane@acme.dev", title: "Backend Engineer", company: "Acme" },
+      { id: 2, kind: "outreach", sequence: 0, toEmail: null, title: "AI Engineer", company: "Beta" },
+    ] as unknown as Parameters<typeof renderDigest>[0]["outbox"];
+    const email = renderDigest({ items: items.slice(0, 1), total: 1, threshold: 60, outbox });
+    expect(email.subject).toMatch(/^Outcome Agent: 2 emails to send · 1 new match · top /);
+    expect(email.text.split("\n").slice(0, 3)).toEqual([
+      "2 emails ready for you to review and send: http://localhost:3000/outbox",
+      "  - Follow-up 1: Backend Engineer at Acme (to jane@acme.dev)",
+      "  - Outreach: AI Engineer at Beta (needs a recipient)",
+    ]);
+    expect(email.html).toContain('<a href="http://localhost:3000/outbox">Review in your Outbox</a>');
+    expect(renderDigest({ items: [], total: 0, threshold: 60, outbox }).subject).toBe("Outcome Agent: 2 emails to send · no new matches");
   });
 
   it("runs as the last step of a worker run and marks the run partial when sending fails", async () => {

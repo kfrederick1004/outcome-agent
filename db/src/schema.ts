@@ -255,7 +255,14 @@ export const applications = pgTable("applications", {
   updatedAt: updatedAt(),
 });
 
-export const EVENT_KINDS = ["application_opened", "application_submitted", "application_unsubmitted"] as const;
+export const EVENT_KINDS = [
+  "application_opened",
+  "application_submitted",
+  "application_unsubmitted",
+  "draft_created",
+  "draft_sent",
+  "draft_discarded",
+] as const;
 export type EventKind = (typeof EVENT_KINDS)[number];
 
 /** What happened to an application, in order. The inbox watcher (milestone 4) adds replies here. */
@@ -271,4 +278,68 @@ export const events = pgTable(
     createdAt: createdAt(),
   },
   (t) => [index("events_application_idx").on(t.applicationId)],
+);
+
+export const CONTACT_SOURCES = ["posting", "manual"] as const;
+export type ContactSource = (typeof CONTACT_SOURCES)[number];
+
+/**
+ * People to write to about a posting: only those named on the posting itself (an email or a named
+ * hiring contact) or added by you. Never scraped from LinkedIn (see CLAUDE.md).
+ */
+export const contacts = pgTable(
+  "contacts",
+  {
+    id: serial("id").primaryKey(),
+    postingId: integer("posting_id")
+      .notNull()
+      .references(() => postings.id, { onDelete: "cascade" }),
+    name: text("name"),
+    email: text("email"),
+    /** "Hiring manager", "Recruiting", or the posting line it came from. */
+    note: text("note"),
+    source: text("source").$type<ContactSource>().notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [unique("contacts_posting_email_unique").on(t.postingId, t.email)],
+);
+
+export const DRAFT_KINDS = ["outreach", "follow_up"] as const;
+export type DraftKind = (typeof DRAFT_KINDS)[number];
+/** "draft": waiting in your Outbox. "sent": you clicked Send (or said you sent it yourself). */
+export const DRAFT_STATUSES = ["draft", "sent", "discarded"] as const;
+export type DraftStatus = (typeof DRAFT_STATUSES)[number];
+
+/**
+ * Emails the agent drafted for you. Nothing here is sent unless you click Send on it in the
+ * Outbox; a draft due later (a follow-up) only appears there once `dueAt` has passed.
+ */
+export const outreachDrafts = pgTable(
+  "outreach_drafts",
+  {
+    id: serial("id").primaryKey(),
+    applicationId: integer("application_id")
+      .notNull()
+      .references(() => applications.id, { onDelete: "cascade" }),
+    kind: text("kind").$type<DraftKind>().notNull(),
+    /** 1 for the first follow-up, 2 for the second; 0 for outreach. */
+    sequence: integer("sequence").notNull().default(0),
+    toEmail: text("to_email"),
+    toName: text("to_name"),
+    subject: text("subject").notNull(),
+    body: text("body").notNull(),
+    status: text("status").$type<DraftStatus>().notNull().default("draft"),
+    dueAt: timestamp("due_at", { withTimezone: true }).notNull().defaultNow(),
+    /** Which writer produced it: "template.v1" now, a Claude model and prompt version later. */
+    writer: text("writer").notNull(),
+    sentAt: timestamp("sent_at", { withTimezone: true }),
+    /** "gmail" when sent from the app, "manual" when you sent it yourself and said so. */
+    sentVia: text("sent_via"),
+    gmailMessageId: text("gmail_message_id"),
+    gmailThreadId: text("gmail_thread_id"),
+    error: text("error"),
+    createdAt: createdAt(),
+    updatedAt: updatedAt(),
+  },
+  (t) => [unique("outreach_drafts_application_kind_seq_unique").on(t.applicationId, t.kind, t.sequence)],
 );

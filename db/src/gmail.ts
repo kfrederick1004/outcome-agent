@@ -1,11 +1,14 @@
 import { randomUUID } from "node:crypto";
 import { z } from "zod";
-import type { FetchFn } from "../sources/types";
+/** fetch, or a stand-in for tests. */
+export type FetchFn = (url: string, init?: RequestInit) => Promise<Response>;
 
 /**
- * Gmail access for the morning digest. The only send path is `sendToSelf`: the recipient is
- * always the address you signed in with, never a parameter. Outreach (milestone 3) will be
- * saved as drafts and never sent. See CLAUDE.md.
+ * Gmail access. Two send paths, nothing else:
+ * - `sendToSelf` for the morning digest: the recipient is always the address you signed in
+ *   with, never a parameter.
+ * - `createGmailDraftSender` for an outreach or follow-up draft you clicked Send on in the
+ *   Outbox. Nothing sends to anyone else on a schedule or without that click. See CLAUDE.md.
  */
 
 export const GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
@@ -179,6 +182,54 @@ export function createGmailSelfMailer(env: GmailEnv, fetchFn: FetchFn = fetch): 
         throw new GmailError(`Gmail send failed (HTTP ${res.status}): ${json.error?.message ?? "no message id"}`, res.status);
       }
       return { id: json.id };
+    },
+  };
+}
+
+/** A plain-text message, for emails to other people (outreach and follow-ups). */
+export function buildPlainMime(opts: { from: string; to: string; subject: string; text: string }): string {
+  return [
+    `From: ${opts.from}`,
+    `To: ${opts.to}`,
+    `Subject: ${encodeHeader(opts.subject)}`,
+    "MIME-Version: 1.0",
+    "Content-Type: text/plain; charset=UTF-8",
+    "Content-Transfer-Encoding: base64",
+    "",
+    Buffer.from(opts.text, "utf8").toString("base64").replace(/.{76}/g, "$&\r\n"),
+    "",
+  ].join("\r\n");
+}
+
+export type DraftSender = {
+  address: string;
+  /**
+   * Sends one email you approved. Only the Outbox's Send button calls this, for one draft you
+   * clicked Send on (see sendDraft in outreach.ts). `threadId` keeps a follow-up in the same thread.
+   */
+  send(message: { to: string; subject: string; text: string; threadId?: string | null }): Promise<{ id: string; threadId: string | null }>;
+};
+
+export function createGmailDraftSender(env: GmailEnv, fetchFn: FetchFn = fetch): DraftSender {
+  return {
+    address: env.address,
+    async send({ to, subject, text, threadId }) {
+      const token = await tokenRequest(
+        { client_id: env.clientId, client_secret: env.clientSecret, refresh_token: env.refreshToken, grant_type: "refresh_token" },
+        fetchFn,
+      );
+      const raw = Buffer.from(buildPlainMime({ from: env.address, to, subject, text }), "utf8").toString("base64url");
+      const res = await fetchFn(GMAIL_SEND_URL, {
+        method: "POST",
+        headers: { authorization: `Bearer ${token.access_token}`, "content-type": "application/json" },
+        body: JSON.stringify(threadId ? { raw, threadId } : { raw }),
+        signal: AbortSignal.timeout(30_000),
+      });
+      const json = (await res.json().catch(() => ({}))) as { id?: string; threadId?: string; error?: { message?: string } };
+      if (!res.ok || !json.id) {
+        throw new GmailError(`Gmail send failed (HTTP ${res.status}): ${json.error?.message ?? "no message id"}`, res.status);
+      }
+      return { id: json.id, threadId: json.threadId ?? null };
     },
   };
 }

@@ -11,7 +11,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import path from "node:path";
 import { loadRootEnv, repoRoot } from "@outcome/db";
-import { authUrl, exchangeCode } from "../src/gmail/gmail";
+import { authUrl, exchangeCode } from "@outcome/db";
 
 loadRootEnv();
 const clientId = process.env.GMAIL_CLIENT_ID?.trim();

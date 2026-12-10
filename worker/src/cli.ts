@@ -3,7 +3,7 @@ import Anthropic from "@anthropic-ai/sdk";
 import { createDb, loadRootEnv, readMatchThreshold } from "@outcome/db";
 import { readWorkerConfig } from "./config";
 import { readDiscoveryConfig } from "./discovery/yc";
-import { createGmailSelfMailer, readGmailEnv } from "./gmail/gmail";
+import { createGmailSelfMailer, readGmailEnv } from "@outcome/db";
 import { createLocalEmbedder, type Embedder } from "./ranking/embedder";
 import { runWorker, type WorkerOptions } from "./run";
 import type { CreateMessage } from "./scoring/score";
