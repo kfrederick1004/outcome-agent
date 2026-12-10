@@ -37,6 +37,7 @@ export async function ingestPostings(db: Db, sourceId: number, items: Normalized
     const hash = contentHash(item);
     const fields = {
       url: item.url,
+      applyUrl: item.applyUrl ?? null,
       title: item.title,
       company: item.company,
       location: item.location,
@@ -54,7 +55,11 @@ export async function ingestPostings(db: Db, sourceId: number, items: Normalized
         .where(and(eq(postings.sourceId, sourceId), eq(postings.externalId, item.externalId)));
 
       if (existing && existing.contentHash === hash) {
-        await tx.update(postings).set({ lastSeenAt: sql`now()` }).where(eq(postings.id, existing.id));
+        // applyUrl isn't part of the content hash; refresh it so older rows pick it up.
+        await tx
+          .update(postings)
+          .set({ lastSeenAt: sql`now()`, applyUrl: fields.applyUrl })
+          .where(eq(postings.id, existing.id));
         stats.unchanged++;
         return;
       }

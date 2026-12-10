@@ -44,8 +44,34 @@ export function renderPreferences(p: Preferences): string {
   return parts.filter(Boolean).join(" ");
 }
 
+/**
+ * Your details for application forms, shown in the apply packet for copying. Stored in the
+ * settings table, not as profile facts, so they never reach ranking or Claude prompts.
+ */
+export const ApplicantSchema = z.strictObject({
+  name: z.string().trim().min(1).optional(),
+  email: z.email().optional(),
+  phone: z.string().trim().min(1).optional(),
+  /** Where you live, as forms ask for it ("Houston, TX"). */
+  location: z.string().trim().min(1).optional(),
+  linkedin: z.url().optional(),
+  github: z.url().optional(),
+  website: z.url().optional(),
+  /** As you'd answer "Are you authorized to work in the US?" ("Yes, US citizen"). */
+  work_authorization: z.string().trim().min(1).optional(),
+  requires_sponsorship: z.boolean().optional(),
+  willing_to_relocate: z.boolean().optional(),
+  /** "Two weeks after an offer", "Immediately". */
+  earliest_start: z.string().trim().min(1).optional(),
+  /** Answers you reuse, by question: "How did you hear about us?": "Company careers page". */
+  answers: z.record(z.string().trim().min(1), z.string().trim().min(1)).default({}),
+});
+export type Applicant = z.infer<typeof ApplicantSchema>;
+export const APPLICANT_SETTINGS_KEY = "applicant";
+
 export const ProfileFileSchema = z.strictObject({
   preferences: PreferencesSchema.optional(),
+  applicant: ApplicantSchema.optional(),
   facts: z
     .array(
       z.strictObject({

@@ -76,6 +76,8 @@ export const postings = pgTable(
       .references(() => sources.id, { onDelete: "cascade" }),
     externalId: text("external_id").notNull(),
     url: text("url").notNull(),
+    /** The application form itself when the board gives one (Ashby, Lever); otherwise null and `url` is used. */
+    applyUrl: text("apply_url"),
     title: text("title").notNull(),
     company: text("company").notNull(),
     location: text("location"),
@@ -215,4 +217,58 @@ export const discoveryChecks = pgTable(
     checkedAt: timestamp("checked_at", { withTimezone: true }).notNull().defaultNow(),
   },
   (t) => [unique("discovery_checks_origin_key_unique").on(t.origin, t.key)],
+);
+
+/**
+ * Small key/value settings written by `pnpm db:seed`, kept out of profile_facts so they never
+ * reach ranking or Claude prompts. "applicant" holds your contact details for application forms.
+ */
+export const settings = pgTable("settings", {
+  key: text("key").primaryKey(),
+  value: jsonb("value").$type<Record<string, unknown>>().notNull(),
+  updatedAt: updatedAt(),
+});
+
+/**
+ * Where you are with each posting. "opened": you opened its application form from the app.
+ * "applied": you said you submitted it. Milestone 4 adds the stages after that.
+ */
+export const APPLICATION_STATUSES = ["opened", "applied"] as const;
+export type ApplicationStatus = (typeof APPLICATION_STATUSES)[number];
+
+/** One question from the application packet and the answer you kept for it. */
+export type PacketAnswer = { id: string; question: string; answer: string };
+
+export const applications = pgTable("applications", {
+  id: serial("id").primaryKey(),
+  postingId: integer("posting_id")
+    .notNull()
+    .unique()
+    .references(() => postings.id, { onDelete: "cascade" }),
+  status: text("status").$type<ApplicationStatus>().notNull(),
+  resumeVersionId: integer("resume_version_id").references(() => resumeVersions.id, { onDelete: "set null" }),
+  /** The packet answers as they were when you marked it applied: a record of what you sent. */
+  answers: jsonb("answers").$type<PacketAnswer[]>().notNull().default([]),
+  openedAt: timestamp("opened_at", { withTimezone: true }).notNull().defaultNow(),
+  appliedAt: timestamp("applied_at", { withTimezone: true }),
+  createdAt: createdAt(),
+  updatedAt: updatedAt(),
+});
+
+export const EVENT_KINDS = ["application_opened", "application_submitted", "application_unsubmitted"] as const;
+export type EventKind = (typeof EVENT_KINDS)[number];
+
+/** What happened to an application, in order. The inbox watcher (milestone 4) adds replies here. */
+export const events = pgTable(
+  "events",
+  {
+    id: serial("id").primaryKey(),
+    applicationId: integer("application_id")
+      .notNull()
+      .references(() => applications.id, { onDelete: "cascade" }),
+    kind: text("kind").$type<EventKind>().notNull(),
+    detail: jsonb("detail").$type<Record<string, unknown>>().notNull().default({}),
+    createdAt: createdAt(),
+  },
+  (t) => [index("events_application_idx").on(t.applicationId)],
 );

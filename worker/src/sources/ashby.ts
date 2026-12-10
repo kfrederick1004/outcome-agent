@@ -23,6 +23,7 @@ export const AshbyJobSchema = z.looseObject({
   id: z.string().min(1),
   title: z.string().trim().min(1),
   jobUrl: z.url(),
+  applyUrl: z.url().nullish(),
   location: z.string().nullish(),
   secondaryLocations: z.array(z.looseObject({ location: z.string().nullish() })).nullish(),
   isRemote: z.boolean().nullish(),
@@ -77,6 +78,7 @@ export function normalizeAshbyJob(job: AshbyJob, company: string): NormalizedPos
   return {
     externalId: job.id,
     url: job.jobUrl,
+    applyUrl: job.applyUrl ?? null,
     title: job.title.replace(/\s+/g, " "),
     company,
     location: location || null,

@@ -1,4 +1,11 @@
-import { LOCAL_MODEL_PREFIX, SUB_SCORE_KEYS, listTodayPostings, readMatchThreshold, type TodayItem } from "@outcome/db";
+import {
+  LOCAL_MODEL_PREFIX,
+  SUB_SCORE_KEYS,
+  applicationStatuses,
+  listTodayPostings,
+  readMatchThreshold,
+  type TodayItem,
+} from "@outcome/db";
 import Link from "next/link";
 import { getDb } from "../lib/db";
 
@@ -19,6 +26,7 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
   const below = params.below === "1";
   const threshold = readMatchThreshold();
   const items = await listTodayPostings(getDb(), { all, minScore: below ? undefined : threshold });
+  const statuses = await applicationStatuses(getDb());
   const what = below ? "ranked" : `matches (${threshold}+)`;
 
   return (
@@ -38,13 +46,13 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
           {below ? "" : ", or include postings below the threshold"}.
         </p>
       ) : (
-        items.map((item) => <Posting key={item.postingId} item={item} />)
+        items.map((item) => <Posting key={item.postingId} item={item} status={statuses.get(item.postingId)} />)
       )}
     </main>
   );
 }
 
-function Posting({ item }: { item: TodayItem }) {
+function Posting({ item, status }: { item: TodayItem; status?: { status: string; appliedAt: Date | null } }) {
   const { score } = item;
   const local = score.model.startsWith(LOCAL_MODEL_PREFIX);
   const strengths = score.reasons.filter((r) => r.polarity === "strength");
@@ -58,6 +66,9 @@ function Posting({ item }: { item: TodayItem }) {
         <h2>
           {item.title}{" "}
           <span className={local ? "badge local" : "badge claude"}>{local ? "ranked locally" : "scored by Claude"}</span>
+          {status?.status === "applied" && (
+            <span className="badge applied">applied{status.appliedAt ? ` ${status.appliedAt.toLocaleDateString()}` : ""}</span>
+          )}
         </h2>
         <div className="muted">
           {item.company}
@@ -82,8 +93,11 @@ function Posting({ item }: { item: TodayItem }) {
           ))}
         </ul>
         <div>
-          <a className="apply" href={item.url} target="_blank" rel="noreferrer">
-            Open posting to apply ↗
+          <Link className="button primary" href={`/match/${item.postingId}`}>
+            {status?.status === "applied" ? "View application" : "Apply"}
+          </Link>{" "}
+          <a href={item.url} target="_blank" rel="noreferrer" className="muted">
+            posting ↗
           </a>
           {item.recommendedResume && <span className="muted"> · use resume: {item.recommendedResume}</span>}
         </div>

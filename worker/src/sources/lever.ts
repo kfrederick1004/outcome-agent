@@ -14,6 +14,7 @@ export const LeverPostingSchema = z.looseObject({
   id: z.string().min(1),
   text: z.string().trim().min(1),
   hostedUrl: z.url(),
+  applyUrl: z.url().nullish(),
   createdAt: z.number().nullish(),
   categories: z
     .looseObject({
@@ -71,6 +72,7 @@ export function normalizeLeverPosting(p: LeverPosting, company: string): Normali
   return {
     externalId: p.id,
     url: p.hostedUrl,
+    applyUrl: p.applyUrl ?? null,
     title: p.text.replace(/\s+/g, " "),
     company,
     location: location || null,

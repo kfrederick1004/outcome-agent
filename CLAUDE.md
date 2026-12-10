@@ -11,7 +11,7 @@ An AI agent that runs my job and contract search with a human in the loop. It fi
   3. **Score fit with Claude**: Claude scores the best-ranked postings (at most `SCORING_MAX_PER_RUN`, default 0 = off) against `profile_facts` with tool use. Output: overall score 0–100, sub-scores (skills, seniority, domain, location, pay), reasons that cite the posting line and the profile fact used.
   4. **Draft outreach**: for scores of 75 and up, find a contact and draft a short email; pick the best resume version.
   5. **Notify**: email one morning digest of new matches (score ≥ `MATCH_THRESHOLD`, default 60, not in an earlier digest) through the Gmail API, to my own address only (`worker/src/gmail/`, setup in `docs/gmail-setup.md`). Each attempt is recorded in `digests`.
-- **Review app** (`web/`): Next.js. Screens: Today, Match detail, Pipeline, Profile, Analytics, Sources and settings.
+- **Review app** (`web/`): Next.js, listening on 127.0.0.1 only. Screens: Today, Match detail, Pipeline, Profile, Analytics, Sources and settings. Built so far: Today, and Match detail (`/match/[id]`) with the apply packet: an Apply button that opens the company's own application form (Ashby and Lever give a direct form link, stored as `postings.apply_url`), the recommended resume, your details and drafted answers to copy, and an "I submitted it" button that records the application. Drafts come from `db/src/apply.ts` (no Claude call).
 - **Inbox watcher**: reads replies from Gmail, Claude classifies them (interview, question, rejection), updates `applications` and `events`.
 - **Database**: Postgres, one schema shared by worker and web via `db/`.
 
@@ -21,12 +21,12 @@ TypeScript (strict), Node 22, Next.js (App Router), Postgres 16, Drizzle ORM and
 
 ## Data model
 
-profile_facts, resume_versions, sources, postings, scores, outreach_drafts, applications, events, runs, digests, discovery_checks. `sources.origin` is `config` (sources.yaml) or `yc` (discovered). Every Claude call records model, input and output tokens and cost on its row or in `runs`.
+profile_facts, resume_versions, sources, postings, scores, outreach_drafts, applications, events, runs, digests, discovery_checks, settings. `settings.applicant` holds contact details for forms (from `applicant:` in profile.yaml); it is kept out of profile_facts so it never reaches ranking or Claude. `sources.origin` is `config` (sources.yaml) or `yc` (discovered). Every Claude call records model, input and output tokens and cost on its row or in `runs`.
 
 ## Rules (never break these)
 
 - Never send an email. Outreach is saved as a Gmail **draft** only; I press Send.
-- Never submit an application. The app links to the posting; I click Apply.
+- Never submit an application. The Apply button opens the company's own form; I fill it in and click Submit there. The app only records what I tell it.
 - Contacts come from the company's team page or the hiring team or job poster named on the posting. Do not scrape LinkedIn: at most, generate a LinkedIn search link for me to open.
 - Respect each source's terms and rate limits; use public APIs, not scraping, wherever one exists.
 - Secrets live in `.env` only (`ANTHROPIC_API_KEY`, `DATABASE_URL`, Gmail OAuth). Never commit them; keep `.env.example` current.
@@ -44,7 +44,7 @@ Use Node 22 (`nvm use`, see `.nvmrc`).
 - `pnpm worker:run`: run one full worker pass now (`--no-score` to ingest only, `--no-claude` to rank without Claude, `--no-digest` to skip the email, `--no-discover` to skip YC discovery, `--limit N` to have Claude score up to N)
 - `pnpm schedule:install` / `schedule:uninstall` / `schedule:status`: the macOS launchd job that runs `scripts/daily-run.sh` (starts Docker and Postgres, then `worker:run`) daily at 6:00 local time; logs in `logs/`
 - `pnpm gmail:auth`: sign in to Gmail once so the worker can email you the digest (see `docs/gmail-setup.md`)
-- `pnpm dev`: run the review app
+- `pnpm dev`: run the review app at http://127.0.0.1:3000 (bound to localhost: server actions have no login)
 - `pnpm test`: run tests (in-memory PGlite; no Docker or network needed)
 - `pnpm typecheck`: typecheck every package
 - `pnpm fixtures:record-claude`: replace the Claude test fixture with a real recorded response (one paid API call)

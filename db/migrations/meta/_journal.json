@@ -22,6 +22,13 @@
       "when": 1796860029238,
       "tag": "0002_discovery",
       "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796860847338,
+      "tag": "0003_applications",
+      "breakpoints": true
     }
   ]
 }

@@ -28,6 +28,8 @@ describe("Ashby source", () => {
       location: "Remote | North America",
       url: expect.stringMatching(/^https:\/\/jobs\.ashbyhq\.com\/linear\//),
     });
+    // The Apply button goes straight to the form.
+    expect(first!.applyUrl).toBe(`${first!.url}/application`);
     expect(first!.firstPublishedAt).toBeInstanceOf(Date);
     expect(first!.descriptionText.split("\n").length).toBeGreaterThan(10);
   });
@@ -52,6 +54,7 @@ describe("Lever source", () => {
 
     const [remote, withLists, salaried] = postings;
     expect(remote).toMatchObject({ company: "Fullscript", location: "Remote | Ottawa, ON | Toronto, ON | Calgary, AB" });
+    expect(remote!.applyUrl).toBe(`${remote!.url}/apply`);
     expect(withLists!.descriptionText.split("\n").length).toBeGreaterThan(10);
     expect(salaried!.location).toBe("Hybrid | Atlanta, Georgia");
     expect(salaried!.descriptionText).toContain("Salary: $85,000 - $175,000 per year");
