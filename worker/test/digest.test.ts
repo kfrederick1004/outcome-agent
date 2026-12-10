@@ -156,6 +156,30 @@ describe("digest", () => {
     expect(renderDigest({ items: [], total: 0, threshold: 60, outbox }).subject).toBe("Outcome Agent: 2 emails to send · no new matches");
   });
 
+  it("puts replies about your applications first: what came in and what to do", () => {
+    const reply = (over: object) => ({ id: 1, fromName: "Jane Doe", fromEmail: "jane@acme.dev", title: "Engineer", company: "Acme", draftId: null, ...over });
+    const replies = [
+      reply({ kind: "interview", draftId: 7 }),
+      reply({ kind: "interview", fromName: null, fromEmail: "no-reply@ashbyhq.com", company: "Beta" }),
+      reply({ kind: "rejection", company: "Gamma" }),
+      reply({ kind: "acknowledgment", fromName: "Delta Hiring", company: "Delta" }),
+    ] as unknown as Parameters<typeof renderDigest>[0]["replies"];
+    const outbox = [{ id: 7, kind: "reply", sequence: 1, toEmail: "jane@acme.dev", title: "Engineer", company: "Acme" }] as unknown as Parameters<
+      typeof renderDigest
+    >[0]["outbox"];
+    const email = renderDigest({ items: [], total: 0, threshold: 60, replies, outbox });
+    expect(email.subject).toBe("Outcome Agent: 2 interview requests · 1 rejection · 1 email to send · no new matches");
+    expect(email.text.split("\n").slice(0, 5)).toEqual([
+      "Replies about your applications (http://localhost:3000/pipeline):",
+      "  - Interview request from Jane Doe: Engineer at Acme. Reply drafted in your Outbox.",
+      "  - Interview request from no-reply@ashbyhq.com: Engineer at Beta. Answer it from the email itself: it came from a no-reply address.",
+      "  - Rejection from Jane Doe: Engineer at Gamma. Moved to Closed; follow-ups stopped.",
+      "  - Application received from Delta Hiring: Engineer at Delta.",
+    ]);
+    expect(email.text).toContain("  - Reply: Engineer at Acme (to jane@acme.dev)");
+    expect(email.html).toContain("Open your pipeline");
+  });
+
   it("runs as the last step of a worker run and marks the run partial when sending fails", async () => {
     const ok = await runWorker({
       db,

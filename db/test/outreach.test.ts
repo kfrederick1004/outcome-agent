@@ -191,7 +191,7 @@ describe("follow-through", () => {
 
     await updateDraft(db, draft!.id, { toEmail: "Jane.Doe@acme.dev", subject: "Hi Jane", body: "Hello" });
     await sendDraft(db, draft!.id, sender);
-    expect(sender.sent).toEqual([{ to: "jane.doe@acme.dev", subject: "Hi Jane", text: "Hello", threadId: undefined }]);
+    expect(sender.sent).toEqual([{ to: "jane.doe@acme.dev", subject: "Hi Jane", text: "Hello", threadId: undefined, inReplyTo: null }]);
     expect((await db.select().from(outreachDrafts))[0]).toMatchObject({ status: "sent", sentVia: "gmail", gmailThreadId: "thread-1" });
     await expect(sendDraft(db, draft!.id, sender)).rejects.toThrow(/already sent/);
     expect(await outboxCount(db)).toBe(0);

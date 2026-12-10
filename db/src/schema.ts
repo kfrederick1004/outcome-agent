@@ -231,9 +231,10 @@ export const settings = pgTable("settings", {
 
 /**
  * Where you are with each posting. "opened": you opened its application form from the app.
- * "applied": you said you submitted it. Milestone 4 adds the stages after that.
+ * "applied": you said you submitted it. "interviewing" and "rejected": set by the inbox watcher
+ * from a reply (or by you, from the Pipeline page).
  */
-export const APPLICATION_STATUSES = ["opened", "applied"] as const;
+export const APPLICATION_STATUSES = ["opened", "applied", "interviewing", "rejected"] as const;
 export type ApplicationStatus = (typeof APPLICATION_STATUSES)[number];
 
 /** One question from the application packet and the answer you kept for it. */
@@ -262,6 +263,8 @@ export const EVENT_KINDS = [
   "draft_created",
   "draft_sent",
   "draft_discarded",
+  "reply_received",
+  "status_changed",
 ] as const;
 export type EventKind = (typeof EVENT_KINDS)[number];
 
@@ -304,7 +307,8 @@ export const contacts = pgTable(
   (t) => [unique("contacts_posting_email_unique").on(t.postingId, t.email)],
 );
 
-export const DRAFT_KINDS = ["outreach", "follow_up"] as const;
+/** "reply": an answer to an email the inbox watcher found; its sequence is the inbox message id. */
+export const DRAFT_KINDS = ["outreach", "follow_up", "reply"] as const;
 export type DraftKind = (typeof DRAFT_KINDS)[number];
 /** "draft": waiting in your Outbox. "sent": you clicked Send (or said you sent it yourself). */
 export const DRAFT_STATUSES = ["draft", "sent", "discarded"] as const;
@@ -336,10 +340,47 @@ export const outreachDrafts = pgTable(
     /** "gmail" when sent from the app, "manual" when you sent it yourself and said so. */
     sentVia: text("sent_via"),
     gmailMessageId: text("gmail_message_id"),
+    /** For a reply: set when drafted, so it is sent in the thread it answers. Else set when sent. */
     gmailThreadId: text("gmail_thread_id"),
+    /** For a reply: the Message-ID header of the email it answers. */
+    inReplyTo: text("in_reply_to"),
     error: text("error"),
     createdAt: createdAt(),
     updatedAt: updatedAt(),
   },
   (t) => [unique("outreach_drafts_application_kind_seq_unique").on(t.applicationId, t.kind, t.sequence)],
+);
+
+export const REPLY_KINDS = ["interview", "question", "rejection", "acknowledgment", "other"] as const;
+export type ReplyKind = (typeof REPLY_KINDS)[number];
+
+/**
+ * Emails in your inbox about an application, found by the inbox watcher. Only mail it could tie
+ * to one of your applications is stored; everything else in your inbox is left unread by the app.
+ */
+export const inboxMessages = pgTable(
+  "inbox_messages",
+  {
+    id: serial("id").primaryKey(),
+    applicationId: integer("application_id")
+      .notNull()
+      .references(() => applications.id, { onDelete: "cascade" }),
+    gmailMessageId: text("gmail_message_id").notNull().unique(),
+    gmailThreadId: text("gmail_thread_id").notNull(),
+    /** The Message-ID header, so a reply can say which email it answers. */
+    messageIdHeader: text("message_id_header"),
+    fromEmail: text("from_email").notNull(),
+    fromName: text("from_name"),
+    subject: text("subject").notNull(),
+    /** The new text of the email, without the quoted conversation below it (at most 4,000 characters). */
+    text: text("text").notNull(),
+    receivedAt: timestamp("received_at", { withTimezone: true }).notNull(),
+    kind: text("kind").$type<ReplyKind>().notNull(),
+    /** How it was tied to the application: thread, sender, domain or company. */
+    matchedBy: text("matched_by").notNull(),
+    /** Which classifier sorted it: "rules.v1" now, a Claude model and prompt version later. */
+    classifier: text("classifier").notNull(),
+    createdAt: createdAt(),
+  },
+  (t) => [index("inbox_messages_application_idx").on(t.applicationId)],
 );

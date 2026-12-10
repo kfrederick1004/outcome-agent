@@ -36,6 +36,13 @@
       "when": 1796866143824,
       "tag": "0004_outreach",
       "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796930662556,
+      "tag": "0005_inbox",
+      "breakpoints": true
     }
   ]
 }

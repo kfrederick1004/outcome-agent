@@ -1,5 +1,9 @@
 import {
   scheduleFollowUps,
+  watchInbox,
+  type GmailReader,
+  type InboxStats,
+  type ReplyClassifier,
   LOCAL_MODEL_PREFIX,
   PREFERENCES_FACT_KEY,
   PreferencesSchema,
@@ -40,6 +44,8 @@ export type WorkerOptions = {
   maxToScore: number;
   /** Find YC startups' job boards and add them as sources before ingesting. Omit to skip it. */
   discovery?: DiscoveryConfig;
+  /** Read replies to your applications in Gmail. Omit to skip it. */
+  inbox?: { reader: GmailReader; classifier?: ReplyClassifier };
   /** The morning email to yourself. Omit to skip it. */
   digest?: { mailer: SelfMailer; threshold: number };
   log?: (line: string) => void;
@@ -65,6 +71,7 @@ export type RunStats = {
         unknownResumeLabels: string[];
         remaining: number;
       };
+  inbox: InboxStats | { skipped: string } | { failed: string };
   followThrough: { outreach: number; followUps: number } | { failed: string };
   digest: DigestStats;
 };
@@ -82,6 +89,7 @@ export async function runWorker(opts: WorkerOptions): Promise<RunResult> {
     sourceErrors: [],
     ranking: { skipped: "not started" },
     scoring: { skipped: "not started" },
+    inbox: { skipped: "not started" },
     followThrough: { outreach: 0, followUps: 0 },
     digest: { skipped: "not started" },
   };
@@ -147,7 +155,26 @@ export async function runWorker(opts: WorkerOptions): Promise<RunResult> {
       error = result.abort;
     }
 
-    // 4. Follow-through: outreach and follow-up drafts for your Outbox. Nothing is sent here.
+    // 4. Inbox: replies to your applications move them along and stop follow-ups. Read only.
+    if (!opts.inbox) {
+      stats.inbox = { skipped: "inbox watcher off" };
+    } else {
+      try {
+        stats.inbox = await watchInbox(db, opts.inbox.reader, { classifier: opts.inbox.classifier, log });
+        const i = stats.inbox;
+        if ("matched" in i) {
+          log(
+            `Inbox: ${i.matched} new email${i.matched === 1 ? "" : "s"} about your applications` +
+              (i.drafted ? `, ${i.drafted} repl${i.drafted === 1 ? "y" : "ies"} drafted for your Outbox` : ""),
+          );
+        }
+      } catch (err) {
+        stats.inbox = { failed: (err as Error).message };
+        log(`Inbox watcher failed: ${(err as Error).message}`);
+      }
+    }
+
+    // 5. Follow-through: outreach and follow-up drafts for your Outbox. Nothing is sent here.
     try {
       stats.followThrough = await scheduleFollowUps(db);
       const f = stats.followThrough;
@@ -157,7 +184,7 @@ export async function runWorker(opts: WorkerOptions): Promise<RunResult> {
       log(`Follow-through failed: ${(err as Error).message}`);
     }
 
-    // 5. Morning digest to yourself. Sent even after problems, with a note about them.
+    // 6. Morning digest to yourself. Sent even after problems, with a note about them.
     if (!opts.digest) {
       stats.digest = { skipped: "digest off" };
     } else {
@@ -165,6 +192,7 @@ export async function runWorker(opts: WorkerOptions): Promise<RunResult> {
         ...("failed" in stats.discovery && typeof stats.discovery.failed === "string"
           ? [`YC discovery failed: ${stats.discovery.failed}`]
           : []),
+        ...("failed" in stats.inbox && typeof stats.inbox.failed === "string" ? [`inbox watcher failed: ${stats.inbox.failed}`] : []),
         ...stats.sourceErrors.map((e) => `couldn't fetch ${e.source}: ${e.error}`),
         ...("failed" in stats.ranking && stats.ranking.failed.length ? [`${stats.ranking.failed.length} postings failed to rank`] : []),
         ...(error ? [`Claude scoring stopped: ${error}`] : []),
@@ -204,7 +232,7 @@ function runStatus(stats: RunStats, error: string | undefined, opts: WorkerOptio
   const skippedForMissingProfile =
     "skipped" in stats.ranking && stats.ranking.skipped === "no profile facts" && !!opts.embedder;
   const digestFailed = "status" in stats.digest && stats.digest.status === "failed";
-  const discoveryFailed = "failed" in stats.discovery || "failed" in stats.followThrough;
+  const discoveryFailed = "failed" in stats.discovery || "failed" in stats.followThrough || "failed" in stats.inbox;
   return stats.sourceErrors.length || failedScores || invalidJobs || skippedForMissingProfile || digestFailed || discoveryFailed
     ? "partial"
     : "succeeded";

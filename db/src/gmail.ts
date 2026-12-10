@@ -197,11 +197,14 @@ export function createGmailSelfMailer(env: GmailEnv, fetchFn: FetchFn = fetch): 
 }
 
 /** A plain-text message, for emails to other people (outreach and follow-ups). */
-export function buildPlainMime(opts: { from: string; to: string; subject: string; text: string }): string {
+export function buildPlainMime(opts: { from: string; to: string; subject: string; text: string; inReplyTo?: string | null }): string {
+  const header = (v: string) => v.replace(/[\r\n]+/g, " ").trim();
   return [
     `From: ${opts.from}`,
     `To: ${opts.to}`,
     `Subject: ${encodeHeader(opts.subject)}`,
+    // Ties a reply to the email it answers, so it lands in the same conversation for both of you.
+    ...(opts.inReplyTo ? [`In-Reply-To: ${header(opts.inReplyTo)}`, `References: ${header(opts.inReplyTo)}`] : []),
     "MIME-Version: 1.0",
     "Content-Type: text/plain; charset=UTF-8",
     "Content-Transfer-Encoding: base64",
@@ -217,18 +220,24 @@ export type DraftSender = {
    * Sends one email you approved. Only the Outbox's Send button calls this, for one draft you
    * clicked Send on (see sendDraft in outreach.ts). `threadId` keeps a follow-up in the same thread.
    */
-  send(message: { to: string; subject: string; text: string; threadId?: string | null }): Promise<{ id: string; threadId: string | null }>;
+  send(message: {
+    to: string;
+    subject: string;
+    text: string;
+    threadId?: string | null;
+    inReplyTo?: string | null;
+  }): Promise<{ id: string; threadId: string | null }>;
 };
 
 export function createGmailDraftSender(env: GmailEnv, fetchFn: FetchFn = fetch): DraftSender {
   return {
     address: env.address,
-    async send({ to, subject, text, threadId }) {
+    async send({ to, subject, text, threadId, inReplyTo }) {
       const token = await tokenRequest(
         { client_id: env.clientId, client_secret: env.clientSecret, refresh_token: env.refreshToken, grant_type: "refresh_token" },
         fetchFn,
       );
-      const raw = Buffer.from(buildPlainMime({ from: env.address, to, subject, text }), "utf8").toString("base64url");
+      const raw = Buffer.from(buildPlainMime({ from: env.address, to, subject, text, inReplyTo }), "utf8").toString("base64url");
       const res = await fetchFn(GMAIL_SEND_URL, {
         method: "POST",
         headers: { authorization: `Bearer ${token.access_token}`, "content-type": "application/json" },
@@ -240,6 +249,154 @@ export function createGmailDraftSender(env: GmailEnv, fetchFn: FetchFn = fetch):
         throw new GmailError(`Gmail send failed (HTTP ${res.status}): ${json.error?.message ?? "no message id"}`, res.status);
       }
       return { id: json.id, threadId: json.threadId ?? null };
+    },
+  };
+}
+
+// ---------- reading (the inbox watcher)
+
+export const GMAIL_MESSAGES_URL = "https://gmail.googleapis.com/gmail/v1/users/me/messages";
+
+/** The headers of one email: enough to decide whether it is about an application, without reading it. */
+export type MessageSummary = {
+  id: string;
+  threadId: string;
+  from: { name: string | null; email: string };
+  subject: string;
+  messageIdHeader: string | null;
+  receivedAt: Date;
+};
+
+export type GmailReader = {
+  /** Ids of messages matching a Gmail search, newest first, at most `max`. */
+  search(query: string, max: number): Promise<{ id: string; threadId: string }[]>;
+  /** One message's headers. */
+  summary(id: string): Promise<MessageSummary>;
+  /** One message's plain text (HTML turned to text when there is no plain part). */
+  text(id: string): Promise<string>;
+};
+
+const ListSchema = z.object({
+  messages: z.array(z.object({ id: z.string(), threadId: z.string() })).optional(),
+  nextPageToken: z.string().optional(),
+});
+type Part = { mimeType?: string; headers?: { name: string; value: string }[]; body?: { data?: string }; parts?: Part[] };
+const PartSchema: z.ZodType<Part> = z.lazy(() =>
+  z.looseObject({
+    mimeType: z.string().optional(),
+    headers: z.array(z.object({ name: z.string(), value: z.string() })).optional(),
+    body: z.looseObject({ data: z.string().optional() }).optional(),
+    parts: z.array(PartSchema).optional(),
+  }),
+);
+const MessageSchema = z.looseObject({
+  id: z.string(),
+  threadId: z.string(),
+  internalDate: z.string().optional(),
+  payload: PartSchema.optional(),
+});
+
+/** "Jane Doe <jane@acme.com>", '"Doe, Jane" <jane@acme.com>' or "jane@acme.com". */
+export function parseAddress(value: string): { name: string | null; email: string } {
+  const angle = value.match(/^\s*(.*?)\s*<([^>]+)>\s*$/);
+  if (angle) {
+    const name = angle[1]!.replace(/^"|"$/g, "").trim();
+    return { name: name || null, email: angle[2]!.trim().toLowerCase() };
+  }
+  return { name: null, email: value.trim().toLowerCase() };
+}
+
+const decodeData = (data: string) => Buffer.from(data, "base64url").toString("utf8");
+
+/** Rough HTML to text: enough to classify an email, not to display it. */
+export function htmlToText(html: string): string {
+  return html
+    .replace(/<(script|style)[\s\S]*?<\/\1>/gi, " ")
+    .replace(/<br\s*\/?>|<\/(p|div|li|tr|h\d)>/gi, "\n")
+    .replace(/<[^>]+>/g, " ")
+    .replace(/&nbsp;/g, " ")
+    .replace(/&amp;/g, "&")
+    .replace(/&lt;/g, "<")
+    .replace(/&gt;/g, ">")
+    .replace(/&quot;/g, '"')
+    .replace(/&#39;/g, "'")
+    .replace(/[ \t]+/g, " ")
+    .replace(/\n\s*\n+/g, "\n\n")
+    .trim();
+}
+
+/** The plain-text body of a Gmail message payload. */
+export function messageText(payload: Part | undefined): string {
+  const find = (p: Part | undefined, type: string): string | null => {
+    if (!p) return null;
+    if (p.mimeType === type && p.body?.data) return decodeData(p.body.data);
+    for (const child of p.parts ?? []) {
+      const found = find(child, type);
+      if (found) return found;
+    }
+    return null;
+  };
+  const plain = find(payload, "text/plain");
+  if (plain) return plain.replace(/\r\n/g, "\n");
+  const html = find(payload, "text/html");
+  return html ? htmlToText(html) : "";
+}
+
+export function createGmailReader(env: GmailEnv, fetchFn: FetchFn = fetch): GmailReader {
+  let token: { value: string; until: number } | null = null;
+  async function accessToken(): Promise<string> {
+    if (token && token.until > Date.now()) return token.value;
+    const t = await tokenRequest(
+      { client_id: env.clientId, client_secret: env.clientSecret, refresh_token: env.refreshToken, grant_type: "refresh_token" },
+      fetchFn,
+    );
+    token = { value: t.access_token, until: Date.now() + ((t.expires_in ?? 3600) - 60) * 1000 };
+    return token.value;
+  }
+  async function get(url: string): Promise<unknown> {
+    const res = await fetchFn(url, { headers: { authorization: `Bearer ${await accessToken()}` }, signal: AbortSignal.timeout(30_000) });
+    const json: unknown = await res.json().catch(() => ({}));
+    if (!res.ok) {
+      const msg = (json as { error?: { message?: string } }).error?.message ?? "unknown error";
+      const hint = res.status === 403 ? " Run `pnpm gmail:auth` again and allow reading your email." : "";
+      throw new GmailError(`Gmail read failed (HTTP ${res.status}): ${msg}.${hint}`, res.status);
+    }
+    return json;
+  }
+  async function message(id: string, format: "metadata" | "full") {
+    const q = format === "metadata" ? "format=metadata&metadataHeaders=From&metadataHeaders=Subject&metadataHeaders=Message-ID" : "format=full";
+    const parsed = MessageSchema.safeParse(await get(`${GMAIL_MESSAGES_URL}/${encodeURIComponent(id)}?${q}`));
+    if (!parsed.success) throw new GmailError(`Gmail message ${id} has an unexpected shape`);
+    return parsed.data;
+  }
+  return {
+    async search(query, max) {
+      const out: { id: string; threadId: string }[] = [];
+      let pageToken: string | undefined;
+      do {
+        const q = new URLSearchParams({ q: query, maxResults: String(Math.min(100, max - out.length)) });
+        if (pageToken) q.set("pageToken", pageToken);
+        const parsed = ListSchema.safeParse(await get(`${GMAIL_MESSAGES_URL}?${q}`));
+        if (!parsed.success) throw new GmailError("Gmail search response has an unexpected shape");
+        out.push(...(parsed.data.messages ?? []));
+        pageToken = parsed.data.nextPageToken;
+      } while (pageToken && out.length < max);
+      return out.slice(0, max);
+    },
+    async summary(id) {
+      const m = await message(id, "metadata");
+      const header = (name: string) => m.payload?.headers?.find((h) => h.name.toLowerCase() === name.toLowerCase())?.value ?? null;
+      return {
+        id: m.id,
+        threadId: m.threadId,
+        from: parseAddress(header("From") ?? ""),
+        subject: header("Subject") ?? "",
+        messageIdHeader: header("Message-ID"),
+        receivedAt: new Date(Number(m.internalDate ?? Date.now())),
+      };
+    },
+    async text(id) {
+      return messageText((await message(id, "full")).payload);
     },
   };
 }

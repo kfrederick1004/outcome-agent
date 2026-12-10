@@ -2,6 +2,7 @@ import { and, asc, eq, inArray, lte, sql } from "drizzle-orm";
 import { evidencePairs, getMatch, quotedEnd, sentence, type MatchDetail } from "./apply";
 import type { Db } from "./client";
 import type { DraftSender } from "./gmail";
+import { hasHumanReply, PLACEHOLDER } from "./inbox";
 import { applications, contacts, events, outreachDrafts, postings, type DraftKind } from "./schema";
 
 /**
@@ -248,6 +249,7 @@ export async function scheduleFollowUps(
   for (const app of apps) {
     if (await draftOutreach(db, app.postingId, { writer, now })) stats.outreach++;
     if (!app.appliedAt) continue;
+    if (await hasHumanReply(db, app.id)) continue; // they answered: no more nudges
     const drafts = await db.select().from(outreachDrafts).where(eq(outreachDrafts.applicationId, app.id));
     const sent = drafts.filter((d) => d.status === "sent").sort((a, b) => a.sentAt!.getTime() - b.sentAt!.getTime());
     const lastSent = sent.at(-1) ?? null;
@@ -322,13 +324,21 @@ export async function updateDraft(db: Db, id: number, edit: { toEmail: string | 
 export async function sendDraft(db: Db, id: number, sender: DraftSender): Promise<void> {
   const d = await openDraft(db, id);
   if (!d.toEmail || !isEmail(d.toEmail)) throw new Error("Add who it's to first.");
+  if (PLACEHOLDER.test(d.body) || PLACEHOLDER.test(d.subject)) throw new Error("Fill in the [[…]] part first.");
   const [previous] = await db
     .select({ threadId: outreachDrafts.gmailThreadId })
     .from(outreachDrafts)
     .where(and(eq(outreachDrafts.applicationId, d.applicationId), eq(outreachDrafts.status, "sent"), eq(outreachDrafts.toEmail, d.toEmail)))
     .orderBy(asc(outreachDrafts.sentAt));
   try {
-    const sent = await sender.send({ to: d.toEmail, subject: d.subject, text: d.body, threadId: previous?.threadId });
+    // A reply already knows its thread; anything else follows the last email you sent this person.
+    const sent = await sender.send({
+      to: d.toEmail,
+      subject: d.subject,
+      text: d.body,
+      threadId: d.gmailThreadId ?? previous?.threadId,
+      inReplyTo: d.inReplyTo,
+    });
     await db
       .update(outreachDrafts)
       .set({ status: "sent", sentAt: sql`now()`, sentVia: "gmail", gmailMessageId: sent.id, gmailThreadId: sent.threadId, error: null, updatedAt: sql`now()` })
@@ -361,4 +371,9 @@ export async function draftsForPosting(db: Db, postingId: number) {
   const [app] = await db.select({ id: applications.id }).from(applications).where(eq(applications.postingId, postingId));
   if (!app) return [];
   return db.select().from(outreachDrafts).where(inArray(outreachDrafts.applicationId, [app.id])).orderBy(asc(outreachDrafts.id));
+}
+
+/** "Outreach", "Follow-up 2" or "Reply", for lists. */
+export function draftLabel(d: { kind: DraftKind; sequence: number }): string {
+  return d.kind === "outreach" ? "Outreach" : d.kind === "reply" ? "Reply" : `Follow-up ${d.sequence}`;
 }

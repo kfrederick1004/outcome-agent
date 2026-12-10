@@ -15,6 +15,7 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
       <body>
         <nav className="top">
           <Link href="/">Today</Link>
+          <Link href="/pipeline">Pipeline</Link>
           <Link href="/outbox">
             Outbox{waiting > 0 && <span className="count">{waiting}</span>}
           </Link>

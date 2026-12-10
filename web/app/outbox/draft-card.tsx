@@ -6,8 +6,8 @@ import { discard, saveDraft, sendNow, sentManually, type ActionResult } from "./
 type Props = {
   draft: {
     id: number;
-    kind: string;
-    sequence: number;
+    /** "Outreach", "Follow-up 1", "Reply". */
+    label: string;
     toEmail: string | null;
     toName: string | null;
     subject: string;
@@ -17,6 +17,8 @@ type Props = {
     title: string;
     company: string;
   };
+  /** For a reply: the email it answers. */
+  answering?: { from: string; subject: string; text: string } | null;
   contacts: { name: string | null; email: string; note: string | null }[];
   linkedin: { label: string; url: string }[];
   gmailReady: boolean;
@@ -27,7 +29,10 @@ function composeUrl(to: string, subject: string, body: string) {
   return `https://mail.google.com/mail/?${q}`;
 }
 
-export function DraftCard({ draft, contacts, linkedin, gmailReady }: Props) {
+/** "[[…]]" marks a part you must fill in (same rule as the server's). */
+const PLACEHOLDER = /\[\[[^\]]*\]\]/;
+
+export function DraftCard({ draft, answering, contacts, linkedin, gmailReady }: Props) {
   const [to, setTo] = useState(draft.toEmail ?? "");
   const [subject, setSubject] = useState(draft.subject);
   const [body, setBody] = useState(draft.body);
@@ -41,7 +46,8 @@ export function DraftCard({ draft, contacts, linkedin, gmailReady }: Props) {
       setError(r.ok ? null : r.error);
     });
 
-  const label = draft.kind === "outreach" ? "Outreach" : `Follow-up ${draft.sequence}`;
+  const label = draft.label;
+  const unfilled = PLACEHOLDER.test(body) || PLACEHOLDER.test(subject);
   return (
     <article className="draft">
       <div className="badge">{label}</div>
@@ -49,6 +55,14 @@ export function DraftCard({ draft, contacts, linkedin, gmailReady }: Props) {
         <h2>
           <a href={`/match/${draft.postingId}`}>{draft.title}</a> <span className="muted">at {draft.company}</span>
         </h2>
+        {answering && (
+          <details className="answering">
+            <summary>
+              Answering {answering.from}: <em>{answering.subject}</em>
+            </summary>
+            <pre>{answering.text}</pre>
+          </details>
+        )}
         <label className="field">
           To
           <input type="email" value={to} placeholder="name@company.com" onChange={(e) => setTo(e.target.value)} />
@@ -81,10 +95,11 @@ export function DraftCard({ draft, contacts, linkedin, gmailReady }: Props) {
           <input value={subject} onChange={(e) => setSubject(e.target.value)} />
         </label>
         <textarea value={body} rows={Math.min(18, body.split("\n").length + 2)} onChange={(e) => setBody(e.target.value)} />
+        {unfilled && <p className="muted small">Fill in the [[…]] part before sending.</p>}
         {error && <p className="error">{error}</p>}
         <div className="apply-actions">
           {gmailReady ? (
-            <button type="button" className="button primary" disabled={pending || !to} onClick={() => act(() => sendNow(draft.id, edit()))}>
+            <button type="button" className="button primary" disabled={pending || !to || unfilled} onClick={() => act(() => sendNow(draft.id, edit()))}>
               Send
             </button>
           ) : opened ? (

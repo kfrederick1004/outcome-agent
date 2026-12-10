@@ -2,13 +2,16 @@ import {
   LOCAL_MODEL_PREFIX,
   SUB_SCORE_KEYS,
   buildPacket,
+  draftLabel,
   draftsForPosting,
+  repliesForPosting,
   getMatch,
   linkedinSearches,
   refreshContacts,
 } from "@outcome/db";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { REPLY_LABEL } from "../../../lib/labels";
 import { getDb } from "../../../lib/db";
 import { AddContact } from "./contacts";
 import { ApplyPanel } from "./packet";
@@ -27,6 +30,7 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
   const packet = buildPacket(match);
   const people = await refreshContacts(getDb(), id);
   const emails = await draftsForPosting(getDb(), id);
+  const replies = await repliesForPosting(getDb(), id);
   const local = score?.model.startsWith(LOCAL_MODEL_PREFIX) ?? false;
   // Once applied, show what you kept, not fresh drafts.
   const answers = application?.status === "applied" && application.answers.length ? application.answers : packet.answers;
@@ -102,11 +106,30 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
           </p>
         )}
         <AddContact postingId={posting.id} />
+        {replies.length > 0 && (
+          <>
+            <h3>Replies</h3>
+            <ul className="emails">
+              {replies.map((r) => (
+                <li key={r.id}>
+                  <span className={`kind ${r.kind}`}>{REPLY_LABEL[r.kind]}</span> from {r.fromName ?? r.fromEmail} on{" "}
+                  {r.receivedAt.toLocaleDateString()}: <em>{r.subject}</em>
+                  {r.draftId && (
+                    <>
+                      {" "}
+                      · <Link href="/outbox">reply drafted in Outbox</Link>
+                    </>
+                  )}
+                </li>
+              ))}
+            </ul>
+          </>
+        )}
         {emails.length > 0 ? (
           <ul className="emails">
             {emails.map((e) => (
               <li key={e.id}>
-                {e.kind === "outreach" ? "Outreach" : `Follow-up ${e.sequence}`}: <strong>{e.status}</strong>
+                {draftLabel(e)}: <strong>{e.status}</strong>
                 {e.toEmail ? ` to ${e.toEmail}` : ""}
                 {e.sentAt ? ` on ${e.sentAt.toLocaleDateString()}` : ""}
                 {e.status === "draft" && (

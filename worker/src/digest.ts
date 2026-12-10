@@ -1,4 +1,4 @@
-import { digests, listOutbox, listTodayPostings, sources, type Db, type OutboxItem, type TodayItem } from "@outcome/db";
+import { digests, draftLabel, listOutbox, listReplies, listTodayPostings, sources, type Db, type OutboxItem, type ReplyItem, type TodayItem } from "@outcome/db";
 import { and, asc, desc, eq, gt } from "drizzle-orm";
 import type { SelfMailer } from "@outcome/db";
 
@@ -18,14 +18,26 @@ export async function newMatches(db: Db, threshold: number): Promise<TodayItem[]
   return matches.filter((m) => !already.has(m.postingId));
 }
 
-/** Companies whose job boards YC discovery added since the last sent digest, oldest first. */
-export async function newBoards(db: Db): Promise<string[]> {
+/** When the last digest went out, or null before the first. */
+async function lastDigestAt(db: Db): Promise<Date | null> {
   const [last] = await db
     .select({ at: digests.createdAt })
     .from(digests)
     .where(eq(digests.status, "sent"))
     .orderBy(desc(digests.createdAt))
     .limit(1);
+  return last?.at ?? null;
+}
+
+/** Replies the inbox watcher found since the last sent digest, oldest first. */
+export async function newReplies(db: Db): Promise<ReplyItem[]> {
+  return (await listReplies(db, { since: await lastDigestAt(db) })).reverse();
+}
+
+/** Companies whose job boards YC discovery added since the last sent digest, oldest first. */
+export async function newBoards(db: Db): Promise<string[]> {
+  const at = await lastDigestAt(db);
+  const last = at ? { at } : null;
   const rows = await db
     .select({ name: sources.name, config: sources.config })
     .from(sources)
@@ -49,6 +61,30 @@ const VIA: Partial<Record<TodayItem["sourceType"], string>> = {
   hn_whos_hiring: "via HN Who's Hiring",
 };
 
+const REPLY_WORD: Record<ReplyItem["kind"], string> = {
+  interview: "Interview request",
+  question: "Question",
+  rejection: "Rejection",
+  acknowledgment: "Application received",
+  other: "Email",
+};
+
+/** "Interview request from Jane Doe: Engineer at Acme. Reply drafted in your Outbox." */
+export function replyLine(r: ReplyItem): string {
+  const who = r.fromName ?? r.fromEmail;
+  const next =
+    r.kind === "rejection"
+      ? "Moved to Closed; follow-ups stopped."
+      : r.kind === "acknowledgment"
+        ? null
+        : r.draftId
+          ? "Reply drafted in your Outbox."
+          : r.kind === "interview"
+            ? "Answer it from the email itself: it came from a no-reply address."
+            : "Have a look.";
+  return [`${REPLY_WORD[r.kind]} from ${who}: ${r.title} at ${r.company}.`, next].filter(Boolean).join(" ");
+}
+
 export type DigestEmail = { subject: string; text: string; html: string };
 
 export function renderDigest(opts: {
@@ -60,12 +96,18 @@ export function renderDigest(opts: {
   newBoards?: string[];
   /** Emails waiting for you to review and send. */
   outbox?: OutboxItem[];
+  /** Replies about your applications since the last digest. */
+  replies?: ReplyItem[];
 }): DigestEmail {
   const { items, total, threshold } = opts;
+  const replies = opts.replies ?? [];
+  const replyLines = replies.map(replyLine);
+  const PIPELINE_URL = `${TODAY_URL}/pipeline`;
+  const replyIntro = replies.length ? `Replies about your applications (${PIPELINE_URL}):` : null;
   const outbox = opts.outbox ?? [];
   const OUTBOX_URL = `${TODAY_URL}/outbox`;
   const outboxLines = outbox.map(
-    (d) => `${d.kind === "outreach" ? "Outreach" : `Follow-up ${d.sequence}`}: ${d.title} at ${d.company}${d.toEmail ? ` (to ${d.toEmail})` : " (needs a recipient)"}`,
+    (d) => `${draftLabel(d)}: ${d.title} at ${d.company}${d.toEmail ? ` (to ${d.toEmail})` : " (needs a recipient)"}`,
   );
   const outboxIntro = outbox.length
     ? `${outbox.length} email${outbox.length === 1 ? "" : "s"} ready for you to review and send: ${OUTBOX_URL}`
@@ -73,7 +115,15 @@ export function renderDigest(opts: {
   const problems = opts.problems ?? [];
   const more = total - items.length;
   const top = items[0];
-  const toSend = outbox.length ? `${outbox.length} email${outbox.length === 1 ? "" : "s"} to send · ` : "";
+  const counted = (kind: ReplyItem["kind"], one: string, many: string) => {
+    const n = replies.filter((r) => r.kind === kind).length;
+    return n ? `${n} ${n === 1 ? one : many} · ` : "";
+  };
+  const toSend =
+    counted("interview", "interview request", "interview requests") +
+    counted("question", "question", "questions") +
+    counted("rejection", "rejection", "rejections") +
+    (outbox.length ? `${outbox.length} email${outbox.length === 1 ? "" : "s"} to send · ` : "");
   const subject = top
     ? `Outcome Agent: ${toSend}${total} new match${total === 1 ? "" : "es"} · top ${top.score.overall}: ${top.title} at ${top.company}`
     : `Outcome Agent: ${toSend}no new matches${toSend ? "" : " today"}`;
@@ -99,6 +149,7 @@ export function renderDigest(opts: {
   ].filter(Boolean) as string[];
 
   const text = [
+    ...(replyIntro ? [replyIntro, ...replyLines.map((l) => `  - ${l}`), ""] : []),
     ...(outboxIntro ? [outboxIntro, ...outboxLines.map((l) => `  - ${l}`), ""] : []),
     intro,
     ...problems.map((p) => `Note: ${p}`),
@@ -118,6 +169,11 @@ export function renderDigest(opts: {
 
   const muted = "color:#666;font-size:13px";
   const html = `<!doctype html><html><body style="font:15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;max-width:640px;margin:0 auto;padding:16px;color:#1a1a1a">
+${
+  replyIntro
+    ? `<div style="background:#f0fdf4;border-radius:8px;padding:10px 14px;margin-bottom:12px"><b>Replies about your applications.</b> <a href="${PIPELINE_URL}">Open your pipeline</a><ul style="margin:6px 0 0;padding-left:18px">${replyLines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></div>`
+    : ""
+}
 ${
   outboxIntro
     ? `<div style="background:#eff6ff;border-radius:8px;padding:10px 14px;margin-bottom:12px"><b>${outbox.length} email${outbox.length === 1 ? "" : "s"} ready to send.</b> <a href="${OUTBOX_URL}">Review in your Outbox</a><ul style="margin:6px 0 0;padding-left:18px">${outboxLines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></div>`
@@ -161,6 +217,7 @@ export async function sendDigest(
     problems: opts.problems,
     newBoards: await newBoards(db),
     outbox: await listOutbox(db),
+    replies: await newReplies(db),
   });
   const base = {
     runId: opts.runId,
