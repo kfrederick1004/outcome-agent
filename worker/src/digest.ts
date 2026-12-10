@@ -2,7 +2,7 @@ import { digests, draftLabel, listOutbox, listReplies, listTodayPostings, source
 import { and, asc, desc, eq, gt } from "drizzle-orm";
 import type { SelfMailer } from "@outcome/db";
 
-/** Most matches in one email; the rest come the next morning, best first. */
+/** Most matches in one email when MATCH_DAILY_LIMIT isn't given. */
 export const DIGEST_MAX_ITEMS = 25;
 const TODAY_URL = "http://localhost:3000";
 
@@ -61,6 +61,9 @@ const esc = (s: string) =>
 
 const VIA: Partial<Record<TodayItem["sourceType"], string>> = {
   remotive: "via Remotive",
+  remoteok: "via Remote OK",
+  himalayas: "via Himalayas",
+  jobicy: "via Jobicy",
   hn_whos_hiring: "via HN Who's Hiring",
 };
 
@@ -146,7 +149,7 @@ export function renderDigest(opts: {
     : `Nothing new scored ${threshold} or higher${posted}. The run finished; there's nothing to review.`;
   const boards = opts.newBoards ?? [];
   const footer = [
-    more > 0 ? `${more} more will come in tomorrow's digest, best first.` : null,
+    more > 0 ? `${more} more matched but ranked below these; they're on the Today page.` : null,
     boards.length
       ? `Now watching ${boards.length} new startup job board${boards.length === 1 ? "" : "s"} found through YC: ${listNames(boards)}.`
       : null,
@@ -212,10 +215,10 @@ ${i.recommendedResume ? `<div style="${muted};margin-top:4px">Resume: ${esc(i.re
 /** Sends today's digest to you and records it. A failed send is recorded but not counted as sent. */
 export async function sendDigest(
   db: Db,
-  opts: { runId: number; mailer: SelfMailer; threshold: number; maxAgeHours?: number; problems?: string[] },
+  opts: { runId: number; mailer: SelfMailer; threshold: number; maxAgeHours?: number; limit?: number; problems?: string[] },
 ): Promise<DigestStats> {
   const all = await newMatches(db, opts.threshold, opts.maxAgeHours);
-  const items = all.slice(0, DIGEST_MAX_ITEMS);
+  const items = all.slice(0, opts.limit ?? DIGEST_MAX_ITEMS);
   const email = renderDigest({
     items,
     total: all.length,

@@ -46,7 +46,7 @@ export const resumeVersions = pgTable("resume_versions", {
   updatedAt: updatedAt(),
 });
 
-export const SOURCE_TYPES = ["greenhouse", "ashby", "lever", "hn_whos_hiring", "remotive"] as const;
+export const SOURCE_TYPES = ["greenhouse", "ashby", "lever", "hn_whos_hiring", "remotive", "remoteok", "himalayas", "jobicy"] as const;
 export type SourceType = (typeof SOURCE_TYPES)[number];
 export const SOURCE_ORIGINS = ["config", "yc"] as const;
 export type SourceOrigin = (typeof SOURCE_ORIGINS)[number];

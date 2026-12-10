@@ -21,6 +21,20 @@ export type TodayItem = {
 
 export const DEFAULT_MATCH_THRESHOLD = 60;
 export const DEFAULT_MAX_AGE_HOURS = 24;
+export const DEFAULT_DAILY_LIMIT = 20;
+
+/** MATCH_DAILY_LIMIT from the environment: the most matches shown on Today and sent in one digest, best first. */
+export function readDailyLimit(env?: NodeJS.ProcessEnv): number {
+  if (!env) {
+    loadRootEnv();
+    env = process.env;
+  }
+  const raw = env.MATCH_DAILY_LIMIT?.trim();
+  if (!raw) return DEFAULT_DAILY_LIMIT;
+  const n = Number(raw);
+  if (!Number.isInteger(n) || n < 1) throw new Error(`MATCH_DAILY_LIMIT must be a whole number, 1 or more, not "${raw}"`);
+  return n;
+}
 
 /** MATCH_MAX_AGE_HOURS from the environment: how recently a posting must have been posted to be shown as new. */
 export function readMaxAgeHours(env?: NodeJS.ProcessEnv): number {

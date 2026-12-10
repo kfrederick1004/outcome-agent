@@ -1,0 +1,89 @@
+[
+ {
+  "last_updated": 1796937620,
+  "legal": "API Terms of Service: Please link back (with follow, and without nofollow!) to the URL on Remote OK and mention Remote OK as a source, so we get traffic back from your site. If you do not we'll have to suspend API access.\n\nPlease don't use the Remote OK logo without written permission as it's a registered trademark, please DO use our name Remote OK though."
+ },
+ {
+  "slug": "remote-senior-platform-engineer-postgres-branching-clickhouse-1138822",
+  "id": "1138822",
+  "epoch": 1796841616,
+  "date": "2026-12-09T18:40:16+00:00",
+  "company": "ClickHouse",
+  "company_logo": "",
+  "position": "Senior Platform Engineer, Postgres Branching",
+  "tags": [
+   "programming"
+  ],
+  "description": "<h2>About the Managed Postgres team</h2><p>The Managed Postgres team is building a high-performance, reliable PostgreSQL service within ClickHouse Cloud. We give developers a familiar PostgreSQL experience, remove operational burden, and connect transactional Postgres workloads with real-time analytics in ClickHouse. The team owns provisioning, high availability, backup and recovery, upgrades, observability, performance, security, and developer experience.</p><p></p><h2>About the role</h2><p>We are looking for a Senior Platform Engineer to expand the team and push forward the core database branching architecture inside ClickHouse Managed Postgres. In this role, you will drive platform automation, deep observability, system reliability, and large-scale infrastructure operations.</p><p>We don't expect you to be an expert in every technology we use. We're looking for engineers with deep expertise in one or more areas of infrastructure engineering, strong software engineering fundamentals, and the curiosity and ability to work across the entire stack.</p><p></p><h2>What you will do</h2><ul><li><p>Architect and build the underlying infrastructure, storage layers, and orchestration for instant database branching.</p></li><li><p>Design and build automated CI/CD pipelines, GitOps release workflows, and internal developer tooling for core stateful services.</p></li><li><p>Implement strict pod-level security boundaries, egress filtering, RBAC restrictions, and automated role-sanitizati",
+  "location": "US Only",
+  "salary_min": 170000,
+  "salary_max": 250000,
+  "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-platform-engineer-postgres-branching-clickhouse-1138822",
+  "original": true,
+  "logo": "",
+  "url": "https://remoteOK.com/remote-jobs/remote-senior-platform-engineer-postgres-branching-clickhouse-1138822"
+ },
+ {
+  "slug": "remote-senior-detection-engineer-graylog-1138820",
+  "id": "1138820",
+  "epoch": 1796839221,
+  "date": "2026-12-09T18:00:21+00:00",
+  "company": "Graylog",
+  "company_logo": "",
+  "position": "Senior Detection Engineer",
+  "tags": [
+   "programming"
+  ],
+  "description": "<p>Graylog builds the AI-powered SIEM and log management platform that security and IT teams rely on to quickly catch threats, investigate with clarity, and control data costs \u00e2\u0080\u0094 all without trade-offs. Our platform brings together scalable log management, real-time visibility, and explainable AI that supports analysts with clear insights instead of black-box guesses. It helps teams zero in on real threats, act faster, and make decisions with confidence.<br /><br />More than 60,000 organizations across 180 countries use Graylog products \u00e2\u0080\u0094 from Security and Enterprise to our long-standing Open edition \u00e2\u0080\u0094 to gain clarity, context, and control across their environments. Rooted in open source and headquartered in Houston, we continue to grow a global community and customer base that values speed, transparency, and practical innovation.\u00c2\u00a0<br /><br />We\u00e2\u0080\u0099re a people-first company. Remote-friendly by design, we offer the flexibility to work where you\u00e2\u0080\u0099re most effective \u00e2\u0080\u0094 whether that\u00e2\u0080\u0099s one of our hubs in Hamburg, London, or Houston, or from a home office anywhere in the world. Prefer the office? Go for it. Want to hot-desk now and then? No problem. Fully remote? That works too.<br /><br />And yes, it\u00e2\u0080\u0099s working. In addition to industry recognition, Graylog was named to BuiltIn\u00e2\u0080\u0099s Best Places to Work list \u00e2\u0080\u0094 a reflection of how we operate and the impact our teams make every day.<br /><br />If you\u00e2\u0080\u0099re looking to join a team that values curiosity, craftsmanship, and impac",
+  "location": "US Only",
+  "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-detection-engineer-graylog-1138820",
+  "original": true,
+  "verified": true,
+  "salary_min": 0,
+  "salary_max": 0,
+  "logo": "",
+  "url": "https://remoteOK.com/remote-jobs/remote-senior-detection-engineer-graylog-1138820"
+ },
+ {
+  "slug": "remote-senior-product-engineer-shortcut-1138819",
+  "id": "1138819",
+  "epoch": 1796838018,
+  "date": "2026-12-09T17:40:18+00:00",
+  "company": "Shortcut",
+  "company_logo": "",
+  "position": "Senior Product Engineer",
+  "tags": [
+   "programming"
+  ],
+  "description": "<p><span>Senior Product Engineer</span></p>\n<p><span>Remote\u00c2\u00a0 \u00c2\u00b7\u00c2\u00a0 Full-time</span></p>\n<p><br /></p>\n<p><span>About Shortcut</span></p>\n<p><span>Shortcut is the project management platform engineering teams actually like using. It's fast, opinionated, and free of the admin sprawl that slows other tools down. And with </span><span>Korey</span><span>, our AI agent, a rough idea becomes a dev-ready spec in seconds. Korey breaks the work into tasks, keeps an eye on project health, and coordinates work with coding agents like Cursor and Devin. In Shortcut, assigning a story to an agent works just like assigning it to a teammate.</span></p>\n<p><br /></p>\n<p><span>We're a lean, fully remote Series B team backed by Greylock and Battery Ventures. Everyone here ships, everyone learns from each other, and we use what we build every day.</span></p>\n<p><br /></p>\n<p><span>The Role</span></p>\n<p><span>As a Product Engineer, you'll own your projects from start to finish: understanding the user problem, building the solution alongside Product and Design, and measuring whether it worked. Most of that work will be on Korey. You've shipped LLM products before, so when Korey's answer falls short, you'll know whether the fix lives in the prompt, the retrieval, the tool calls or the agent harness, and how to prove it made things better. You won't just build Korey; you'll help decide what it becomes.</span></p>\n<p><br /></p>\n<p><span>What You'll Do</span></p>\n<ul>\n<li><span>Ship features on Korey ",
+  "location": "US Only",
+  "salary_min": 150000,
+  "salary_max": 195000,
+  "apply_url": "https://remoteOK.com/remote-jobs/remote-senior-product-engineer-shortcut-1138819",
+  "original": true,
+  "verified": true,
+  "logo": "",
+  "url": "https://remoteOK.com/remote-jobs/remote-senior-product-engineer-shortcut-1138819"
+ },
+ {
+  "slug": "remote-seo-content-manager-contract-healthy-gamer-1138818",
+  "id": "1138818",
+  "epoch": 1796836817,
+  "date": "2026-12-09T17:20:17+00:00",
+  "company": "Healthy Gamer",
+  "company_logo": "",
+  "position": "SEO Content Manager (Contract)",
+  "tags": [
+   "marketing"
+  ],
+  "description": "<p><b><strong>About Healthy Gamer</strong></b></p><p><span>If you grew up on the Internet like us, you know mental health is more important than ever. But many people face obstacles when seeking traditional mental health care, like finding the right support or having the right insurance.</span></p><p><span>At Healthy Gamer, we think modern mental health care should be inclusive and affordable. Our coaching service has helped over 13,000 people across 77 countries since it launched in November 2019. Our movement is gaining traction, putting us in the top 0.1% of Twitch streamers and the top 1% of YouTube channels. And we\u00e2\u0080\u0099re working on even more resources to help people find a way forward when they need it.</span></p><p><span>We\u00e2\u0080\u0099ve made an impact in the gaming community, but that\u00e2\u0080\u0099s not where our mission ends. We want to change how people think about and deal with mental health, and we\u00e2\u0080\u0099re looking for passionate people to help us get there. We are building teams of the best and the brightest in mental wellness, and we are having fun doing it.</span></p><p><br /></p><p><b><strong>What You'll Do</strong></b></p><p><span>Dr. K has spent years making videos that explain mental health in plain, honest language. Most of that work lives on YouTube, where search engines and AI assistants can\u00e2\u0080\u0099t find it as easily as they should. We want to change that.</span></p><p><span>As our AI Content Manager, you\u00e2\u0080\u0099ll run the engine that turns those video transcripts into articles people can",
+  "location": "US Only",
+  "apply_url": "https://remoteOK.com/remote-jobs/remote-seo-content-manager-contract-healthy-gamer-1138818",
+  "original": true,
+  "verified": true,
+  "salary_min": 0,
+  "salary_max": 0,
+  "logo": "",
+  "url": "https://remoteOK.com/remote-jobs/remote-seo-content-manager-contract-healthy-gamer-1138818"
+ }
+]

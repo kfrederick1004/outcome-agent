@@ -18,7 +18,13 @@ import { ApplyPanel } from "./packet";
 
 export const dynamic = "force-dynamic";
 
-const VIA: Record<string, string> = { remotive: "via Remotive", hn_whos_hiring: "via HN Who's Hiring" };
+const VIA: Record<string, string> = {
+  remotive: "via Remotive",
+  hn_whos_hiring: "via HN Who's Hiring",
+  remoteok: "via Remote OK",
+  himalayas: "via Himalayas",
+  jobicy: "via Jobicy",
+};
 
 export default async function MatchPage({ params }: { params: Promise<{ id: string }> }) {
   const id = Number((await params).id);

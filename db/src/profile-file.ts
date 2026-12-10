@@ -130,6 +130,16 @@ export const SourceEntrySchema = z.discriminatedUnion("type", [
   // Each posting names its own company, so `company` doesn't apply.
   z.strictObject({ type: z.literal("hn_whos_hiring"), name: slug, size: z.string().optional(), enabled: z.boolean().default(true) }),
   z.strictObject({ type: z.literal("remotive"), name: slug, size: z.string().optional(), enabled: z.boolean().default(true) }),
+  z.strictObject({ type: z.literal("remoteok"), name: slug, size: z.string().optional(), enabled: z.boolean().default(true) }),
+  z.strictObject({ type: z.literal("jobicy"), name: slug, size: z.string().optional(), enabled: z.boolean().default(true) }),
+  // Searched, not read in bulk: one page per query. Leave out `queries` for the defaults.
+  z.strictObject({
+    type: z.literal("himalayas"),
+    name: slug,
+    queries: z.array(z.string().trim().min(2)).max(15).optional(),
+    size: z.string().optional(),
+    enabled: z.boolean().default(true),
+  }),
 ]);
 export type SourceEntry = z.infer<typeof SourceEntrySchema>;
 
@@ -147,7 +157,8 @@ export type SourcesFile = z.infer<typeof SourcesFileSchema>;
 
 /** The `sources.config` JSON the worker reads for each entry. Type-specific keys go in camelCase. */
 export function sourceConfig(s: SourceEntry): Record<string, unknown> {
-  if (s.type === "hn_whos_hiring" || s.type === "remotive") return { size: s.size ?? null };
+  if (s.type === "hn_whos_hiring" || s.type === "remotive" || s.type === "remoteok" || s.type === "jobicy") return { size: s.size ?? null };
+  if (s.type === "himalayas") return { queries: s.queries ?? null, size: s.size ?? null };
   const common = { company: s.company ?? null, size: s.size ?? null };
   switch (s.type) {
     case "greenhouse":

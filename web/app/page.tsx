@@ -4,6 +4,7 @@ import {
   applicationStatuses,
   listTodayPostings,
   readMatchThreshold,
+  readDailyLimit,
   readMaxAgeHours,
   type TodayItem,
 } from "@outcome/db";
@@ -28,9 +29,12 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
   const threshold = readMatchThreshold();
   const maxAgeHours = readMaxAgeHours();
   const recent = maxAgeHours === 24 ? "posted in the last 24 hours" : `posted in the last ${maxAgeHours} hours`;
-  const items = await listTodayPostings(getDb(), { all, maxAgeHours, minScore: below ? undefined : threshold });
+  const limit = readDailyLimit();
+  const found = await listTodayPostings(getDb(), { all, maxAgeHours, minScore: below ? undefined : threshold });
+  // The day's best `limit` matches; "all time" and "include below threshold" show everything.
+  const items = all || below ? found : found.slice(0, limit);
   const statuses = await applicationStatuses(getDb());
-  const what = below ? "ranked" : `matches (${threshold}+)`;
+  const what = below ? "ranked" : found.length > items.length ? `best of ${found.length} matches (${threshold}+)` : `matches (${threshold}+)`;
 
   return (
     <main>
@@ -54,6 +58,15 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
     </main>
   );
 }
+
+/** Boards whose terms ask us to name them as the source, next to the link to their listing. */
+const VIA: Partial<Record<TodayItem["sourceType"], string>> = {
+  remotive: "via Remotive",
+  hn_whos_hiring: "via HN Who's Hiring",
+  remoteok: "via Remote OK",
+  himalayas: "via Himalayas",
+  jobicy: "via Jobicy",
+};
 
 function ago(d: Date): string {
   const hours = Math.max(0, Math.round((Date.now() - d.getTime()) / 3_600_000));
@@ -108,7 +121,7 @@ function Posting({ item, status }: { item: TodayItem; status?: { status: string;
             {status?.status === "applied" ? "View application" : "Apply"}
           </Link>{" "}
           <a href={item.url} target="_blank" rel="noreferrer" className="muted">
-            posting ↗
+            {VIA[item.sourceType] ? `posting ${VIA[item.sourceType]} ↗` : "posting ↗"}
           </a>
           {item.recommendedResume && <span className="muted"> · use resume: {item.recommendedResume}</span>}
         </div>

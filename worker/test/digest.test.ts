@@ -132,7 +132,7 @@ describe("digest", () => {
     items[0]!.title = "Engineer <script>";
     const email = renderDigest({ items: items.slice(0, 2), total: 5, threshold: 60, problems: ["couldn't fetch acme: HTTP 503"] });
     expect(email.text).toContain(items[0]!.url);
-    expect(email.text).toContain("3 more will come in tomorrow's digest");
+    expect(email.text).toContain("3 more matched but ranked below these");
     expect(email.text).toContain("Note: couldn't fetch acme: HTTP 503");
     expect(email.html).toContain("Engineer &lt;script&gt;");
     expect(email.html).not.toContain("<script>");

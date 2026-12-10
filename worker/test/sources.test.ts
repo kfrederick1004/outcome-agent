@@ -1,10 +1,13 @@
 import { SourcesFileSchema, sourceConfig } from "@outcome/db";
-import { describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { ashbyBoardUrl, parseAshbyBoard } from "../src/sources/ashby";
 import { SourceFetchError } from "../src/sources/http";
 import { fetchSource } from "../src/sources/index";
 import { leverSiteUrl, parseLeverSite } from "../src/sources/lever";
 import { parsePay } from "../src/ranking/extract";
+import { HIMALAYAS_ATTRIBUTION, HIMALAYAS_SEARCH_URL, fetchHimalayas, parseHimalayas } from "../src/sources/himalayas";
+import { JOBICY_ATTRIBUTION, JOBICY_URL, fetchJobicy, parseJobicy } from "../src/sources/jobicy";
+import { REMOTEOK_ATTRIBUTION, REMOTEOK_URL, parseRemoteOk } from "../src/sources/remoteok";
 import { REMOTIVE_ATTRIBUTION, REMOTIVE_URL, parseRemotive } from "../src/sources/remotive";
 import { fakeFetch, readFixture } from "./helpers";
 
@@ -145,5 +148,94 @@ describe("Remotive source", () => {
     const row = { id: 1, type: "remotive", name: "remotive", config: {}, enabled: true, lastFetchedAt: null, createdAt: new Date() };
     await fetchSource(row as never, f);
     expect(f.calls).toEqual([REMOTIVE_URL]);
+  });
+});
+
+describe("remote job boards", () => {
+  // The recorded samples are from 2026-12-10; expiry checks use the clock.
+  beforeEach(() => {
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date("2026-12-10T22:00:00Z"));
+  });
+  afterEach(() => vi.useRealTimers());
+  const row = (type: string, config: object = {}) => ({ id: 1, type, name: type, config, enabled: true, lastFetchedAt: null, createdAt: new Date() });
+
+  it("Remote OK: skips the legal notice, keeps its link, names it, and reads pay and place", async () => {
+    const body = readFixture<unknown[]>("remoteok/api.json");
+    const { postings, invalid } = parseRemoteOk(body);
+    expect(invalid).toEqual([]);
+    expect(postings).toHaveLength(body.length - 1);
+    const [first] = postings;
+    expect(first).toMatchObject({
+      externalId: "1138822",
+      title: "Senior Platform Engineer, Postgres Branching",
+      company: "ClickHouse",
+      location: "Remote | US Only",
+      url: expect.stringMatching(/^https:\/\/remoteOK\.com\/remote-jobs\//i),
+      firstPublishedAt: new Date("2026-12-09T18:40:16Z"),
+    });
+    expect(first!.applyUrl).toBe(first!.url);
+    expect(lines(first!.descriptionText)).toEqual(expect.arrayContaining(["Salary: $170,000 - $250,000 a year", REMOTEOK_ATTRIBUTION]));
+    const f = fakeFetch(body);
+    await fetchSource(row("remoteok") as never, f);
+    expect(f.calls).toEqual([REMOTEOK_URL]);
+  });
+
+  it("Himalayas: searches once per role, US only, keeps the apply link unchanged, and drops expired jobs", async () => {
+    const body = readFixture<{ jobs: { expiryDate: number }[] }>("himalayas/search.json");
+    const { postings } = parseHimalayas(body);
+    expect(postings).toHaveLength(3);
+    const [first] = postings;
+    expect(first).toMatchObject({
+      title: "Lead Fleet Engineer [Remote]",
+      company: "EDF Renewables North America",
+      location: "Remote | United States",
+      url: "https://himalayas.app/companies/edf-renewables-north-america/jobs/lead-fleet-engineer-remote",
+      applyUrl: (body.jobs[0] as unknown as { applicationLink: string }).applicationLink,
+      firstPublishedAt: new Date(1796931075 * 1000),
+    });
+    expect(first!.descriptionText).toContain(HIMALAYAS_ATTRIBUTION);
+    expect(first!.descriptionText).toContain("Salary: USD 107,200 - 178,600 a year");
+
+    const expired = { ...body, jobs: [{ ...body.jobs[0], expiryDate: 1 }] };
+    expect(parseHimalayas(expired).postings).toEqual([]);
+
+    const f = fakeFetch(body);
+    const result = await fetchHimalayas({ fetchFn: f, queries: ["solutions engineer", "sales engineer"], pauseMs: 0 });
+    expect(f.calls).toHaveLength(2);
+    expect(f.calls.every((u) => u.startsWith(`${HIMALAYAS_SEARCH_URL}?`) && new URL(u).searchParams.get("country") === "US")).toBe(true);
+    expect(new URL(f.calls[1]!).searchParams.get("q")).toBe("sales engineer");
+    expect(result.postings).toHaveLength(3); // the same jobs from both searches count once
+  });
+
+  it("Jobicy: US jobs, its own link for Apply, credit, pay; stops paging at old jobs", async () => {
+    const body = readFixture("jobicy/jobs.json");
+    const { postings, invalid } = parseJobicy(body);
+    expect(invalid).toEqual([]);
+    expect(postings[0]).toMatchObject({
+      externalId: "168393",
+      title: "Engineering Manager, Rewards",
+      location: "Remote | EMEA, USA",
+      url: "https://jobicy.com/jobs/168393-engineering-manager-rewards",
+      applyUrl: "https://jobicy.com/jobs/168393-engineering-manager-rewards",
+      firstPublishedAt: new Date("2026-12-10T16:00:21Z"),
+    });
+    expect(lines(postings[0]!.descriptionText)).toEqual(expect.arrayContaining(["Salary: USD 185,000 - 261,000 a year", JOBICY_ATTRIBUTION]));
+
+    const f = fakeFetch(body);
+    await fetchJobicy({ fetchFn: f, now: new Date("2026-12-20T00:00:00Z") });
+    expect(f.calls).toHaveLength(1);
+    expect(f.calls[0]).toBe(`${JOBICY_URL}?count=100&geo=usa`);
+  });
+
+  it("accepts the new boards in sources.yaml", () => {
+    const file = SourcesFileSchema.parse({
+      sources: [
+        { type: "remoteok", name: "remoteok" },
+        { type: "jobicy", name: "jobicy" },
+        { type: "himalayas", name: "himalayas", queries: ["solutions engineer"] },
+      ],
+    });
+    expect(file.sources.map(sourceConfig)).toEqual([{ size: null }, { size: null }, { queries: ["solutions engineer"], size: null }]);
   });
 });
