@@ -10,11 +10,14 @@ export type DigestStats =
   | { skipped: string }
   | { status: "sent" | "failed"; matches: number; included: number; recipient: string; error?: string };
 
-/** Matches at or above the threshold that no earlier sent digest included, best first. */
-export async function newMatches(db: Db, threshold: number): Promise<TodayItem[]> {
+/**
+ * Matches at or above the threshold, posted in the last `maxAgeHours` (all of them when omitted),
+ * that no earlier sent digest included, best first.
+ */
+export async function newMatches(db: Db, threshold: number, maxAgeHours?: number, now?: Date): Promise<TodayItem[]> {
   const sent = await db.select({ ids: digests.postingIds }).from(digests).where(eq(digests.status, "sent"));
   const already = new Set(sent.flatMap((d) => d.ids));
-  const matches = await listTodayPostings(db, { all: true, minScore: threshold });
+  const matches = await listTodayPostings(db, { all: maxAgeHours === undefined, maxAgeHours, now, minScore: threshold });
   return matches.filter((m) => !already.has(m.postingId));
 }
 
@@ -98,6 +101,8 @@ export function renderDigest(opts: {
   outbox?: OutboxItem[];
   /** Replies about your applications since the last digest. */
   replies?: ReplyItem[];
+  /** Only postings posted this recently were included. */
+  maxAgeHours?: number;
 }): DigestEmail {
   const { items, total, threshold } = opts;
   const replies = opts.replies ?? [];
@@ -135,9 +140,10 @@ export function renderDigest(opts: {
   const strengths = (i: TodayItem) => i.score.reasons.filter((r) => r.polarity === "strength").slice(0, 2);
   const gaps = (i: TodayItem) => i.score.reasons.filter((r) => r.polarity === "gap").slice(0, 1);
 
+  const posted = opts.maxAgeHours ? `, posted in the last ${opts.maxAgeHours} hours` : " since your last digest";
   const intro = top
-    ? `${total} new posting${total === 1 ? "" : "s"} scored ${threshold} or higher since your last digest.`
-    : `Nothing new scored ${threshold} or higher since your last digest. The run finished; there's nothing to review.`;
+    ? `${total} new posting${total === 1 ? "" : "s"} scored ${threshold} or higher${posted}.`
+    : `Nothing new scored ${threshold} or higher${posted}. The run finished; there's nothing to review.`;
   const boards = opts.newBoards ?? [];
   const footer = [
     more > 0 ? `${more} more will come in tomorrow's digest, best first.` : null,
@@ -206,9 +212,9 @@ ${i.recommendedResume ? `<div style="${muted};margin-top:4px">Resume: ${esc(i.re
 /** Sends today's digest to you and records it. A failed send is recorded but not counted as sent. */
 export async function sendDigest(
   db: Db,
-  opts: { runId: number; mailer: SelfMailer; threshold: number; problems?: string[] },
+  opts: { runId: number; mailer: SelfMailer; threshold: number; maxAgeHours?: number; problems?: string[] },
 ): Promise<DigestStats> {
-  const all = await newMatches(db, opts.threshold);
+  const all = await newMatches(db, opts.threshold, opts.maxAgeHours);
   const items = all.slice(0, DIGEST_MAX_ITEMS);
   const email = renderDigest({
     items,
@@ -218,6 +224,7 @@ export async function sendDigest(
     newBoards: await newBoards(db),
     outbox: await listOutbox(db),
     replies: await newReplies(db),
+    maxAgeHours: opts.maxAgeHours,
   });
   const base = {
     runId: opts.runId,

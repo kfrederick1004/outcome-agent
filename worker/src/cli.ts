@@ -1,6 +1,6 @@
 import { parseArgs } from "node:util";
 import Anthropic from "@anthropic-ai/sdk";
-import { createDb, loadRootEnv, readMatchThreshold } from "@outcome/db";
+import { createDb, loadRootEnv, readMatchThreshold, readMaxAgeHours } from "@outcome/db";
 import { readWorkerConfig } from "./config";
 import { readDiscoveryConfig } from "./discovery/yc";
 import { createGmailReader, createGmailSelfMailer, readGmailEnv } from "@outcome/db";
@@ -70,7 +70,7 @@ let digest: WorkerOptions["digest"];
 if (embedder && !values["no-digest"]) {
   const gmail = readGmailEnv(process.env);
   if (gmail.ok) {
-    digest = { mailer: createGmailSelfMailer(gmail.value), threshold: readMatchThreshold() };
+    digest = { mailer: createGmailSelfMailer(gmail.value), threshold: readMatchThreshold(), maxAgeHours: readMaxAgeHours() };
   } else {
     console.log(`Digest off: ${gmail.missing.join(", ")} not set. See docs/gmail-setup.md, then run pnpm gmail:auth.`);
   }

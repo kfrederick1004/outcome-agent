@@ -4,6 +4,7 @@ import {
   applicationStatuses,
   listTodayPostings,
   readMatchThreshold,
+  readMaxAgeHours,
   type TodayItem,
 } from "@outcome/db";
 import Link from "next/link";
@@ -25,7 +26,9 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
   const all = params.all === "1";
   const below = params.below === "1";
   const threshold = readMatchThreshold();
-  const items = await listTodayPostings(getDb(), { all, minScore: below ? undefined : threshold });
+  const maxAgeHours = readMaxAgeHours();
+  const recent = maxAgeHours === 24 ? "posted in the last 24 hours" : `posted in the last ${maxAgeHours} hours`;
+  const items = await listTodayPostings(getDb(), { all, maxAgeHours, minScore: below ? undefined : threshold });
   const statuses = await applicationStatuses(getDb());
   const what = below ? "ranked" : `matches (${threshold}+)`;
 
@@ -34,14 +37,14 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
       <header>
         <h1>Today</h1>
         <span className="muted">
-          {items.length} {what} {all ? "in total" : "in the last 24 hours"} ·{" "}
-          <Link href={href({ all: !all, below })}>{all ? "last 24 hours" : "all time"}</Link> ·{" "}
+          {items.length} {what} {all ? "in total" : recent} ·{" "}
+          <Link href={href({ all: !all, below })}>{all ? `last ${maxAgeHours} hours` : "all time"}</Link> ·{" "}
           <Link href={href({ all, below: !below })}>{below ? `only ${threshold}+` : "include below threshold"}</Link>
         </span>
       </header>
       {items.length === 0 ? (
         <p className="muted">
-          No {below ? "ranked postings" : `matches at ${threshold} or above`} {all ? "yet" : "in the last 24 hours"}.
+          No {below ? "ranked postings" : `matches at ${threshold} or above`} {all ? "yet" : recent}.
           Run <code>pnpm worker:run</code> to fetch and rank new postings
           {below ? "" : ", or include postings below the threshold"}.
         </p>
@@ -50,6 +53,13 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
       )}
     </main>
   );
+}
+
+function ago(d: Date): string {
+  const hours = Math.max(0, Math.round((Date.now() - d.getTime()) / 3_600_000));
+  if (hours < 1) return "just now";
+  if (hours < 48) return `${hours} hour${hours === 1 ? "" : "s"} ago`;
+  return `${Math.round(hours / 24)} days ago`;
 }
 
 function Posting({ item, status }: { item: TodayItem; status?: { status: string; appliedAt: Date | null } }) {
@@ -75,6 +85,7 @@ function Posting({ item, status }: { item: TodayItem; status?: { status: string;
           {item.location ? ` · ${item.location}` : ""}
           {item.alsoPostedIn.length ? ` · also posted in ${item.alsoPostedIn.join(", ")}` : ""}
           {` · ${score.employmentType.replace("_", " ")}`}
+          {` · posted ${ago(item.postedAt)}`}
         </div>
         <div className="subscores">
           {SUB_SCORE_KEYS.map((k) => (

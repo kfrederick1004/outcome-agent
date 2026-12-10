@@ -18,7 +18,7 @@ import {
   type Db,
 } from "@outcome/db";
 import { createTestDb } from "@outcome/db/testing";
-import { and, eq, like, notLike } from "drizzle-orm";
+import { and, eq, isNotNull, like, notLike } from "drizzle-orm";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { RANKER_VERSION } from "../src/ranking/rank";
 import { runWorker, type WorkerOptions } from "../src/run";
@@ -258,7 +258,7 @@ describe("listTodayPostings", () => {
   afterEach(() => close());
 
   it("lists scored postings best first, with the locations of their duplicates", async () => {
-    const items = await listTodayPostings(db);
+    const items = await listTodayPostings(db, { all: true });
     expect(items).toHaveLength(6);
     // Claude's score wins where there is one; the rest show their local rank.
     expect(items.filter((i) => i.score.model.startsWith("local:"))).toHaveLength(3);
@@ -274,16 +274,23 @@ describe("listTodayPostings", () => {
     expect(economist.alsoPostedIn).toEqual(["Bangalore, India"]);
   });
 
-  it("shows only postings first seen in the last 24 hours unless asked for all", async () => {
-    const tomorrow = new Date(Date.now() + 25 * 60 * 60 * 1000);
-    expect(await listTodayPostings(db, { now: tomorrow })).toHaveLength(0);
-    expect(await listTodayPostings(db, { now: tomorrow, all: true })).toHaveLength(6);
+  it("shows only postings posted in the last 24 hours, by the board's date, unless asked for all", async () => {
+    // Just fetched, but the board says they were posted long ago: not new.
+    expect(await listTodayPostings(db)).toHaveLength(0);
+    expect(await listTodayPostings(db, { all: true })).toHaveLength(6);
+    const [one] = await db.select().from(postings).where(isNotNull(postings.firstPublishedAt)).limit(1);
+    const posted = one!.firstPublishedAt!;
+    const items = await listTodayPostings(db, { now: new Date(posted.getTime() + 60 * 60 * 1000) });
+    expect(items.map((i) => i.postingId)).toContain(one!.id);
+    const later = new Date(posted.getTime() + 47 * 3600 * 1000);
+    expect((await listTodayPostings(db, { now: later })).map((i) => i.postingId)).not.toContain(one!.id);
+    expect((await listTodayPostings(db, { now: later, maxAgeHours: 48 })).map((i) => i.postingId)).toContain(one!.id);
   });
 
   it("keeps only postings at or above minScore", async () => {
-    const all = await listTodayPostings(db);
+    const all = await listTodayPostings(db, { all: true });
     const cut = all[2]!.score.overall;
-    const matches = await listTodayPostings(db, { minScore: cut });
+    const matches = await listTodayPostings(db, { all: true, minScore: cut });
     expect(matches.length).toBeGreaterThanOrEqual(3);
     expect(matches.every((m) => m.score.overall >= cut)).toBe(true);
     expect(await listTodayPostings(db, { minScore: 101 })).toEqual([]);

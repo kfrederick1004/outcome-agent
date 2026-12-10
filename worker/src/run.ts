@@ -47,7 +47,7 @@ export type WorkerOptions = {
   /** Read replies to your applications in Gmail. Omit to skip it. */
   inbox?: { reader: GmailReader; classifier?: ReplyClassifier };
   /** The morning email to yourself. Omit to skip it. */
-  digest?: { mailer: SelfMailer; threshold: number };
+  digest?: { mailer: SelfMailer; threshold: number; maxAgeHours?: number };
   log?: (line: string) => void;
 };
 
