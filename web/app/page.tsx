@@ -6,6 +6,7 @@ import {
   readMatchThreshold,
   readDailyLimit,
   readMaxAgeHours,
+  readRequirePay,
   type TodayItem,
 } from "@outcome/db";
 import Link from "next/link";
@@ -30,7 +31,8 @@ export default async function TodayPage({ searchParams }: { searchParams: Promis
   const maxAgeHours = readMaxAgeHours();
   const recent = maxAgeHours === 24 ? "posted in the last 24 hours" : `posted in the last ${maxAgeHours} hours`;
   const limit = readDailyLimit();
-  const found = await listTodayPostings(getDb(), { all, maxAgeHours, minScore: below ? undefined : threshold });
+  const requirePay = readRequirePay();
+  const found = await listTodayPostings(getDb(), { all, maxAgeHours, requirePay, minScore: below ? undefined : threshold });
   // The day's best `limit` matches; "all time" and "include below threshold" show everything.
   const items = all || below ? found : found.slice(0, limit);
   const statuses = await applicationStatuses(getDb());

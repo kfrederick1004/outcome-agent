@@ -70,6 +70,10 @@ export function parseHimalayas(body: unknown): SourceResult {
   return normalizeEach(parsed.data.jobs, HimalayasJobSchema, normalizeHimalayasJob);
 }
 
+/** "$120,000" for US dollars (what the pay reader looks for), else "CAD 120,000". */
+export const money = (n: number, currency: string | null | undefined) =>
+  !currency || currency.toUpperCase() === "USD" ? `$${n.toLocaleString("en-US")}` : `${currency.toUpperCase()} ${n.toLocaleString("en-US")}`;
+
 export function normalizeHimalayasJob(job: HimalayasJob): NormalizedPosting | null {
   const now = Date.now();
   if (job.expiryDate && job.expiryDate * 1000 < now) return null; // expired: their terms say drop it
@@ -77,7 +81,7 @@ export function normalizeHimalayasJob(job: HimalayasJob): NormalizedPosting | nu
   const posted = Number.isFinite(job.pubDate) ? new Date(job.pubDate * 1000) : null;
   const pay =
     job.minSalary && job.maxSalary
-      ? `${job.currency ?? "USD"} ${job.minSalary.toLocaleString("en-US")} - ${job.maxSalary.toLocaleString("en-US")}${job.salaryPeriod === "annual" ? " a year" : job.salaryPeriod ? ` (${job.salaryPeriod})` : ""}`
+      ? `${money(job.minSalary, job.currency)} - ${money(job.maxSalary, job.currency)}${job.salaryPeriod === "annual" ? " a year" : job.salaryPeriod ? ` (${job.salaryPeriod})` : ""}`
       : null;
   return {
     externalId: job.guid,

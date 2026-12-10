@@ -14,10 +14,16 @@ export type DigestStats =
  * Matches at or above the threshold, posted in the last `maxAgeHours` (all of them when omitted),
  * that no earlier sent digest included, best first.
  */
-export async function newMatches(db: Db, threshold: number, maxAgeHours?: number, now?: Date): Promise<TodayItem[]> {
+export async function newMatches(
+  db: Db,
+  threshold: number,
+  maxAgeHours?: number,
+  now?: Date,
+  requirePay = false,
+): Promise<TodayItem[]> {
   const sent = await db.select({ ids: digests.postingIds }).from(digests).where(eq(digests.status, "sent"));
   const already = new Set(sent.flatMap((d) => d.ids));
-  const matches = await listTodayPostings(db, { all: maxAgeHours === undefined, maxAgeHours, now, minScore: threshold });
+  const matches = await listTodayPostings(db, { all: maxAgeHours === undefined, maxAgeHours, now, minScore: threshold, requirePay });
   return matches.filter((m) => !already.has(m.postingId));
 }
 
@@ -215,9 +221,9 @@ ${i.recommendedResume ? `<div style="${muted};margin-top:4px">Resume: ${esc(i.re
 /** Sends today's digest to you and records it. A failed send is recorded but not counted as sent. */
 export async function sendDigest(
   db: Db,
-  opts: { runId: number; mailer: SelfMailer; threshold: number; maxAgeHours?: number; limit?: number; problems?: string[] },
+  opts: { runId: number; mailer: SelfMailer; threshold: number; maxAgeHours?: number; limit?: number; requirePay?: boolean; problems?: string[] },
 ): Promise<DigestStats> {
-  const all = await newMatches(db, opts.threshold, opts.maxAgeHours);
+  const all = await newMatches(db, opts.threshold, opts.maxAgeHours, undefined, opts.requirePay);
   const items = all.slice(0, opts.limit ?? DIGEST_MAX_ITEMS);
   const email = renderDigest({
     items,

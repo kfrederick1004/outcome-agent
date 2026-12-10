@@ -287,6 +287,14 @@ describe("listTodayPostings", () => {
     expect((await listTodayPostings(db, { now: later, maxAgeHours: 48 })).map((i) => i.postingId)).toContain(one!.id);
   });
 
+  it("leaves out postings that state no pay when asked", async () => {
+    const all = await listTodayPostings(db, { all: true });
+    const paid = await listTodayPostings(db, { all: true, requirePay: true });
+    expect(paid.every((i) => i.score.subScores.pay !== null)).toBe(true);
+    expect(paid.length).toBe(all.filter((i) => i.score.subScores.pay !== null).length);
+    expect(all.some((i) => i.score.subScores.pay === null)).toBe(true);
+  });
+
   it("keeps only postings at or above minScore", async () => {
     const all = await listTodayPostings(db, { all: true });
     const cut = all[2]!.score.overall;

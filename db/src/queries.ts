@@ -23,6 +23,19 @@ export const DEFAULT_MATCH_THRESHOLD = 60;
 export const DEFAULT_MAX_AGE_HOURS = 24;
 export const DEFAULT_DAILY_LIMIT = 20;
 
+/** MATCH_REQUIRE_PAY from the environment: true to leave out postings that don't state pay. */
+export function readRequirePay(env?: NodeJS.ProcessEnv): boolean {
+  if (!env) {
+    loadRootEnv();
+    env = process.env;
+  }
+  const raw = env.MATCH_REQUIRE_PAY?.trim().toLowerCase();
+  if (!raw) return false;
+  if (["true", "on", "yes", "1"].includes(raw)) return true;
+  if (["false", "off", "no", "0"].includes(raw)) return false;
+  throw new Error(`MATCH_REQUIRE_PAY must be true or false, not "${raw}"`);
+}
+
 /** MATCH_DAILY_LIMIT from the environment: the most matches shown on Today and sent in one digest, best first. */
 export function readDailyLimit(env?: NodeJS.ProcessEnv): number {
   if (!env) {
@@ -75,7 +88,7 @@ export function readMatchThreshold(env?: NodeJS.ProcessEnv): number {
  */
 export async function listTodayPostings(
   db: Db,
-  opts: { all?: boolean; now?: Date; minScore?: number; maxAgeHours?: number } = {},
+  opts: { all?: boolean; now?: Date; minScore?: number; maxAgeHours?: number; requirePay?: boolean } = {},
 ): Promise<TodayItem[]> {
   const since = new Date((opts.now ?? new Date()).getTime() - (opts.maxAgeHours ?? DEFAULT_MAX_AGE_HOURS) * 60 * 60 * 1000);
   const rows = await db
@@ -120,5 +133,7 @@ export async function listTodayPostings(
         .map((d) => d.location as string),
     }))
     .filter((item) => opts.minScore === undefined || item.score.overall >= opts.minScore)
+    // The pay sub-score is null when the posting states no pay.
+    .filter((item) => !opts.requirePay || item.score.subScores.pay !== null)
     .sort((a, b) => b.score.overall - a.score.overall);
 }

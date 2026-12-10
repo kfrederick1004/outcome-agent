@@ -195,7 +195,7 @@ describe("remote job boards", () => {
       firstPublishedAt: new Date(1796931075 * 1000),
     });
     expect(first!.descriptionText).toContain(HIMALAYAS_ATTRIBUTION);
-    expect(first!.descriptionText).toContain("Salary: USD 107,200 - 178,600 a year");
+    expect(first!.descriptionText).toContain("Salary: $107,200 - $178,600 a year");
 
     const expired = { ...body, jobs: [{ ...body.jobs[0], expiryDate: 1 }] };
     expect(parseHimalayas(expired).postings).toEqual([]);
@@ -220,7 +220,7 @@ describe("remote job boards", () => {
       applyUrl: "https://jobicy.com/jobs/168393-engineering-manager-rewards",
       firstPublishedAt: new Date("2026-12-10T16:00:21Z"),
     });
-    expect(lines(postings[0]!.descriptionText)).toEqual(expect.arrayContaining(["Salary: USD 185,000 - 261,000 a year", JOBICY_ATTRIBUTION]));
+    expect(lines(postings[0]!.descriptionText)).toEqual(expect.arrayContaining(["Salary: $185,000 - $261,000 a year", JOBICY_ATTRIBUTION]));
 
     const f = fakeFetch(body);
     await fetchJobicy({ fetchFn: f, now: new Date("2026-12-20T00:00:00Z") });

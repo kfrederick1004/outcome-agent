@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { htmlToText } from "../text";
 import { factLines, fetchJson, isoDate, normalizeEach, SourceFetchError, type SourceResult } from "./http";
+import { money } from "./himalayas";
 import type { FetchFn, NormalizedPosting } from "./types";
 
 /**
@@ -70,7 +71,7 @@ export function normalizeJobicyJob(job: JobicyJob): NormalizedPosting | null {
   const type = job.jobType?.join(", ");
   const pay =
     job.salaryMin && job.salaryMax
-      ? `${job.salaryCurrency ?? "USD"} ${job.salaryMin.toLocaleString("en-US")} - ${job.salaryMax.toLocaleString("en-US")}${job.salaryPeriod === "yearly" ? " a year" : job.salaryPeriod === "hourly" ? " an hour" : ""}`
+      ? `${money(job.salaryMin, job.salaryCurrency)} - ${money(job.salaryMax, job.salaryCurrency)}${job.salaryPeriod === "yearly" ? " a year" : job.salaryPeriod === "hourly" ? " an hour" : ""}`
       : null;
   return {
     externalId: String(job.id),
