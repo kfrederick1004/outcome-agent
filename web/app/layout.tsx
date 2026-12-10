@@ -1,4 +1,4 @@
-import { outboxCount } from "@outcome/db";
+import { gmailSignInExpired, outboxCount } from "@outcome/db";
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { getDb } from "../lib/db";
@@ -8,7 +8,8 @@ export const metadata = { title: "Outcome Agent" };
 export const dynamic = "force-dynamic";
 
 export default async function RootLayout({ children }: { children: ReactNode }) {
-  const waiting = await outboxCount(getDb());
+  const db = getDb();
+  const [waiting, expired] = await Promise.all([outboxCount(db), gmailSignInExpired(db)]);
   return (
     <html lang="en">
       <body>
@@ -18,6 +19,12 @@ export default async function RootLayout({ children }: { children: ReactNode }) 
             Outbox{waiting > 0 && <span className="count">{waiting}</span>}
           </Link>
         </nav>
+        {expired && (
+          <p className="banner">
+            Gmail sign-in expired, so this morning&apos;s email didn&apos;t go out. Run <code>pnpm gmail:auth</code> in the
+            project folder to sign in again (about 30 seconds).
+          </p>
+        )}
         {children}
       </body>
     </html>

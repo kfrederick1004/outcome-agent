@@ -1,6 +1,10 @@
-# Gmail setup for the morning digest
+# Gmail setup
 
-The worker emails you one digest of new matches each morning. It sends through the Gmail API as you, **to you only**: the code refuses any other recipient, and it never sends outreach (that is saved as drafts, later, in milestone 3).
+Outcome Agent uses your Gmail for three things:
+
+- **The morning digest**, sent as you, **to you only**: the code refuses any other recipient.
+- **The Outbox**: an outreach email or follow-up is sent only when you click **Send** on that draft. Nothing goes to anyone else on a schedule.
+- **The inbox watcher** reads replies to your applications. It can only read: it can't delete, label or change your mail.
 
 This is a one-time setup of about 10 minutes. It's free: you need a Google account, but no billing.
 
@@ -18,8 +22,11 @@ This is a one-time setup of about 10 minutes. It's free: you need a Google accou
 
 1. Open <https://console.cloud.google.com/auth/overview> and click **Get started**.
 2. App name `Outcome Agent`; support email: your address. **Audience: External**. Contact email: your address. Agree and **Create**.
-3. Under **Audience**, add your own Gmail address as a **test user**.
-4. Still under **Audience**, click **Publish app** and confirm, so the status reads **In production**. While an app is in "Testing", Google expires its sign-ins after 7 days and the digest would stop weekly. You don't need Google's verification for an app only you use. When you sign in you will see "Google hasn't verified this app": that is expected. Click **Advanced**, then **Go to Outcome Agent (unsafe)**.
+3. Under **Audience**, add your own Gmail address as a **test user**. Leave the app in **Testing**.
+
+That's all the consent screen needs. In Testing, Google ends the sign-in after 7 days, so about once a week you run `pnpm gmail:auth` again (30 seconds). You won't miss it: the review app shows a banner and your Mac shows a notification when it happens.
+
+Optional: on **Audience**, **Publish app** (status **In production**) removes the weekly sign-in. Google sometimes won't let you click it, or sends you back and forth between Audience and Branding; if so, stay in Testing. You don't need Google's verification for an app only you use.
 
 ## 4. Create a Desktop OAuth client
 
@@ -38,7 +45,12 @@ This is a one-time setup of about 10 minutes. It's free: you need a Google accou
 pnpm gmail:auth
 ```
 
-A browser window opens. Pick your account and allow **Send email on your behalf**. That's the only Gmail permission requested: the worker can't read your mail with it. The script saves `GMAIL_REFRESH_TOKEN` and `GMAIL_ADDRESS` to `.env`.
+A browser window opens. Pick your account. You will see "Google hasn't verified this app": that is expected for an app only you use. Click **Advanced**, then **Go to Outcome Agent**. Allow both permissions:
+
+- **Send email on your behalf**: the digest, and drafts you click Send on.
+- **View your email messages and settings**: the inbox watcher, read-only.
+
+The script saves `GMAIL_REFRESH_TOKEN` and `GMAIL_ADDRESS` to `.env`, and warns you if you unticked one of them.
 
 ## 6. Check it
 
@@ -50,6 +62,6 @@ The run ends with `Digest sent to you@gmail.com: N of N new matches`, and the em
 
 ## If it stops working
 
-- **"The Gmail sign-in has expired or was revoked"**: run `pnpm gmail:auth` again. This happens if you revoke access at <https://myaccount.google.com/permissions>, change your Google password, or left the app in Testing.
+- **"The Gmail sign-in has expired or was revoked"** (also a banner in the review app and a Mac notification): run `pnpm gmail:auth` again. In Testing this happens every 7 days; it also happens if you revoke access at <https://myaccount.google.com/permissions> or change your Google password.
 - **"Digest off: GMAIL_… not set"**: a variable in `.env` is empty. Repeat step 4 or 5.
 - Each attempt is recorded in the `digests` table. A failed send is recorded with its error, and its matches go out in the next digest.

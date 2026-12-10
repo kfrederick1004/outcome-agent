@@ -1,5 +1,5 @@
 /**
- * One-time Gmail sign-in for the morning digest: `pnpm gmail:auth`.
+ * One-time Gmail sign-in for the digest, the Outbox and the inbox watcher: `pnpm gmail:auth`.
  *
  * Needs GMAIL_CLIENT_ID and GMAIL_CLIENT_SECRET in .env (see docs/gmail-setup.md). Opens
  * Google's sign-in in your browser, catches the answer on a local port, and writes
@@ -11,7 +11,7 @@ import { existsSync, readFileSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import path from "node:path";
 import { loadRootEnv, repoRoot } from "@outcome/db";
-import { authUrl, exchangeCode } from "@outcome/db";
+import { authUrl, exchangeCode, GMAIL_READ_SCOPE, GMAIL_SEND_SCOPE } from "@outcome/db";
 
 loadRootEnv();
 const clientId = process.env.GMAIL_CLIENT_ID?.trim();
@@ -55,7 +55,7 @@ const server = createServer(async (req, res) => {
     return;
   }
   try {
-    const { refreshToken, address } = await exchangeCode({
+    const { refreshToken, address, scopes } = await exchangeCode({
       clientId,
       clientSecret,
       code: url.searchParams.get("code") ?? "",
@@ -66,6 +66,13 @@ const server = createServer(async (req, res) => {
     page(`Signed in as ${address}. You can close this tab.`);
     console.log(`Signed in as ${address}. Saved GMAIL_REFRESH_TOKEN and GMAIL_ADDRESS to .env.`);
     console.log("The digest will only ever be sent to that address.");
+    // Google lets you untick permissions on the consent screen.
+    if (scopes.length && !scopes.includes(GMAIL_SEND_SCOPE)) {
+      console.warn("You didn't allow sending: the digest and the Outbox's Send button won't work. Run pnpm gmail:auth again and tick it.");
+    }
+    if (scopes.length && !scopes.includes(GMAIL_READ_SCOPE)) {
+      console.warn("You didn't allow reading: the inbox watcher won't see replies. Run pnpm gmail:auth again and tick it.");
+    }
     finish(0);
   } catch (err) {
     page("Sign-in failed. See the terminal for details.");

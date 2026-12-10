@@ -6,3 +6,4 @@ export * from "./queries";
 export * from "./apply";
 export * from "./gmail";
 export * from "./outreach";
+export * from "./gmail-status";

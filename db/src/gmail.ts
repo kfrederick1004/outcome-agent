@@ -14,8 +14,17 @@ export type FetchFn = (url: string, init?: RequestInit) => Promise<Response>;
 export const GOOGLE_AUTH_URL = "https://accounts.google.com/o/oauth2/v2/auth";
 export const GOOGLE_TOKEN_URL = "https://oauth2.googleapis.com/token";
 export const GMAIL_SEND_URL = "https://gmail.googleapis.com/gmail/v1/users/me/messages/send";
-/** Send mail as you, plus your address (from the sign-in) so the digest knows where to go. */
-export const GMAIL_SCOPES = ["openid", "email", "https://www.googleapis.com/auth/gmail.send"];
+export const GMAIL_SEND_SCOPE = "https://www.googleapis.com/auth/gmail.send";
+export const GMAIL_READ_SCOPE = "https://www.googleapis.com/auth/gmail.readonly";
+/**
+ * Send mail as you (the digest, and drafts you click Send on), read mail so the inbox watcher can
+ * see replies to your applications, plus your address so the digest knows where to go. Read-only:
+ * nothing here can delete, label or change your mail.
+ */
+export const GMAIL_SCOPES = ["openid", "email", GMAIL_SEND_SCOPE, GMAIL_READ_SCOPE];
+
+/** The text every expired or revoked sign-in error carries; the review app looks for it. */
+export const GMAIL_EXPIRED_HINT = "The Gmail sign-in has expired or was revoked: run `pnpm gmail:auth` again.";
 
 export type GmailEnv = { clientId: string; clientSecret: string; refreshToken: string; address: string };
 
@@ -48,6 +57,7 @@ const TokenSchema = z.looseObject({
   refresh_token: z.string().optional(),
   id_token: z.string().optional(),
   expires_in: z.number().optional(),
+  scope: z.string().optional(),
 });
 
 async function tokenRequest(body: Record<string, string>, fetchFn: FetchFn): Promise<z.infer<typeof TokenSchema>> {
@@ -62,7 +72,7 @@ async function tokenRequest(body: Record<string, string>, fetchFn: FetchFn): Pro
     const err = (json as { error?: string; error_description?: string }) ?? {};
     const hint =
       err.error === "invalid_grant"
-        ? " The Gmail sign-in has expired or was revoked: run `pnpm gmail:auth` again."
+        ? ` ${GMAIL_EXPIRED_HINT}`
         : "";
     throw new GmailError(`Google token request failed (HTTP ${res.status}): ${err.error_description ?? err.error ?? "unknown error"}.${hint}`, res.status);
   }
@@ -90,7 +100,7 @@ export function authUrl(opts: { clientId: string; redirectUri: string; state: st
 export async function exchangeCode(
   opts: { clientId: string; clientSecret: string; code: string; redirectUri: string; codeVerifier: string },
   fetchFn: FetchFn = fetch,
-): Promise<{ refreshToken: string; address: string }> {
+): Promise<{ refreshToken: string; address: string; scopes: string[] }> {
   const t = await tokenRequest(
     {
       client_id: opts.clientId,
@@ -105,7 +115,7 @@ export async function exchangeCode(
   if (!t.refresh_token) throw new GmailError("Google returned no refresh token. Run `pnpm gmail:auth` again.");
   const address = t.id_token ? emailFromIdToken(t.id_token) : null;
   if (!address) throw new GmailError("Google didn't say which address you signed in with.");
-  return { refreshToken: t.refresh_token, address };
+  return { refreshToken: t.refresh_token, address, scopes: t.scope ? t.scope.split(/\s+/) : [] };
 }
 
 /** The `email` claim of a Google ID token. It came straight from Google's token endpoint over TLS. */

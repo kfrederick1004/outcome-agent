@@ -23,9 +23,17 @@ if ! docker info >/dev/null 2>&1; then
 fi
 docker compose up -d --wait || { echo "Postgres didn't start; giving up."; exit 1; }
 
-pnpm worker:run
-status=$?
+RUN_OUT="$(mktemp)"
+pnpm worker:run 2>&1 | tee "$RUN_OUT"
+status=${PIPESTATUS[0]}
 echo "=== exit $status ==="
+
+# The Gmail sign-in expired (Google ends it every 7 days while the app is in Testing):
+# say so on screen, since the morning email that would have told you can't go out.
+if grep -q "sign-in has expired or was revoked" "$RUN_OUT"; then
+  osascript -e 'display notification "Gmail sign-in expired. Run pnpm gmail:auth in outcome-agent." with title "Outcome Agent"' || true
+fi
+rm -f "$RUN_OUT"
 
 # Keep 30 days of logs.
 find logs -name 'worker-*.log' -mtime +30 -delete
