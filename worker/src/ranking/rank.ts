@@ -11,12 +11,13 @@ import {
   matchLocation,
   parsePay,
   postingLines,
+  remoteRegionLock,
   requirementChunks,
   type Chunk,
 } from "./extract";
 
 /** Bump when the ranking logic or weights change, so postings get re-ranked. */
-export const RANKER_VERSION = "ranker.v2";
+export const RANKER_VERSION = "ranker.v3";
 
 /** Titles that name a hands-on technical role. */
 const ENGINEERING_ROLE = /\b(engineer|engineering|developer|architect|programmer|sre|devops)\b/i;
@@ -312,7 +313,11 @@ function scoreSeniority(title: string, chunks: Chunk[], prefs: Preferences, reas
 function scoreLocation(location: string | null, lines: string[], prefs: Preferences, reasons: ScoreReason[]): number {
   const match = matchLocation(location, prefs.locations);
   const workplace = detectWorkplace(location, lines);
-  const remoteOk = workplace.remote && (prefs.remote || prefs.prefer_remote);
+  // "Remote | Europe" isn't remote for someone in the US.
+  const regionLock = workplace.remote
+    ? remoteRegionLock([location, workplace.evidence, ...lines.filter((l) => /^candidate location:/i.test(l))])
+    : null;
+  const remoteOk = workplace.remote && !regionLock && (prefs.remote || prefs.prefer_remote);
   // Remote comes first when you prefer it; otherwise a preferred city does.
   if (remoteOk && (prefs.prefer_remote || !match)) {
     reasons.push({
@@ -338,6 +343,16 @@ function scoreLocation(location: string | null, lines: string[], prefs: Preferen
       factKeys: ["preferences"],
     });
     return 65;
+  }
+  if (regionLock && (prefs.remote || prefs.prefer_remote)) {
+    reasons.push({
+      polarity: "gap",
+      dimension: "location",
+      claim: `Remote, but only from ${regionLock}.`,
+      postingQuote: location ?? workplace.evidence!,
+      factKeys: ["preferences"],
+    });
+    return 15;
   }
   const anyPlace = prefs.locations.length || prefs.acceptable_locations.length;
   if (!location || (!anyPlace && !prefs.remote)) return 50;

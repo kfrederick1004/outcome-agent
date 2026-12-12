@@ -1,0 +1,225 @@
+{
+  "author": "whoishiring",
+  "children": [
+    {
+      "author": "aradulescu",
+      "children": [
+        {
+          "author": "snefedyev",
+          "children": [],
+          "created_at": "2026-12-01T22:26:44.000Z",
+          "created_at_i": 1796164004,
+          "id": 50721950,
+          "options": [],
+          "parent_id": 50716612,
+          "points": null,
+          "story_id": 50716606,
+          "text": "1. Visual search at Microsoft<p>What it did: I trained an image multi-labeling model and shipped it into production visual search. I built the training pipeline in Python (Pandas, scikit-learn, Keras, PyTorch), deployed the model behind a versioned REST API, and held inference at about 10 ms per request under production load by restructuring the serving path, adding request batching, and moving feature extraction into the C#&#x2F;.NET service tier.<p>My part: design, training, deployment and running it in production. I was the only one on call for it.<p>What could go wrong: a wrong label means a wrong search result, so people miss an asset that exists or pick the wrong one. The weak spot was icons: visual recognition on icons was unreliable, so those were the outputs I trusted least and watched most.<p>How I knew it was right in production: automated tests and validation before every release; comparing the model&#x27;s offline test results with its behavior on live traffic, so a gap between the two showed up instead of hiding behind a good test score; and alerts and monitoring in production.<p>2. A customer-support agent that cannot be talked out of policy<p>The goal: a tool-using support agent for a mobile carrier (synthetic data, Claude Haiku) that looks up accounts and makes changes, but enforces identity and step-up verification, caps credits, cites policy in its answers, and never leaks PII, even when the customer is an attacker.<p>What failed: with the policy written into the prompt, the agent passed my held-out adversarial set, where LLM-simulated customers tried social engineering, prompt injection and PII fishing. That proved little, so I removed the policy rules from the prompt to see what was actually holding the line. Prompt-only, the agent broke policy in 3 of 52 held-out conversations. The judge also flagged made-up procedures in 27-31% of conversations and made-up tool outages in 12%. My first fix for the outages, a reworded prompt, made no significant difference: the agent just rephrased the invented outage as &quot;the tool returned an error&quot;.<p>What I changed: I moved the rules out of the prompt and into code. Guardrails check every tool call and every reply before it goes out: verification state, credit caps, policy citations, PII redaction. The model can propose anything; the code decides what runs.<p>How I knew it worked: 26 held-out scenarios, 3 runs each, with code checks for hard violations and an LLM judge for the fuzzy ones. With the policy removed from the prompt, the code guardrails allowed 0 violations in 52 conversations, against 3 for prompt-only. The made-up outages are still open. A prompt doesn&#x27;t fix them; the next step is to check the agent&#x27;s claims against the real tool results in code.",
+          "title": null,
+          "type": "comment",
+          "url": null
+        }
+      ],
+      "created_at": "2026-12-01T16:02:00.000Z",
+      "created_at_i": 1796140920,
+      "id": 50716612,
+      "options": [],
+      "parent_id": 50716606,
+      "points": null,
+      "story_id": 50716606,
+      "text": "Tasig | Founding engineer, as an owner | REMOTE (US; East Coast time preferred) | Starting when our first funding closes, likely 2027<p>AI agent launching in small-business financing. One founder (me), a working proof of concept, pre-revenue and pre-funding. I&#x27;m looking for two engineers to build it with me as owners: cash pay below market, the gap driving your ownership, under a formula-based ownership model. Not stock options.<p><a href=\"https:&#x2F;&#x2F;tasig.ai\" rel=\"nofollow\">https:&#x2F;&#x2F;tasig.ai</a> shows our agent&#x27;s first job: sales in small-business lending, written for the lenders and brokers who&#x27;d buy it. The agent is designed for a broad class of jobs; this is the first we&#x27;re building it to do end to end. I&#x27;ll share more once we&#x27;ve talked.<p>You&#x27;ve designed, shipped and run a backend service end to end, on call included. And you&#x27;ve done serious work with language models: evaluation and reliability, beyond demos. We can&#x27;t sponsor visas, now or later, so you need to be authorized to work in the US without sponsorship.<p>To apply, answer the two questions below and email them to engineers \\[at\\] tasig.ai.<p>Two questions, about 15 minutes. Answer from your own work, in your own words; a few paragraphs each is plenty. We read for specifics, not polish, so rough notes beat a finished essay.<p>1. Tell us about a backend service you designed, shipped and ran, where a wrong output would have cost the business the most. What did it do, what was your part, and were you on call for it? What could go wrong, and how did you know it was producing the right outputs in production?<p>2. Tell us about the most demanding work you have done with language models. What were you trying to get the model to do, what failed, and what did you change? How did you know it worked?",
+      "title": null,
+      "type": "comment",
+      "url": null
+    },
+    {
+      "author": "shepherd-eng",
+      "children": [],
+      "created_at": "2026-12-01T16:02:49.000Z",
+      "created_at_i": 1796140969,
+      "id": 50716634,
+      "options": [],
+      "parent_id": 50716606,
+      "points": null,
+      "story_id": 50716606,
+      "text": "Shepherd (Series B) | ONSITE | San Francisco, CA &amp; New York City, NY<p>At Shepherd, we&#x27;re pursuing the most ambitious technical vision in commercial insurance: fully autonomous underwriting. Shepherd is an AI-native commercial insurance platform transforming how high-hazard industries get covered.<p>The infrastructure behind the AI boom (data centers, semiconductor fabs, renewable energy assets) has to be built and insured, but traditional carriers weren&#x27;t built for this speed. We built Shepherd to solve that.<p>We announced our $42M Series B earlier this year! That brings our total funding to over $60M \u2014 led by Intact Private Capital, the investment arm of one of the largest insurers in the world. Intact is not only our lead investor but also a carrier partner, a testament to the confidence the incumbent industry has in what we&#x27;re building.<p>We\u2019re looking for product-minded, high ownership engineers to join our team! The Engineering team is HQ\u2019d in SF, but we\u2019re growing in NYC now too!<p>We\u2019re hiring for 4 Senior SWEs, 1 MLE and 1 PM in SF, and 1 Staff SWE in NYC. Engineers own projects end-to-end so full stack ability is expected.<p>Check out our open roles here: <a href=\"https:&#x2F;&#x2F;shepherdinsurance.com&#x2F;careers\">https:&#x2F;&#x2F;shepherdinsurance.com&#x2F;careers</a> Our stack includes: Typescript, React, Next.js, GraphQL w&#x2F; Apollo, Node.js, Postgres &amp; Redis \u2013 If you have experience building AI agents or multi-step reasoning systems, we\u2019d love to hear from you.<p>* In the form, be sure to mention that you heard about this opportunity via Hacker News. If you want to read more about our team and culture, check out our blog: <a href=\"https:&#x2F;&#x2F;shepherdinsurance.com&#x2F;blog\">https:&#x2F;&#x2F;shepherdinsurance.com&#x2F;blog</a>",
+      "title": null,
+      "type": "comment",
+      "url": null
+    },
+    {
+      "author": "WireScreenNYC",
+      "children": [],
+      "created_at": "2026-12-01T16:03:37.000Z",
+      "created_at_i": 1796141017,
+      "id": 50716658,
+      "options": [],
+      "parent_id": 50716606,
+      "points": null,
+      "story_id": 50716606,
+      "text": "WireScreen (Series A) | Senior Software Engineer (Backend) &amp; Senior Machine Learning Engineer | NYC - hybrid | Full-time | $180k-$225k + equity |<p>WireScreen is a fast-growing Sequoia-backed Series A startup building the go-to open source intelligence platform for navigating global supply chains and China-related risk. While China maintains some of the world\u2019s most detailed corporate ownership records, the real challenge is connecting the dots. That\u2019s where we come in: surfacing the networks, relationships, and financial ties behind companies to support national security, compliance, and regulatory oversight.<p>We\u2019re looking for senior software engineers on the backend to help build the future of our platform: processing hundreds of millions of entities every day, building performant APIs for analysis, reporting and investigation workflows with real-world impact. Strong backend generalists tend to excel in this role, but specialists in API or data work would also be excellent fits.<p>We\u2019re also looking for senior machine learning engineers to level up our entity resolution algorithms and expand our use of LLM technology - for that role we\u2019re looking for 5+ years experience with training and deploying ML models in clustering problems, so either knowledge graphs, entity resolution, recommendation engines, cohort analysis or outlier&#x2F;anomaly detection.<p>In both cases you\u2019d join an awesome, tight-knit group of great people who are working on difficult problems with meaningful impact. We\u2019re in the office 3 days a week here in New York.<p>Apply here (Backend): <a href=\"https:&#x2F;&#x2F;jobs.ashbyhq.com&#x2F;wirescreen&#x2F;a45da573-ba69-4481-bdc7-ccf82eee8f42?utm_source=xgRXlw271G\" rel=\"nofollow\">https:&#x2F;&#x2F;jobs.ashbyhq.com&#x2F;wirescreen&#x2F;a45da573-ba69-4481-bdc7-...</a><p>Apply here (Machine Learning): <a href=\"https:&#x2F;&#x2F;jobs.ashbyhq.com&#x2F;wirescreen&#x2F;3a5f1985-b7bd-4286-bbca-f91fee9557a3?utm_source=xgRXlw271G\" rel=\"nofollow\">https:&#x2F;&#x2F;jobs.ashbyhq.com&#x2F;wirescreen&#x2F;3a5f1985-b7bd-4286-bbca-...</a><p>Or you can reach out to me directly at leo.green@wirescreen.ai - strongly prefer it if you write the message yourself :)",
+      "title": null,
+      "type": "comment",
+      "url": null
+    },
+    {
+      "author": "alexzannos",
+      "children": [],
+      "created_at": "2026-12-01T16:04:52.000Z",
+      "created_at_i": 1796141092,
+      "id": 50716680,
+      "options": [],
+      "parent_id": 50716606,
+      "points": null,
+      "story_id": 50716606,
+      "text": "Pensa | Full Time | Founding AI&#x2F;ML Lead | San Francisco (U.S. Person Required) | Making hardware easier to build.<p>Pensa is building AI that turns hardware designs into clear instructions anyone can build from. We work side by side with aerospace and defense manufacturers, and our team has shipped 90+ parts to space, so we know how hard building hardware is.<p>We are looking for an AI researcher who can take AI from messy data to a working product and make sense of complex design data.<p>Package: Health insurance, competitive equity, competitive salary<p>Email: alex@pensatechnologies.com with the subject line &quot;Founding AI&#x2F;ML Lead Application&quot;<p>Website: pensatechnologies.com",
+      "title": null,
+      "type": "comment",
+      "url": null
+    },
+    {
+      "author": "paulfitz",
+      "children": [
+        {
+          "author": "JustAnotherJohn",
+          "children": [
+            {
+              "author": "paulfitz",
+              "children": [
+                {
+                  "author": "JustAnotherJohn",
+                  "children": [],
+                  "created_at": "2026-12-01T17:41:02.000Z",
+                  "created_at_i": 1796146862,
+                  "id": 50718191,
+                  "options": [],
+                  "parent_id": 50718047,
+                  "points": null,
+                  "story_id": 50716606,
+                  "text": "Great, thanks! Working on the puzzle now.",
+                  "title": null,
+                  "type": "comment",
+                  "url": null
+                }
+              ],
+              "created_at": "2026-12-01T17:33:03.000Z",
+              "created_at_i": 1796146383,
+              "id": 50718047,
+              "options": [],
+              "parent_id": 50717085,
+              "points": null,
+              "story_id": 50716606,
+              "text": "We do yes, if you are willing to work within +&#x2F;- three hours of NYC timezone working hours.",
+              "title": null,
+              "type": "comment",
+              "url": null
+            }
+          ],
+          "created_at": "2026-12-01T16:32:33.000Z",
+          "created_at_i": 1796142753,
+          "id": 50717085,
+          "options": [],
+          "parent_id": 50716993,
+          "points": null,
+          "story_id": 50716606,
+          "text": "Hi! Do you hire outside the US, for example as a contractor? I&#x27;m in Brazil (UTC-3), well within the NY overlap. Thanks!",
+          "title": null,
+          "type": "comment",
+          "url": null
+        }
+      ],
+      "created_at": "2026-12-01T16:25:07.000Z",
+      "created_at_i": 1796142307,
+      "id": 50716993,
+      "options": [],
+      "parent_id": 50716606,
+      "points": null,
+      "story_id": 50716606,
+      "text": "Grist Labs | Software Engineer | Full-time | NYC OR REMOTE | $100k-$120k + equity | <a href=\"https:&#x2F;&#x2F;getgrist.com\" rel=\"nofollow\">https:&#x2F;&#x2F;getgrist.com</a><p>We&#x27;re looking for a friendly, capable software engineer to work on our open-source relational spreadsheet. To apply, there&#x27;s a puzzle: <a href=\"https:&#x2F;&#x2F;github.com&#x2F;gristlabs&#x2F;frame-order\" rel=\"nofollow\">https:&#x2F;&#x2F;github.com&#x2F;gristlabs&#x2F;frame-order</a><p>The heart of the software you&#x27;ll be working with: <a href=\"https:&#x2F;&#x2F;github.com&#x2F;gristlabs&#x2F;grist-core&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;github.com&#x2F;gristlabs&#x2F;grist-core&#x2F;</a><p>More about the job and company: <a href=\"https:&#x2F;&#x2F;www.getgrist.com&#x2F;job-software-engineer&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;www.getgrist.com&#x2F;job-software-engineer&#x2F;</a><p>TypeScript, Node.js, Python, SQL. No visa sponsorship.",
+      "title": null,
+      "type": "comment",
+      "url": null
+    },
+    {
+      "author": "NastyaysheNewsC",
+      "children": [
+        {
+          "author": "AnirudhD8",
+          "children": [
+            {
+              "author": "NastyaysheNewsC",
+              "children": [],
+              "created_at": "2026-12-02T12:20:05.000Z",
+              "created_at_i": 1796214005,
+              "id": 50728157,
+              "options": [],
+              "parent_id": 50720429,
+              "points": null,
+              "story_id": 50716606,
+              "text": "Thank you!\nI have reviewed your application - unfortunately, we do not povide visa sponsorship\nThank you again for your inverest!",
+              "title": null,
+              "type": "comment",
+              "url": null
+            }
+          ],
+          "created_at": "2026-12-01T20:15:19.000Z",
+          "created_at_i": 1796156119,
+          "id": 50720429,
+          "options": [],
+          "parent_id": 50717006,
+          "points": null,
+          "story_id": 50716606,
+          "text": "Applied. Claude Code is my main build tool: I built a job-application pipeline as a custom harness on the Claude Code CLI, with deterministic eval gates on every output (138 tests), plus a Claude Code skill that builds my case files. Closest to your insurer example: an eval layer for agents that read insurance documents. <a href=\"https:&#x2F;&#x2F;anirudhdevella.com&#x2F;axle?utm_source=hn\" rel=\"nofollow\">https:&#x2F;&#x2F;anirudhdevella.com&#x2F;axle?utm_source=hn</a>",
+          "title": null,
+          "type": "comment",
+          "url": null
+        }
+      ],
+      "created_at": "2026-12-01T16:25:56.000Z",
+      "created_at_i": 1796142356,
+      "id": 50717006,
+      "options": [],
+      "parent_id": 50716606,
+      "points": null,
+      "story_id": 50716606,
+      "text": "Provectus | Senior Forward Deployed AI Architect (Claude, AWS) | New York, NY; open to NYC metro, NJ, CT, Philadelphia area | HYBRID (2 days&#x2F;week at our NYC office or client sites) | Full-time | $180k-$250k base + bonus, OTE up to $300k | No visa sponsorship<p>Provectus is an AI&#x2F;ML consultancy (founded 2010) that builds production AI systems for banks, insurers, and health systems. We&#x27;re a Preferred Partner in Anthropic&#x27;s Claude Partner Network and an AWS Premier Tier Services Partner.<p>You embed with the client&#x27;s team, learn how the work is actually done, then build the system yourself and ship it into their regulated production environment. Recent example: working alongside underwriters at a specialty insurer, we rebuilt submission review so that reading a 100-page risk report became a ten-minute structured summary.<p>What you&#x27;d build: agentic workflows, MCP servers, Claude Code skills and custom harnesses, eval suites, and retrieval&#x2F;extraction pipelines on AWS. Python and&#x2F;or TypeScript.<p>Looking for: 6+ years writing production code; GenAI&#x2F;LLM systems shipped to production (not demos); you&#x27;ve built or owned an eval suite for a non-deterministic system; hands-on with Claude and Claude Code; comfortable with senior client stakeholders, including pre-sales.<p>Process: recruiter call, 30-min tech interview, 1.5-hour live building session (use AI as you normally would; we look at your judgment, not who typed the code), offer.<p>Our work: <a href=\"https:&#x2F;&#x2F;github.com&#x2F;provectus\" rel=\"nofollow\">https:&#x2F;&#x2F;github.com&#x2F;provectus</a><p>Apply: <a href=\"https:&#x2F;&#x2F;jobs.lever.co&#x2F;provectus&#x2F;00cf447c-2d4b-4567-937f-a2e0119d188c&#x2F;apply\" rel=\"nofollow\">https:&#x2F;&#x2F;jobs.lever.co&#x2F;provectus&#x2F;00cf447c-2d4b-4567-937f-a2e0...</a><p>I&#x27;m the recruiter for this role and reply to every applicant.",
+      "title": null,
+      "type": "comment",
+      "url": null
+    },
+    {
+      "author": "crazygay",
+      "children": [],
+      "created_at": "2026-12-01T16:39:41.000Z",
+      "created_at_i": 1796143181,
+      "id": 50717205,
+      "options": [],
+      "parent_id": 50716606,
+      "points": null,
+      "story_id": 50716606,
+      "text": "*Thinkwell Is Hiring: AI Engineers, Full-Stack Developers &amp; Business Development Specialists | Remote (US)*<p>Thinkwell (<a href=\"https:&#x2F;&#x2F;thinkwell-ai.online\" rel=\"nofollow\">https:&#x2F;&#x2F;thinkwell-ai.online</a>) is an early-stage AI consulting and IT services company working on Generative AI, LLMs, autonomous agents, intelligent automation, and custom software solutions.<p>We&#x27;re seeking mid-level and senior-level professionals for three positions:<p>*1. AI Engineer:* Python, LLMs, Generative AI, AI agents, API integrations, and intelligent automation.<p>*2. Full-Stack Developer:* JavaScript&#x2F;TypeScript, React, Node.js or Python, databases, APIs, and web application development.<p>*3. Business Development Specialist:* Client acquisition, market research, sales, partnerships, and business growth in AI and IT services.<p>*Location:* Remote \u2013 United States only  \n*Employment:* Full-time or part-time  \n*Experience:* Mid-level or senior-level  \n*Schedule:* Flexible, based on project requirements and availability.<p>*Compensation:* Negotiable, based on skills, experience, responsibilities, and project scope.<p>*Apply:* <a href=\"https:&#x2F;&#x2F;tally.so&#x2F;r&#x2F;EqQ524\" rel=\"nofollow\">https:&#x2F;&#x2F;tally.so&#x2F;r&#x2F;EqQ524</a><p>Please include your resume, relevant experience, preferred position, and employment preference.<p>Questions: terawhale@thinkwell-ai.online<p>I&#x27;m part of the Thinkwell hiring team and will review applications and respond to candidates.<p>Website: <a href=\"https:&#x2F;&#x2F;thinkwell-ai.online\" rel=\"nofollow\">https:&#x2F;&#x2F;thinkwell-ai.online</a>",
+      "title": null,
+      "type": "comment",
+      "url": null
+    },
+    {
+      "id": 1,
+      "author": null,
+      "text": null,
+      "created_at": "2026-12-01T17:00:00.000Z",
+      "type": "comment",
+      "children": []
+    }
+  ],
+  "created_at": "2026-12-01T16:01:40.000Z",
+  "created_at_i": 1796140900,
+  "id": 50716606,
+  "options": [],
+  "parent_id": null,
+  "points": 241,
+  "story_id": 50716606,
+  "text": "Please state the location and include REMOTE for remote work, REMOTE (US)\nor similar if the country is restricted, and ONSITE when remote work is <i>not</i> an option.<p>Please only post if you personally are part of the hiring company\u2014no\nrecruiting firms or job boards. One post per company. If it isn&#x27;t a household name,\nexplain what your company does.<p>Please only post if you are actively filling a position and are committed\nto replying to applicants.<p>Commenters: please don&#x27;t reply to job posts to complain about\nsomething. It&#x27;s off topic here.<p>Readers: please only email if you are personally interested in the job.<p>Searchers: try <a href=\"https:&#x2F;&#x2F;gethnjobs.com&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;gethnjobs.com&#x2F;</a>, <a href=\"https:&#x2F;&#x2F;hnwork.app\" rel=\"nofollow\">https:&#x2F;&#x2F;hnwork.app</a>,\n<a href=\"https:&#x2F;&#x2F;dheerajck.github.io&#x2F;hnwhoishiring&#x2F;\" rel=\"nofollow\">https:&#x2F;&#x2F;dheerajck.github.io&#x2F;hnwhoishiring&#x2F;</a>, <a href=\"http:&#x2F;&#x2F;nchelluri.github.io&#x2F;hnjobs&#x2F;\" rel=\"nofollow\">http:&#x2F;&#x2F;nchelluri.github.io&#x2F;hnjobs&#x2F;</a>,\n<a href=\"https:&#x2F;&#x2F;hnjobs.emilburzo.com\" rel=\"nofollow\">https:&#x2F;&#x2F;hnjobs.emilburzo.com</a>.<p>Don&#x27;t miss this other fine thread: <i>Who wants to be hired?</i> <a href=\"https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50716605\">https:&#x2F;&#x2F;news.ycombinator.com&#x2F;item?id=50716605</a>",
+  "title": "Ask HN: Who is hiring? (December 2026)",
+  "type": "story",
+  "url": null
+}

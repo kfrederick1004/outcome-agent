@@ -5,6 +5,7 @@
   "scripts": {
     "run:once": "tsx src/cli.ts",
     "record-claude-fixture": "tsx scripts/record-claude-fixture.ts",
+    "gmail-auth": "tsx scripts/gmail-auth.ts",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {

@@ -1,35 +1,83 @@
-import { LOCAL_MODEL_PREFIX, SUB_SCORE_KEYS, listTodayPostings, type TodayItem } from "@outcome/db";
+import {
+  LOCAL_MODEL_PREFIX,
+  SUB_SCORE_KEYS,
+  applicationStatuses,
+  listTodayPostings,
+  readMatchThreshold,
+  readDailyLimit,
+  readMaxAgeHours,
+  readRequirePay,
+  type TodayItem,
+} from "@outcome/db";
 import Link from "next/link";
 import { getDb } from "../lib/db";
 
 export const dynamic = "force-dynamic";
 
-export default async function TodayPage({ searchParams }: { searchParams: Promise<{ all?: string }> }) {
-  const all = (await searchParams).all === "1";
-  const items = await listTodayPostings(getDb(), { all });
+type Params = { all?: string; below?: string };
+
+function href(p: { all: boolean; below: boolean }) {
+  const q = new URLSearchParams();
+  if (p.all) q.set("all", "1");
+  if (p.below) q.set("below", "1");
+  return q.size ? `/?${q}` : "/";
+}
+
+export default async function TodayPage({ searchParams }: { searchParams: Promise<Params> }) {
+  const params = await searchParams;
+  const all = params.all === "1";
+  const below = params.below === "1";
+  const threshold = readMatchThreshold();
+  const maxAgeHours = readMaxAgeHours();
+  const recent = maxAgeHours === 24 ? "posted in the last 24 hours" : `posted in the last ${maxAgeHours} hours`;
+  const limit = readDailyLimit();
+  const requirePay = readRequirePay();
+  const found = await listTodayPostings(getDb(), { all, maxAgeHours, requirePay, minScore: below ? undefined : threshold });
+  // The day's best `limit` matches; "all time" and "include below threshold" show everything.
+  const items = all || below ? found : found.slice(0, limit);
+  const statuses = await applicationStatuses(getDb());
+  const what = below ? "ranked" : found.length > items.length ? `best of ${found.length} matches (${threshold}+)` : `matches (${threshold}+)`;
 
   return (
     <main>
       <header>
         <h1>Today</h1>
         <span className="muted">
-          {items.length} ranked {all ? "postings" : "in the last 24 hours"} ·{" "}
-          <Link href={all ? "/" : "/?all=1"}>{all ? "show last 24 hours" : "show all"}</Link>
+          {items.length} {what} {all ? "in total" : recent} ·{" "}
+          <Link href={href({ all: !all, below })}>{all ? `last ${maxAgeHours} hours` : "all time"}</Link> ·{" "}
+          <Link href={href({ all, below: !below })}>{below ? `only ${threshold}+` : "include below threshold"}</Link>
         </span>
       </header>
       {items.length === 0 ? (
         <p className="muted">
-          No ranked postings {all ? "yet" : "in the last 24 hours"}. Run <code>pnpm worker:run</code> to fetch and
-          rank new postings.
+          No {below ? "ranked postings" : `matches at ${threshold} or above`} {all ? "yet" : recent}.
+          Run <code>pnpm worker:run</code> to fetch and rank new postings
+          {below ? "" : ", or include postings below the threshold"}.
         </p>
       ) : (
-        items.map((item) => <Posting key={item.postingId} item={item} />)
+        items.map((item) => <Posting key={item.postingId} item={item} status={statuses.get(item.postingId)} />)
       )}
     </main>
   );
 }
 
-function Posting({ item }: { item: TodayItem }) {
+/** Boards whose terms ask us to name them as the source, next to the link to their listing. */
+const VIA: Partial<Record<TodayItem["sourceType"], string>> = {
+  remotive: "via Remotive",
+  hn_whos_hiring: "via HN Who's Hiring",
+  remoteok: "via Remote OK",
+  himalayas: "via Himalayas",
+  jobicy: "via Jobicy",
+};
+
+function ago(d: Date): string {
+  const hours = Math.max(0, Math.round((Date.now() - d.getTime()) / 3_600_000));
+  if (hours < 1) return "just now";
+  if (hours < 48) return `${hours} hour${hours === 1 ? "" : "s"} ago`;
+  return `${Math.round(hours / 24)} days ago`;
+}
+
+function Posting({ item, status }: { item: TodayItem; status?: { status: string; appliedAt: Date | null } }) {
   const { score } = item;
   const local = score.model.startsWith(LOCAL_MODEL_PREFIX);
   const strengths = score.reasons.filter((r) => r.polarity === "strength");
@@ -43,12 +91,16 @@ function Posting({ item }: { item: TodayItem }) {
         <h2>
           {item.title}{" "}
           <span className={local ? "badge local" : "badge claude"}>{local ? "ranked locally" : "scored by Claude"}</span>
+          {status?.status === "applied" && (
+            <span className="badge applied">applied{status.appliedAt ? ` ${status.appliedAt.toLocaleDateString()}` : ""}</span>
+          )}
         </h2>
         <div className="muted">
           {item.company}
           {item.location ? ` · ${item.location}` : ""}
           {item.alsoPostedIn.length ? ` · also posted in ${item.alsoPostedIn.join(", ")}` : ""}
           {` · ${score.employmentType.replace("_", " ")}`}
+          {` · posted ${ago(item.postedAt)}`}
         </div>
         <div className="subscores">
           {SUB_SCORE_KEYS.map((k) => (
@@ -67,8 +119,11 @@ function Posting({ item }: { item: TodayItem }) {
           ))}
         </ul>
         <div>
-          <a className="apply" href={item.url} target="_blank" rel="noreferrer">
-            Open posting to apply ↗
+          <Link className="button primary" href={`/match/${item.postingId}`}>
+            {status?.status === "applied" ? "View application" : "Apply"}
+          </Link>{" "}
+          <a href={item.url} target="_blank" rel="noreferrer" className="muted">
+            {VIA[item.sourceType] ? `posting ${VIA[item.sourceType]} ↗` : "posting ↗"}
           </a>
           {item.recommendedResume && <span className="muted"> · use resume: {item.recommendedResume}</span>}
         </div>

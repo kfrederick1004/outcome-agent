@@ -44,8 +44,34 @@ export function renderPreferences(p: Preferences): string {
   return parts.filter(Boolean).join(" ");
 }
 
+/**
+ * Your details for application forms, shown in the apply packet for copying. Stored in the
+ * settings table, not as profile facts, so they never reach ranking or Claude prompts.
+ */
+export const ApplicantSchema = z.strictObject({
+  name: z.string().trim().min(1).optional(),
+  email: z.email().optional(),
+  phone: z.string().trim().min(1).optional(),
+  /** Where you live, as forms ask for it ("Houston, TX"). */
+  location: z.string().trim().min(1).optional(),
+  linkedin: z.url().optional(),
+  github: z.url().optional(),
+  website: z.url().optional(),
+  /** As you'd answer "Are you authorized to work in the US?" ("Yes, US citizen"). */
+  work_authorization: z.string().trim().min(1).optional(),
+  requires_sponsorship: z.boolean().optional(),
+  willing_to_relocate: z.boolean().optional(),
+  /** "Two weeks after an offer", "Immediately". */
+  earliest_start: z.string().trim().min(1).optional(),
+  /** Answers you reuse, by question: "How did you hear about us?": "Company careers page". */
+  answers: z.record(z.string().trim().min(1), z.string().trim().min(1)).default({}),
+});
+export type Applicant = z.infer<typeof ApplicantSchema>;
+export const APPLICANT_SETTINGS_KEY = "applicant";
+
 export const ProfileFileSchema = z.strictObject({
   preferences: PreferencesSchema.optional(),
+  applicant: ApplicantSchema.optional(),
   facts: z
     .array(
       z.strictObject({
@@ -87,17 +113,71 @@ export const ProfileFileSchema = z.strictObject({
 });
 export type ProfileFile = z.infer<typeof ProfileFileSchema>;
 
-export const SourcesFileSchema = z.strictObject({
-  sources: z.array(
-    z.strictObject({
-      type: z.enum(SOURCE_TYPES),
-      name: slug,
-      board_token: z.string().min(1),
-      enabled: z.boolean().default(true),
-    }),
-  ),
-});
+/** Fields every source has. */
+const sourceCommon = {
+  name: slug,
+  /** Company name shown on postings; defaults to the source name. */
+  company: z.string().trim().min(1).optional(),
+  /** Free-text note, such as approximate headcount ("~150"), for your own pruning. */
+  size: z.string().trim().min(1).optional(),
+  enabled: z.boolean().default(true),
+};
+
+export const SourceEntrySchema = z.discriminatedUnion("type", [
+  z.strictObject({ type: z.literal("greenhouse"), board_token: z.string().min(1), ...sourceCommon }),
+  z.strictObject({ type: z.literal("ashby"), board: z.string().min(1), ...sourceCommon }),
+  z.strictObject({ type: z.literal("lever"), site: z.string().min(1), ...sourceCommon }),
+  // Each posting names its own company, so `company` doesn't apply.
+  z.strictObject({ type: z.literal("hn_whos_hiring"), name: slug, size: z.string().optional(), enabled: z.boolean().default(true) }),
+  z.strictObject({ type: z.literal("remotive"), name: slug, size: z.string().optional(), enabled: z.boolean().default(true) }),
+  z.strictObject({ type: z.literal("remoteok"), name: slug, size: z.string().optional(), enabled: z.boolean().default(true) }),
+  z.strictObject({ type: z.literal("jobicy"), name: slug, size: z.string().optional(), enabled: z.boolean().default(true) }),
+  // Searched, not read in bulk: one page per query. Leave out `queries` for the defaults.
+  z.strictObject({
+    type: z.literal("himalayas"),
+    name: slug,
+    queries: z.array(z.string().trim().min(2)).max(15).optional(),
+    size: z.string().optional(),
+    enabled: z.boolean().default(true),
+  }),
+]);
+export type SourceEntry = z.infer<typeof SourceEntrySchema>;
+
+export const SourcesFileSchema = z
+  .strictObject({ sources: z.array(SourceEntrySchema) })
+  .superRefine((file, ctx) => {
+    const seen = new Set<string>();
+    for (const s of file.sources) {
+      const id = `${s.type}/${s.name}`;
+      if (seen.has(id)) ctx.addIssue({ code: "custom", path: ["sources"], message: `duplicate source "${id}"` });
+      seen.add(id);
+    }
+  });
 export type SourcesFile = z.infer<typeof SourcesFileSchema>;
+
+/** The `sources.config` JSON the worker reads for each entry. Type-specific keys go in camelCase. */
+export function sourceConfig(s: SourceEntry): Record<string, unknown> {
+  if (s.type === "hn_whos_hiring" || s.type === "remotive" || s.type === "remoteok" || s.type === "jobicy") return { size: s.size ?? null };
+  if (s.type === "himalayas") return { queries: s.queries ?? null, size: s.size ?? null };
+  const common = { company: s.company ?? null, size: s.size ?? null };
+  switch (s.type) {
+    case "greenhouse":
+      return { boardToken: s.board_token, ...common };
+    case "ashby":
+      return { board: s.board, ...common };
+    case "lever":
+      return { site: s.site, ...common };
+  }
+}
+
+// SOURCE_TYPES and the union above must list the same types.
+type _SameTypes = [SourceEntry["type"]] extends [(typeof SOURCE_TYPES)[number]]
+  ? [(typeof SOURCE_TYPES)[number]] extends [SourceEntry["type"]]
+    ? true
+    : never
+  : never;
+const _sameTypes: _SameTypes = true;
+void _sameTypes;
 
 export class FileValidationError extends Error {
   constructor(file: string, issues: string[]) {

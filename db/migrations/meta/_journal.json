@@ -8,6 +8,41 @@
       "when": 1796765752118,
       "tag": "0000_init",
       "breakpoints": true
+    },
+    {
+      "idx": 1,
+      "version": "7",
+      "when": 1796854133611,
+      "tag": "0001_digests",
+      "breakpoints": true
+    },
+    {
+      "idx": 2,
+      "version": "7",
+      "when": 1796860029238,
+      "tag": "0002_discovery",
+      "breakpoints": true
+    },
+    {
+      "idx": 3,
+      "version": "7",
+      "when": 1796860847338,
+      "tag": "0003_applications",
+      "breakpoints": true
+    },
+    {
+      "idx": 4,
+      "version": "7",
+      "when": 1796866143824,
+      "tag": "0004_outreach",
+      "breakpoints": true
+    },
+    {
+      "idx": 5,
+      "version": "7",
+      "when": 1796930662556,
+      "tag": "0005_inbox",
+      "breakpoints": true
     }
   ]
 }

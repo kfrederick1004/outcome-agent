@@ -78,6 +78,22 @@ facts:
     kind: preference
     content: Wants senior or staff full-stack or backend roles, or contracts of 3+ months. Not interested in people management.
 
+# Optional. Your details for application forms, shown in the apply packet so you can copy them.
+# Kept apart from your facts: never used for ranking or sent to Claude.
+applicant:
+  name: Sam Example
+  email: sam@example.com
+  phone: "+1 512 555 0100"
+  location: "Austin, TX"
+  linkedin: https://www.linkedin.com/in/sam-example
+  github: https://github.com/sam-example
+  work_authorization: "Yes, US citizen"
+  requires_sponsorship: false
+  willing_to_relocate: false
+  earliest_start: Two weeks after an offer
+  answers:
+    "How did you hear about us?": "Your careers page"
+
 resume_versions:
   - label: general-fullstack
     file: resumes/general-fullstack.pdf

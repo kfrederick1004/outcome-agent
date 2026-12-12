@@ -1,6 +1,6 @@
 import { createHash } from "node:crypto";
-import { postings, type Db } from "@outcome/db";
-import { and, asc, eq, isNull, ne, sql } from "drizzle-orm";
+import { LOCAL_MODEL_PREFIX, postings, scores, type Db } from "@outcome/db";
+import { and, asc, eq, isNull, like, ne, sql } from "drizzle-orm";
 import type { NormalizedPosting } from "./sources/types";
 import { normalizeForMatch } from "./text";
 
@@ -37,6 +37,7 @@ export async function ingestPostings(db: Db, sourceId: number, items: Normalized
     const hash = contentHash(item);
     const fields = {
       url: item.url,
+      applyUrl: item.applyUrl ?? null,
       title: item.title,
       company: item.company,
       location: item.location,
@@ -54,7 +55,11 @@ export async function ingestPostings(db: Db, sourceId: number, items: Normalized
         .where(and(eq(postings.sourceId, sourceId), eq(postings.externalId, item.externalId)));
 
       if (existing && existing.contentHash === hash) {
-        await tx.update(postings).set({ lastSeenAt: sql`now()` }).where(eq(postings.id, existing.id));
+        // applyUrl isn't part of the content hash; refresh it so older rows pick it up.
+        await tx
+          .update(postings)
+          .set({ lastSeenAt: sql`now()`, applyUrl: fields.applyUrl })
+          .where(eq(postings.id, existing.id));
         stats.unchanged++;
         return;
       }
@@ -65,6 +70,11 @@ export async function ingestPostings(db: Db, sourceId: number, items: Normalized
           .update(postings)
           .set({ ...fields, duplicateOfId: original ?? null, lastSeenAt: sql`now()`, contentChangedAt: sql`now()` })
           .where(eq(postings.id, existing.id));
+        // The text changed, so its local ranking is stale: drop it and the next ranking pass redoes it (free).
+        // Claude scores are kept: they cost money, and the review app can show contentChangedAt next to them.
+        await tx
+          .delete(scores)
+          .where(and(eq(scores.postingId, existing.id), like(scores.model, `${LOCAL_MODEL_PREFIX}%`)));
         stats.updated++;
       } else {
         await tx.insert(postings).values({ ...fields, sourceId, externalId: item.externalId, duplicateOfId: original ?? null });
