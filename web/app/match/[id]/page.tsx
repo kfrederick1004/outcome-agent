@@ -53,7 +53,7 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
         <div>
           <h1 className="match-title">{posting.title}</h1>
           <div className="muted">
-            {[posting.company, posting.location, score && score.employmentType.replace("_", " "), VIA[posting.sourceType]]
+            {[posting.company, posting.location, score?.employmentType.replace("_", " "), VIA[posting.sourceType]]
               .filter(Boolean)
               .join(" · ")}{" "}
             · <a href={posting.url} target="_blank" rel="noreferrer">posting ↗</a>
@@ -159,8 +159,8 @@ export default async function MatchPage({ params }: { params: Promise<{ id: stri
         <section>
           <h2>Why it matched</h2>
           <ul className="reasons">
-            {score.reasons.map((r, i) => (
-              <li key={i} className={r.polarity}>
+            {score.reasons.map((r) => (
+              <li key={`${r.polarity}:${r.claim}:${r.postingQuote}`} className={r.polarity}>
                 {r.claim} <q>{r.postingQuote}</q>
               </li>
             ))}

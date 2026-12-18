@@ -18,9 +18,14 @@
     "typecheck": "pnpm -r typecheck",
     "schedule:install": "scripts/schedule.sh install",
     "schedule:uninstall": "scripts/schedule.sh uninstall",
-    "schedule:status": "scripts/schedule.sh status"
+    "schedule:status": "scripts/schedule.sh status",
+    "init": "pnpm --filter @outcome/worker init-profile",
+    "demo:cache": "pnpm --filter @outcome/core demo:cache",
+    "evals": "pnpm --filter @outcome/core evals",
+    "lint": "biome lint --error-on-warnings ."
   },
   "devDependencies": {
+    "@biomejs/biome": "^2.6.11",
     "@types/node": "^22.19.0",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"

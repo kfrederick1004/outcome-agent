@@ -1,0 +1,41 @@
+{
+ "_source": "Hand-written mock of a Claude structured-output response, used to test the request, validation and verdict mapping for free. Replace with real responses with `pnpm evals:record` (paid).",
+ "model": "claude-haiku-5-5",
+ "output": {
+  "score": 32,
+  "summary": "Your SQL and Tableau work fits the skills, but it's a full-time, on-site job in Chicago, and you take remote contract work only.",
+  "met": [
+   {
+    "requirement": "5+ years of SQL analysis",
+    "evidence": "Nine years of SQL analysis",
+    "experience": null
+   },
+   {
+    "requirement": "Tableau dashboards for operations teams",
+    "evidence": "Tableau dashboards for a 200-store retail chain",
+    "experience": "Senior Data Analyst at Northwind Retail"
+   },
+   {
+    "requirement": "Presenting findings to clinical leadership",
+    "evidence": "Dashboards used weekly by executive teams",
+    "experience": "Independent Analytics Engineer at Morgan Data Consulting"
+   }
+  ],
+  "missing": [
+   {
+    "requirement": "Experience with healthcare claims data",
+    "note": null
+   }
+  ],
+  "notes": [
+   {
+    "ok": false,
+    "text": "On-site in Chicago; you want remote only."
+   },
+   {
+    "ok": false,
+    "text": "Full-time role; you want contract work."
+   }
+  ]
+ }
+}

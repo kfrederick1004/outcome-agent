@@ -1,0 +1,46 @@
+{
+ "_source": "Hand-written mock of a Claude structured-output response, used to test the request, validation and verdict mapping for free. Replace with real responses with `pnpm evals:record` (paid).",
+ "model": "claude-haiku-5-5",
+ "output": {
+  "score": 93,
+  "summary": "An excellent fit: dbt and Snowflake warehouses, data modeling and Looker dashboards are exactly your contract work, remote, above your rate.",
+  "met": [
+   {
+    "requirement": "Expert SQL",
+    "evidence": "Nine years of SQL reporting and modeling",
+    "experience": null
+   },
+   {
+    "requirement": "Production dbt projects",
+    "evidence": "Built dbt projects for 11 startup clients",
+    "experience": "Independent Analytics Engineer at Morgan Data Consulting"
+   },
+   {
+    "requirement": "Snowflake",
+    "evidence": "Built Snowflake warehouses for 11 clients",
+    "experience": "Independent Analytics Engineer at Morgan Data Consulting"
+   },
+   {
+    "requirement": "Data modeling for analytics (dimensional or similar)",
+    "evidence": "Designed data models behind executive dashboards",
+    "experience": "Independent Analytics Engineer at Morgan Data Consulting"
+   },
+   {
+    "requirement": "Building dashboards in Looker or Tableau",
+    "evidence": "Looker and Tableau dashboards for executives and a 200-store chain",
+    "experience": "Independent Analytics Engineer at Morgan Data Consulting"
+   }
+  ],
+  "missing": [],
+  "notes": [
+   {
+    "ok": true,
+    "text": "Remote contract, as you want."
+   },
+   {
+    "ok": true,
+    "text": "$95–$120/hour, above your $90 floor."
+   }
+  ]
+ }
+}

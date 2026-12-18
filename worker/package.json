@@ -6,11 +6,13 @@
     "run:once": "tsx src/cli.ts",
     "record-claude-fixture": "tsx scripts/record-claude-fixture.ts",
     "gmail-auth": "tsx scripts/gmail-auth.ts",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "init-profile": "tsx scripts/init.ts"
   },
   "dependencies": {
     "@anthropic-ai/sdk": "^1.18.0",
     "@huggingface/transformers": "^4.3.2",
+    "@outcome/core": "workspace:*",
     "@outcome/db": "workspace:*",
     "drizzle-orm": "^0.45.4",
     "he": "^1.2.0",

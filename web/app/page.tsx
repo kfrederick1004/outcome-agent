@@ -111,8 +111,8 @@ function Posting({ item, status }: { item: TodayItem; status?: { status: string;
         </div>
         <p>{score.summary}</p>
         <ul className="reasons">
-          {[...strengths, ...gaps].map((r, i) => (
-            <li key={i} className={r.polarity}>
+          {[...strengths, ...gaps].map((r) => (
+            <li key={`${r.polarity}:${r.claim}:${r.postingQuote}`} className={r.polarity}>
               {r.claim} <q>{r.postingQuote}</q>{" "}
               {r.factKeys.length > 0 && <span className="muted">({r.factKeys.join(", ")})</span>}
             </li>

@@ -9,6 +9,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@outcome/core": "workspace:*",
     "@outcome/db": "workspace:*",
     "next": "^16.5.1",
     "react": "^19.3.1",

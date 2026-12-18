@@ -1,0 +1,2715 @@
+{
+ "builtAt": "2026-12-18T12:00:00.000Z",
+ "engines": {
+  "match": "keyword",
+  "draft": "template"
+ },
+ "entries": {
+  "fullstack-engineer/j01": {
+   "match": {
+    "score": 100,
+    "verdict": "strong",
+    "summary": "Meets 5 of 5 requirements and 2 of 2 nice-to-haves.",
+    "met": [
+     {
+      "requirement": "5+ years of professional software engineering experience",
+      "evidence": "Senior Software Engineer at Ledgerline (9 years of experience in total)",
+      "experience": "Senior Software Engineer at Ledgerline"
+     },
+     {
+      "requirement": "Strong TypeScript and React skills",
+      "evidence": "Used TypeScript, React, Node.js, PostgreSQL, GraphQL, AWS (9 years of experience in total)",
+      "experience": "Senior Software Engineer at Ledgerline"
+     },
+     {
+      "requirement": "Experience building Node.js services and REST or GraphQL APIs",
+      "evidence": "Skills: TypeScript, JavaScript, React, Next.js, Node.js, PostgreSQL, GraphQL, REST APIs, AWS, Docker, CI/CD, Testing",
+      "experience": null
+     },
+     {
+      "requirement": "Solid PostgreSQL experience, including schema design and migrations",
+      "evidence": "Designed the PostgreSQL schema and migrations for multi-currency billing serving 4,000 business customers",
+      "experience": "Senior Software Engineer at Ledgerline"
+     },
+     {
+      "requirement": "Experience deploying to AWS",
+      "evidence": "Built a GraphQL API gateway on AWS Lambda with end-to-end tests in CI, reducing production incidents by 40%",
+      "experience": "Senior Software Engineer at Ledgerline"
+     },
+     {
+      "requirement": "Experience mentoring other engineers",
+      "evidence": "Mentored two junior engineers through code review and pairing",
+      "experience": "Senior Software Engineer at Ledgerline"
+     },
+     {
+      "requirement": "Background in healthcare or billing products",
+      "evidence": "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%",
+      "experience": "Senior Software Engineer at Ledgerline"
+     }
+    ],
+    "missing": [],
+    "notes": [
+     {
+      "ok": true,
+      "text": "Remote, as you prefer."
+     },
+     {
+      "ok": true,
+      "text": "Pays $160k–$190k, meets your $150k floor."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Dana Whitfield",
+     "title": "Engineering Manager"
+    },
+    "subject": "Senior Full-Stack Engineer: Full-stack engineer",
+    "body": "Hi Dana,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Senior Full-Stack Engineer role at Harborview Software. Your posting asks for 5+ years of professional software engineering experience; strong TypeScript and React skills; experience building Node.js services and REST or GraphQL APIs, and that's the work I do.\n\nMost relevant to what you're looking for: I designed the PostgreSQL schema and migrations for multi-currency billing serving 4,000 business customers, and I built a GraphQL API gateway on AWS Lambda with end-to-end tests in CI, reducing production incidents by 40%.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
+    "bullets": [
+     "Designed the PostgreSQL schema and migrations for multi-currency billing serving 4,000 business customers.",
+     "Built a GraphQL API gateway on AWS Lambda with end-to-end tests in CI, reducing production incidents by 40%.",
+     "Mentored two junior engineers through code review and pairing.",
+     "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%."
+    ],
+    "engine": "template"
+   }
+  },
+  "fullstack-engineer/j02": {
+   "match": {
+    "score": 76,
+    "verdict": "strong",
+    "summary": "Meets 4 of 5 requirements and 1 of 2 nice-to-haves.",
+    "met": [
+     {
+      "requirement": "PostgreSQL schema design for financial data",
+      "evidence": "Designed the PostgreSQL schema and migrations for multi-currency billing serving 4,000 business customers",
+      "experience": "Senior Software Engineer at Ledgerline"
+     },
+     {
+      "requirement": "Designing REST or GraphQL APIs used by external developers",
+      "evidence": "Skills: TypeScript, JavaScript, React, Next.js, Node.js, PostgreSQL, GraphQL, REST APIs, AWS, Docker, CI/CD, Testing",
+      "experience": null
+     },
+     {
+      "requirement": "Experience with billing, invoicing or multi-currency payment systems",
+      "evidence": "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%",
+      "experience": "Senior Software Engineer at Ledgerline"
+     },
+     {
+      "requirement": "Writing automated tests and owning services in production",
+      "evidence": "Built a GraphQL API gateway on AWS Lambda with end-to-end tests in CI, reducing production incidents by 40%",
+      "experience": "Senior Software Engineer at Ledgerline"
+     },
+     {
+      "requirement": "AWS Lambda",
+      "evidence": "Built a GraphQL API gateway on AWS Lambda with end-to-end tests in CI, reducing production incidents by 40%",
+      "experience": "Senior Software Engineer at Ledgerline"
+     }
+    ],
+    "missing": [
+     {
+      "requirement": "4+ years building backend services in Node.js or Go",
+      "note": null
+     },
+     {
+      "requirement": "Kafka or another event streaming system",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": true,
+      "text": "Remote, as you prefer."
+     },
+     {
+      "ok": true,
+      "text": "Pays $155k–$180k, meets your $150k floor."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Luis Ortega",
+     "title": "Head of Engineering"
+    },
+    "subject": "Backend Engineer, Payments: Full-stack engineer",
+    "body": "Hi Luis,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Backend Engineer, Payments role at Fernpay. Your posting asks for postgreSQL schema design for financial data; designing REST or GraphQL APIs used by external developers; experience with billing, invoicing or multi-currency payment systems, and that's the work I do.\n\nMost relevant to what you're looking for: I designed the PostgreSQL schema and migrations for multi-currency billing serving 4,000 business customers, and I led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
+    "bullets": [
+     "Designed the PostgreSQL schema and migrations for multi-currency billing serving 4,000 business customers.",
+     "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.",
+     "Built a GraphQL API gateway on AWS Lambda with end-to-end tests in CI, reducing production incidents by 40%.",
+     "Partnered with designers and talked to users every sprint to shape new product features."
+    ],
+    "engine": "template"
+   }
+  },
+  "fullstack-engineer/j03": {
+   "match": {
+    "score": 0,
+    "verdict": "none",
+    "summary": "Meets 0 of 5 requirements and 0 of 1 nice-to-haves.",
+    "met": [],
+    "missing": [
+     {
+      "requirement": "10+ years of infrastructure or platform engineering",
+      "note": "About 9 years of experience; they ask for 10+."
+     },
+     {
+      "requirement": "Deep Kubernetes experience operating large multi-tenant clusters",
+      "note": null
+     },
+     {
+      "requirement": "Infrastructure as code with Terraform",
+      "note": null
+     },
+     {
+      "requirement": "Production Go programming",
+      "note": null
+     },
+     {
+      "requirement": "SRE practices: on-call, incident response, capacity planning",
+      "note": null
+     },
+     {
+      "requirement": "Service mesh experience (Istio or Linkerd)",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": false,
+      "text": "San Francisco, CA (on-site), outside your locations, and not remote."
+     },
+     {
+      "ok": true,
+      "text": "Pays $210k–$250k, meets your $150k floor."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Priya Raman",
+     "title": "Director of Infrastructure"
+    },
+    "subject": "Staff Platform Engineer, Kubernetes: Full-stack engineer",
+    "body": "Hi Priya,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Staff Platform Engineer, Kubernetes role at Gridstack.\n\nI've spent the last few years as Senior Software Engineer at Ledgerline.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
+    "bullets": [
+     "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.",
+     "Designed the PostgreSQL schema and migrations for multi-currency billing serving 4,000 business customers.",
+     "Built a GraphQL API gateway on AWS Lambda with end-to-end tests in CI, reducing production incidents by 40%.",
+     "Partnered with designers and talked to users every sprint to shape new product features."
+    ],
+    "engine": "template"
+   }
+  },
+  "fullstack-engineer/j04": {
+   "match": {
+    "score": 71,
+    "verdict": "strong",
+    "summary": "Meets 3 of 4 requirements and 1 of 2 nice-to-haves.",
+    "met": [
+     {
+      "requirement": "3+ years building web products with React or Next.js",
+      "evidence": "Skills: TypeScript, JavaScript, React, Next.js, Node.js, PostgreSQL, GraphQL, REST APIs, AWS, Docker, CI/CD, Testing",
+      "experience": null
+     },
+     {
+      "requirement": "Comfortable with Node.js on the server",
+      "evidence": "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%",
+      "experience": "Senior Software Engineer at Ledgerline"
+     },
+     {
+      "requirement": "Product sense: you talk to users and shape what you build",
+      "evidence": "Partnered with designers and talked to users every sprint to shape new product features",
+      "experience": "Senior Software Engineer at Ledgerline"
+     },
+     {
+      "requirement": "PostgreSQL",
+      "evidence": "Designed the PostgreSQL schema and migrations for multi-currency billing serving 4,000 business customers",
+      "experience": "Senior Software Engineer at Ledgerline"
+     }
+    ],
+    "missing": [
+     {
+      "requirement": "Work closely with designers on interaction details",
+      "note": null
+     },
+     {
+      "requirement": "Experience at an early-stage startup",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": true,
+      "text": "Denver, CO (hybrid), one of your locations."
+     },
+     {
+      "ok": true,
+      "text": "Pays $140k–$165k, meets your $150k floor."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Sam Okafor",
+     "title": "CTO"
+    },
+    "subject": "Product Engineer: Full-stack engineer",
+    "body": "Hi Sam,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Product Engineer role at Lumen Notes. Your posting asks for 3+ years building web products with React or Next.js; comfortable with Node.js on the server; product sense: you talk to users and shape what you build, and that's the work I do.\n\nMost relevant to what you're looking for: I led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%, and I partnered with designers and talked to users every sprint to shape new product features.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
+    "bullets": [
+     "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.",
+     "Partnered with designers and talked to users every sprint to shape new product features.",
+     "Designed the PostgreSQL schema and migrations for multi-currency billing serving 4,000 business customers.",
+     "Built a GraphQL API gateway on AWS Lambda with end-to-end tests in CI, reducing production incidents by 40%."
+    ],
+    "engine": "template"
+   }
+  },
+  "fullstack-engineer/j05": {
+   "match": {
+    "score": 48,
+    "verdict": "partial",
+    "summary": "Meets 3 of 5 requirements.",
+    "met": [
+     {
+      "requirement": "Expert React and TypeScript",
+      "evidence": "Used TypeScript, React, Node.js, PostgreSQL, GraphQL, AWS (9 years of experience in total)",
+      "experience": "Senior Software Engineer at Ledgerline"
+     },
+     {
+      "requirement": "Next.js experience",
+      "evidence": "Shipped patient scheduling features in a Next.js and REST API stack used by 120 clinics",
+      "experience": "Software Engineer at Trailhead Health"
+     },
+     {
+      "requirement": "Writing tests for UI components",
+      "evidence": "Built a GraphQL API gateway on AWS Lambda with end-to-end tests in CI, reducing production incidents by 40%",
+      "experience": "Senior Software Engineer at Ledgerline"
+     }
+    ],
+    "missing": [
+     {
+      "requirement": "Building accessible components that meet WCAG AA",
+      "note": null
+     },
+     {
+      "requirement": "Experience with design systems and Storybook",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": true,
+      "text": "Remote, as you prefer."
+     },
+     {
+      "ok": true,
+      "text": "Pays $85/hour–$100/hour, meets your $72/hour floor."
+     },
+     {
+      "ok": false,
+      "text": "Contract role; you're looking for full-time work."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Hannah Lee",
+     "title": "Design Systems Manager"
+    },
+    "subject": "Frontend Engineer (6-month contract): Full-stack engineer",
+    "body": "Hi Hannah,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Frontend Engineer (6-month contract) role at Quillworks. Your posting asks for expert React and TypeScript; next.js experience; writing tests for UI components, and that's the work I do.\n\nMost relevant to what you're looking for: I shipped patient scheduling features in a Next.js and REST API stack used by 120 clinics, and I built a GraphQL API gateway on AWS Lambda with end-to-end tests in CI, reducing production incidents by 40%.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
+    "bullets": [
+     "Shipped patient scheduling features in a Next.js and REST API stack used by 120 clinics.",
+     "Built a GraphQL API gateway on AWS Lambda with end-to-end tests in CI, reducing production incidents by 40%.",
+     "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.",
+     "Designed the PostgreSQL schema and migrations for multi-currency billing serving 4,000 business customers."
+    ],
+    "engine": "template"
+   }
+  },
+  "fullstack-engineer/j06": {
+   "match": {
+    "score": 0,
+    "verdict": "none",
+    "summary": "Meets 0 of 4 requirements.",
+    "met": [],
+    "missing": [
+     {
+      "requirement": "3+ years training deep learning models with PyTorch",
+      "note": null
+     },
+     {
+      "requirement": "Experience fine-tuning large language models",
+      "note": null
+     },
+     {
+      "requirement": "Distributed training on multi-GPU clusters with CUDA",
+      "note": null
+     },
+     {
+      "requirement": "Strong Python and ML research background, published work a plus",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": true,
+      "text": "Remote, as you prefer."
+     },
+     {
+      "ok": true,
+      "text": "Pays $180k–$220k, meets your $150k floor."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Marcus Hale",
+     "title": "Research Lead"
+    },
+    "subject": "Machine Learning Engineer, LLM Training: Full-stack engineer",
+    "body": "Hi Marcus,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Machine Learning Engineer, LLM Training role at Cobalt AI.\n\nI've spent the last few years as Senior Software Engineer at Ledgerline.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
+    "bullets": [
+     "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.",
+     "Designed the PostgreSQL schema and migrations for multi-currency billing serving 4,000 business customers.",
+     "Built a GraphQL API gateway on AWS Lambda with end-to-end tests in CI, reducing production incidents by 40%.",
+     "Partnered with designers and talked to users every sprint to shape new product features."
+    ],
+    "engine": "template"
+   }
+  },
+  "fullstack-engineer/j07": {
+   "match": {
+    "score": 13,
+    "verdict": "none",
+    "summary": "Meets 1 of 5 requirements and 0 of 1 nice-to-haves. The role is outside your target roles.",
+    "met": [
+     {
+      "requirement": "5+ years of product design experience",
+      "evidence": "Partnered with designers and talked to users every sprint to shape new product features",
+      "experience": "Senior Software Engineer at Ledgerline"
+     }
+    ],
+    "missing": [
+     {
+      "requirement": "Expert in Figma, including prototyping",
+      "note": null
+     },
+     {
+      "requirement": "Experience running user research and usability testing",
+      "note": null
+     },
+     {
+      "requirement": "Built or maintained a design system",
+      "note": null
+     },
+     {
+      "requirement": "Designs for accessibility from the start",
+      "note": null
+     },
+     {
+      "requirement": "Fintech experience",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": true,
+      "text": "Remote, as you prefer."
+     },
+     {
+      "ok": true,
+      "text": "Pays $140k–$165k, meets your $150k floor."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Elena Novak",
+     "title": "Head of Design"
+    },
+    "subject": "Senior Product Designer: Full-stack engineer",
+    "body": "Hi Elena,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Senior Product Designer role at Brightloop. Your posting asks for 5+ years of product design experience, and that's the work I do.\n\nMost relevant to what you're looking for: I partnered with designers and talked to users every sprint to shape new product features.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
+    "bullets": [
+     "Partnered with designers and talked to users every sprint to shape new product features.",
+     "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.",
+     "Designed the PostgreSQL schema and migrations for multi-currency billing serving 4,000 business customers.",
+     "Built a GraphQL API gateway on AWS Lambda with end-to-end tests in CI, reducing production incidents by 40%."
+    ],
+    "engine": "template"
+   }
+  },
+  "fullstack-engineer/j08": {
+   "match": {
+    "score": 7,
+    "verdict": "none",
+    "summary": "Meets 1 of 5 requirements. The role is outside your target roles.",
+    "met": [
+     {
+      "requirement": "Experience partnering with engineers through launch",
+      "evidence": "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%",
+      "experience": "Senior Software Engineer at Ledgerline"
+     }
+    ],
+    "missing": [
+     {
+      "requirement": "3+ years designing mobile apps for iOS and Android",
+      "note": null
+     },
+     {
+      "requirement": "Wireframing and interactive prototyping",
+      "note": null
+     },
+     {
+      "requirement": "Fluent in Figma",
+      "note": null
+     },
+     {
+      "requirement": "Clear UX writing for small screens",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": false,
+      "text": "New York, NY (hybrid), outside your locations, and not remote."
+     },
+     {
+      "ok": false,
+      "text": "Pays $120k–$145k, below your $150k floor."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Theo Grant",
+     "title": "Design Director"
+    },
+    "subject": "UX Designer, Mobile: Full-stack engineer",
+    "body": "Hi Theo,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the UX Designer, Mobile role at Fieldnote. Your posting asks for experience partnering with engineers through launch, and that's the work I do.\n\nMost relevant to what you're looking for: I led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
+    "bullets": [
+     "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.",
+     "Designed the PostgreSQL schema and migrations for multi-currency billing serving 4,000 business customers.",
+     "Built a GraphQL API gateway on AWS Lambda with end-to-end tests in CI, reducing production incidents by 40%.",
+     "Partnered with designers and talked to users every sprint to shape new product features."
+    ],
+    "engine": "template"
+   }
+  },
+  "fullstack-engineer/j09": {
+   "match": {
+    "score": 0,
+    "verdict": "none",
+    "summary": "Meets 0 of 4 requirements. The role is outside your target roles.",
+    "met": [],
+    "missing": [
+     {
+      "requirement": "Brand identity work across print and packaging",
+      "note": null
+     },
+     {
+      "requirement": "Adobe Illustrator and Photoshop",
+      "note": null
+     },
+     {
+      "requirement": "Motion graphics in After Effects",
+      "note": null
+     },
+     {
+      "requirement": "Designing seasonal marketing campaigns",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": false,
+      "text": "Los Angeles, CA (on-site), outside your locations, and not remote."
+     },
+     {
+      "ok": false,
+      "text": "Pays $85k–$100k, below your $150k floor."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": null,
+    "subject": "Brand and Marketing Designer: Full-stack engineer",
+    "body": "Hi there,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Brand and Marketing Designer role at Saltwater Co..\n\nI've spent the last few years as Senior Software Engineer at Ledgerline.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
+    "bullets": [
+     "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.",
+     "Designed the PostgreSQL schema and migrations for multi-currency billing serving 4,000 business customers.",
+     "Built a GraphQL API gateway on AWS Lambda with end-to-end tests in CI, reducing production incidents by 40%.",
+     "Partnered with designers and talked to users every sprint to shape new product features."
+    ],
+    "engine": "template"
+   }
+  },
+  "fullstack-engineer/j10": {
+   "match": {
+    "score": 18,
+    "verdict": "none",
+    "summary": "Meets 2 of 5 requirements. The role is outside your target roles.",
+    "met": [
+     {
+      "requirement": "Experience working with engineers on React component libraries",
+      "evidence": "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%",
+      "experience": "Senior Software Engineer at Ledgerline"
+     },
+     {
+      "requirement": "Leading and mentoring a team of designers",
+      "evidence": "Mentored two junior engineers through code review and pairing",
+      "experience": "Senior Software Engineer at Ledgerline"
+     }
+    ],
+    "missing": [
+     {
+      "requirement": "7+ years of product design, including 2+ years leading design systems",
+      "note": null
+     },
+     {
+      "requirement": "Deep Figma expertise, including component libraries and variables",
+      "note": null
+     },
+     {
+      "requirement": "Accessibility expertise (WCAG AA)",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": true,
+      "text": "Remote, as you prefer."
+     },
+     {
+      "ok": true,
+      "text": "Pays $170k–$200k, meets your $150k floor."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Rachel Kim",
+     "title": "VP of Design"
+    },
+    "subject": "Design Systems Lead: Full-stack engineer",
+    "body": "Hi Rachel,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Design Systems Lead role at Atlas Bank. Your posting asks for experience working with engineers on React component libraries; leading and mentoring a team of designers, and that's the work I do.\n\nMost relevant to what you're looking for: I led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%, and I mentored two junior engineers through code review and pairing.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
+    "bullets": [
+     "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.",
+     "Mentored two junior engineers through code review and pairing.",
+     "Designed the PostgreSQL schema and migrations for multi-currency billing serving 4,000 business customers.",
+     "Built a GraphQL API gateway on AWS Lambda with end-to-end tests in CI, reducing production incidents by 40%."
+    ],
+    "engine": "template"
+   }
+  },
+  "fullstack-engineer/j11": {
+   "match": {
+    "score": 0,
+    "verdict": "none",
+    "summary": "Meets 0 of 5 requirements.",
+    "met": [],
+    "missing": [
+     {
+      "requirement": "Expert SQL",
+      "note": null
+     },
+     {
+      "requirement": "Production dbt projects",
+      "note": null
+     },
+     {
+      "requirement": "Snowflake",
+      "note": null
+     },
+     {
+      "requirement": "Data modeling for analytics (dimensional or similar)",
+      "note": null
+     },
+     {
+      "requirement": "Building dashboards in Looker or Tableau",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": true,
+      "text": "Remote, as you prefer."
+     },
+     {
+      "ok": true,
+      "text": "Pays $95/hour–$120/hour, meets your $72/hour floor."
+     },
+     {
+      "ok": false,
+      "text": "Contract role; you're looking for full-time work."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Owen Park",
+     "title": "Head of Data"
+    },
+    "subject": "Analytics Engineer (Contract): Full-stack engineer",
+    "body": "Hi Owen,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Analytics Engineer (Contract) role at Hearth Analytics.\n\nI've spent the last few years as Senior Software Engineer at Ledgerline.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
+    "bullets": [
+     "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.",
+     "Designed the PostgreSQL schema and migrations for multi-currency billing serving 4,000 business customers.",
+     "Built a GraphQL API gateway on AWS Lambda with end-to-end tests in CI, reducing production incidents by 40%.",
+     "Partnered with designers and talked to users every sprint to shape new product features."
+    ],
+    "engine": "template"
+   }
+  },
+  "fullstack-engineer/j12": {
+   "match": {
+    "score": 34,
+    "verdict": "none",
+    "summary": "Meets 2 of 4 requirements and 0 of 1 nice-to-haves.",
+    "met": [
+     {
+      "requirement": "Python for data pipelines",
+      "evidence": "Introduced Docker-based local environments and a GitHub Actions CI/CD pipeline",
+      "experience": "Software Engineer at Trailhead Health"
+     },
+     {
+      "requirement": "Orchestrating ETL with Airflow",
+      "evidence": "Introduced Docker-based local environments and a GitHub Actions CI/CD pipeline",
+      "experience": "Software Engineer at Trailhead Health"
+     }
+    ],
+    "missing": [
+     {
+      "requirement": "Loading and modeling data in BigQuery",
+      "note": null
+     },
+     {
+      "requirement": "Comfortable working with business stakeholders",
+      "note": null
+     },
+     {
+      "requirement": "Experience with Stripe or HubSpot data",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": true,
+      "text": "Remote, as you prefer."
+     },
+     {
+      "ok": true,
+      "text": "Pays $85/hour–$110/hour, meets your $72/hour floor."
+     },
+     {
+      "ok": false,
+      "text": "Contract role; you're looking for full-time work."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Ines Duarte",
+     "title": "COO"
+    },
+    "subject": "Freelance Data Engineer, Airflow and BigQuery: Full-stack engineer",
+    "body": "Hi Ines,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Freelance Data Engineer, Airflow and BigQuery role at Kitewing. Your posting asks for python for data pipelines; orchestrating ETL with Airflow, and that's the work I do.\n\nMost relevant to what you're looking for: I introduced Docker-based local environments and a GitHub Actions CI/CD pipeline, and I introduced Docker-based local environments and a GitHub Actions CI/CD pipeline.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
+    "bullets": [
+     "Introduced Docker-based local environments and a GitHub Actions CI/CD pipeline.",
+     "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.",
+     "Designed the PostgreSQL schema and migrations for multi-currency billing serving 4,000 business customers.",
+     "Built a GraphQL API gateway on AWS Lambda with end-to-end tests in CI, reducing production incidents by 40%."
+    ],
+    "engine": "template"
+   }
+  },
+  "fullstack-engineer/j13": {
+   "match": {
+    "score": 0,
+    "verdict": "none",
+    "summary": "Meets 0 of 4 requirements. The role is outside your target roles.",
+    "met": [],
+    "missing": [
+     {
+      "requirement": "5+ years of SQL analysis",
+      "note": null
+     },
+     {
+      "requirement": "Tableau dashboards for operations teams",
+      "note": null
+     },
+     {
+      "requirement": "Experience with healthcare claims data",
+      "note": null
+     },
+     {
+      "requirement": "Presenting findings to clinical leadership",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": false,
+      "text": "Chicago, IL (on-site), outside your locations, and not remote."
+     },
+     {
+      "ok": false,
+      "text": "Pays $110k–$130k, below your $150k floor."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Grace Liu",
+     "title": "Analytics Manager"
+    },
+    "subject": "Senior Data Analyst: Full-stack engineer",
+    "body": "Hi Grace,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Senior Data Analyst role at Meadowlark Health.\n\nI've spent the last few years as Senior Software Engineer at Ledgerline.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
+    "bullets": [
+     "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.",
+     "Designed the PostgreSQL schema and migrations for multi-currency billing serving 4,000 business customers.",
+     "Built a GraphQL API gateway on AWS Lambda with end-to-end tests in CI, reducing production incidents by 40%.",
+     "Partnered with designers and talked to users every sprint to shape new product features."
+    ],
+    "engine": "template"
+   }
+  },
+  "fullstack-engineer/j14": {
+   "match": {
+    "score": 0,
+    "verdict": "none",
+    "summary": "Meets 0 of 4 requirements.",
+    "met": [],
+    "missing": [
+     {
+      "requirement": "Building Looker dashboards and LookML models",
+      "note": null
+     },
+     {
+      "requirement": "Strong SQL",
+      "note": null
+     },
+     {
+      "requirement": "Data modeling",
+      "note": null
+     },
+     {
+      "requirement": "Working with Snowflake or BigQuery",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": true,
+      "text": "Remote, as you prefer."
+     },
+     {
+      "ok": false,
+      "text": "Pays $120k–$140k, below your $150k floor."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Ben Adler",
+     "title": "Director of Analytics"
+    },
+    "subject": "BI Developer, Looker: Full-stack engineer",
+    "body": "Hi Ben,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the BI Developer, Looker role at Tidewater Logistics.\n\nI've spent the last few years as Senior Software Engineer at Ledgerline.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
+    "bullets": [
+     "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.",
+     "Designed the PostgreSQL schema and migrations for multi-currency billing serving 4,000 business customers.",
+     "Built a GraphQL API gateway on AWS Lambda with end-to-end tests in CI, reducing production incidents by 40%.",
+     "Partnered with designers and talked to users every sprint to shape new product features."
+    ],
+    "engine": "template"
+   }
+  },
+  "fullstack-engineer/j15": {
+   "match": {
+    "score": 9,
+    "verdict": "none",
+    "summary": "Meets 1 of 4 requirements. The role is outside your target roles.",
+    "met": [
+     {
+      "requirement": "Salesforce for pipeline management",
+      "evidence": "Introduced Docker-based local environments and a GitHub Actions CI/CD pipeline",
+      "experience": "Software Engineer at Trailhead Health"
+     }
+    ],
+    "missing": [
+     {
+      "requirement": "3+ years closing SaaS deals with a quota",
+      "note": null
+     },
+     {
+      "requirement": "Running a full sales cycle from discovery to negotiation",
+      "note": null
+     },
+     {
+      "requirement": "Selling to healthcare practices",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": true,
+      "text": "Remote, as you prefer."
+     },
+     {
+      "ok": false,
+      "text": "Pays $90k–$110k, below your $150k floor."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Carla Mendes",
+     "title": "VP of Sales"
+    },
+    "subject": "Account Executive, Mid-Market: Full-stack engineer",
+    "body": "Hi Carla,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Account Executive, Mid-Market role at Harborview Software. Your posting asks for salesforce for pipeline management, and that's the work I do.\n\nMost relevant to what you're looking for: I introduced Docker-based local environments and a GitHub Actions CI/CD pipeline.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
+    "bullets": [
+     "Introduced Docker-based local environments and a GitHub Actions CI/CD pipeline.",
+     "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.",
+     "Designed the PostgreSQL schema and migrations for multi-currency billing serving 4,000 business customers.",
+     "Built a GraphQL API gateway on AWS Lambda with end-to-end tests in CI, reducing production incidents by 40%."
+    ],
+    "engine": "template"
+   }
+  },
+  "product-designer/j01": {
+   "match": {
+    "score": 8,
+    "verdict": "none",
+    "summary": "Meets 1 of 5 requirements and 0 of 2 nice-to-haves. The role is outside your target roles.",
+    "met": [
+     {
+      "requirement": "5+ years of professional software engineering experience",
+      "evidence": "Partnered with engineers to ship 25+ features, writing interaction specs and UX copy",
+      "experience": "Product Designer at Waypoint Travel"
+     }
+    ],
+    "missing": [
+     {
+      "requirement": "Strong TypeScript and React skills",
+      "note": null
+     },
+     {
+      "requirement": "Experience building Node.js services and REST or GraphQL APIs",
+      "note": null
+     },
+     {
+      "requirement": "Solid PostgreSQL experience, including schema design and migrations",
+      "note": null
+     },
+     {
+      "requirement": "Experience deploying to AWS",
+      "note": null
+     },
+     {
+      "requirement": "Experience mentoring other engineers",
+      "note": null
+     },
+     {
+      "requirement": "Background in healthcare or billing products",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": true,
+      "text": "Remote."
+     },
+     {
+      "ok": true,
+      "text": "Pays $160k–$190k, meets your $130k floor."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Dana Whitfield",
+     "title": "Engineering Manager"
+    },
+    "subject": "Senior Full-Stack Engineer: Product designer",
+    "body": "Hi Dana,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Senior Full-Stack Engineer role at Harborview Software. Your posting asks for 5+ years of professional software engineering experience, and that's the work I do.\n\nMost relevant to what you're looking for: I partnered with engineers to ship 25+ features, writing interaction specs and UX copy.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
+    "bullets": [
+     "Partnered with engineers to ship 25+ features, writing interaction specs and UX copy.",
+     "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.",
+     "Built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance.",
+     "Ran weekly user research sessions and turned findings into a prioritized roadmap with product managers."
+    ],
+    "engine": "template"
+   }
+  },
+  "product-designer/j02": {
+   "match": {
+    "score": 8,
+    "verdict": "none",
+    "summary": "Meets 1 of 5 requirements and 0 of 2 nice-to-haves. The role is outside your target roles.",
+    "met": [
+     {
+      "requirement": "Writing automated tests and owning services in production",
+      "evidence": "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%",
+      "experience": "Senior Product Designer at Brightcart"
+     }
+    ],
+    "missing": [
+     {
+      "requirement": "4+ years building backend services in Node.js or Go",
+      "note": null
+     },
+     {
+      "requirement": "PostgreSQL schema design for financial data",
+      "note": null
+     },
+     {
+      "requirement": "Designing REST or GraphQL APIs used by external developers",
+      "note": null
+     },
+     {
+      "requirement": "Experience with billing, invoicing or multi-currency payment systems",
+      "note": null
+     },
+     {
+      "requirement": "Kafka or another event streaming system",
+      "note": null
+     },
+     {
+      "requirement": "AWS Lambda",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": true,
+      "text": "Remote."
+     },
+     {
+      "ok": true,
+      "text": "Pays $155k–$180k, meets your $130k floor."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Luis Ortega",
+     "title": "Head of Engineering"
+    },
+    "subject": "Backend Engineer, Payments: Product designer",
+    "body": "Hi Luis,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Backend Engineer, Payments role at Fernpay. Your posting asks for writing automated tests and owning services in production, and that's the work I do.\n\nMost relevant to what you're looking for: I redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
+    "bullets": [
+     "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.",
+     "Built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance.",
+     "Ran weekly user research sessions and turned findings into a prioritized roadmap with product managers.",
+     "Designed the iOS and Android booking app from wireframes to high-fidelity prototypes."
+    ],
+    "engine": "template"
+   }
+  },
+  "product-designer/j03": {
+   "match": {
+    "score": 0,
+    "verdict": "none",
+    "summary": "Meets 0 of 5 requirements and 0 of 1 nice-to-haves. The role is outside your target roles.",
+    "met": [],
+    "missing": [
+     {
+      "requirement": "10+ years of infrastructure or platform engineering",
+      "note": "About 6 years of experience; they ask for 10+."
+     },
+     {
+      "requirement": "Deep Kubernetes experience operating large multi-tenant clusters",
+      "note": null
+     },
+     {
+      "requirement": "Infrastructure as code with Terraform",
+      "note": null
+     },
+     {
+      "requirement": "Production Go programming",
+      "note": null
+     },
+     {
+      "requirement": "SRE practices: on-call, incident response, capacity planning",
+      "note": null
+     },
+     {
+      "requirement": "Service mesh experience (Istio or Linkerd)",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": false,
+      "text": "San Francisco, CA (on-site), outside your locations, and not remote."
+     },
+     {
+      "ok": true,
+      "text": "Pays $210k–$250k, meets your $130k floor."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Priya Raman",
+     "title": "Director of Infrastructure"
+    },
+    "subject": "Staff Platform Engineer, Kubernetes: Product designer",
+    "body": "Hi Priya,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Staff Platform Engineer, Kubernetes role at Gridstack.\n\nI've spent the last few years as Senior Product Designer at Brightcart.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
+    "bullets": [
+     "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.",
+     "Built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance.",
+     "Ran weekly user research sessions and turned findings into a prioritized roadmap with product managers.",
+     "Designed the iOS and Android booking app from wireframes to high-fidelity prototypes."
+    ],
+    "engine": "template"
+   }
+  },
+  "product-designer/j04": {
+   "match": {
+    "score": 16,
+    "verdict": "none",
+    "summary": "Meets 1 of 4 requirements and 0 of 2 nice-to-haves. The role is outside your target roles.",
+    "met": [
+     {
+      "requirement": "Work closely with designers on interaction details",
+      "evidence": "Product designer with 6 years designing web and mobile products",
+      "experience": null
+     }
+    ],
+    "missing": [
+     {
+      "requirement": "3+ years building web products with React or Next.js",
+      "note": null
+     },
+     {
+      "requirement": "Comfortable with Node.js on the server",
+      "note": null
+     },
+     {
+      "requirement": "Product sense: you talk to users and shape what you build",
+      "note": null
+     },
+     {
+      "requirement": "PostgreSQL",
+      "note": null
+     },
+     {
+      "requirement": "Experience at an early-stage startup",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": false,
+      "text": "Denver, CO (hybrid), outside your locations, and not remote."
+     },
+     {
+      "ok": true,
+      "text": "Pays $140k–$165k, meets your $130k floor."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Sam Okafor",
+     "title": "CTO"
+    },
+    "subject": "Product Engineer: Product designer",
+    "body": "Hi Sam,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Product Engineer role at Lumen Notes. Your posting asks for work closely with designers on interaction details, and that's the work I do.\n\nI've spent the last few years as Senior Product Designer at Brightcart.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
+    "bullets": [
+     "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.",
+     "Built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance.",
+     "Ran weekly user research sessions and turned findings into a prioritized roadmap with product managers.",
+     "Designed the iOS and Android booking app from wireframes to high-fidelity prototypes."
+    ],
+    "engine": "template"
+   }
+  },
+  "product-designer/j05": {
+   "match": {
+    "score": 22,
+    "verdict": "none",
+    "summary": "Meets 3 of 5 requirements. The role is outside your target roles.",
+    "met": [
+     {
+      "requirement": "Building accessible components that meet WCAG AA",
+      "evidence": "Built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance",
+      "experience": "Senior Product Designer at Brightcart"
+     },
+     {
+      "requirement": "Experience with design systems and Storybook",
+      "evidence": "Built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance",
+      "experience": "Senior Product Designer at Brightcart"
+     },
+     {
+      "requirement": "Writing tests for UI components",
+      "evidence": "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%",
+      "experience": "Senior Product Designer at Brightcart"
+     }
+    ],
+    "missing": [
+     {
+      "requirement": "Expert React and TypeScript",
+      "note": null
+     },
+     {
+      "requirement": "Next.js experience",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": true,
+      "text": "Remote."
+     },
+     {
+      "ok": true,
+      "text": "Pays $85/hour–$100/hour, meets your $63/hour floor."
+     },
+     {
+      "ok": false,
+      "text": "Contract role; you're looking for full-time work."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Hannah Lee",
+     "title": "Design Systems Manager"
+    },
+    "subject": "Frontend Engineer (6-month contract): Product designer",
+    "body": "Hi Hannah,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Frontend Engineer (6-month contract) role at Quillworks. Your posting asks for building accessible components that meet WCAG AA; experience with design systems and Storybook; writing tests for UI components, and that's the work I do.\n\nMost relevant to what you're looking for: I built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance, and I built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
+    "bullets": [
+     "Built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance.",
+     "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.",
+     "Ran weekly user research sessions and turned findings into a prioritized roadmap with product managers.",
+     "Designed the iOS and Android booking app from wireframes to high-fidelity prototypes."
+    ],
+    "engine": "template"
+   }
+  },
+  "product-designer/j06": {
+   "match": {
+    "score": 0,
+    "verdict": "none",
+    "summary": "Meets 0 of 4 requirements. The role is outside your target roles.",
+    "met": [],
+    "missing": [
+     {
+      "requirement": "3+ years training deep learning models with PyTorch",
+      "note": null
+     },
+     {
+      "requirement": "Experience fine-tuning large language models",
+      "note": null
+     },
+     {
+      "requirement": "Distributed training on multi-GPU clusters with CUDA",
+      "note": null
+     },
+     {
+      "requirement": "Strong Python and ML research background, published work a plus",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": true,
+      "text": "Remote."
+     },
+     {
+      "ok": true,
+      "text": "Pays $180k–$220k, meets your $130k floor."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Marcus Hale",
+     "title": "Research Lead"
+    },
+    "subject": "Machine Learning Engineer, LLM Training: Product designer",
+    "body": "Hi Marcus,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Machine Learning Engineer, LLM Training role at Cobalt AI.\n\nI've spent the last few years as Senior Product Designer at Brightcart.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
+    "bullets": [
+     "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.",
+     "Built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance.",
+     "Ran weekly user research sessions and turned findings into a prioritized roadmap with product managers.",
+     "Designed the iOS and Android booking app from wireframes to high-fidelity prototypes."
+    ],
+    "engine": "template"
+   }
+  },
+  "product-designer/j07": {
+   "match": {
+    "score": 85,
+    "verdict": "strong",
+    "summary": "Meets 5 of 5 requirements and 0 of 1 nice-to-haves.",
+    "met": [
+     {
+      "requirement": "5+ years of product design experience",
+      "evidence": "Senior Product Designer at Brightcart (6 years of experience in total)",
+      "experience": "Senior Product Designer at Brightcart"
+     },
+     {
+      "requirement": "Expert in Figma, including prototyping",
+      "evidence": "Skills: Figma, Prototyping, User Research, Usability Testing, Design Systems, Interaction Design, Accessibility, Wireframing, Mobile Design, UX Writing",
+      "experience": null
+     },
+     {
+      "requirement": "Experience running user research and usability testing",
+      "evidence": "Skills: Figma, Prototyping, User Research, Usability Testing, Design Systems, Interaction Design, Accessibility, Wireframing, Mobile Design, UX Writing",
+      "experience": null
+     },
+     {
+      "requirement": "Built or maintained a design system",
+      "evidence": "Built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance",
+      "experience": "Senior Product Designer at Brightcart"
+     },
+     {
+      "requirement": "Designs for accessibility from the start",
+      "evidence": "Product designer with 6 years designing web and mobile products",
+      "experience": null
+     }
+    ],
+    "missing": [
+     {
+      "requirement": "Fintech experience",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": true,
+      "text": "Remote."
+     },
+     {
+      "ok": true,
+      "text": "Pays $140k–$165k, meets your $130k floor."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Elena Novak",
+     "title": "Head of Design"
+    },
+    "subject": "Senior Product Designer: Product designer",
+    "body": "Hi Elena,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Senior Product Designer role at Brightloop. Your posting asks for 5+ years of product design experience; expert in Figma, including prototyping; experience running user research and usability testing, and that's the work I do.\n\nMost relevant to what you're looking for: I built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
+    "bullets": [
+     "Built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance.",
+     "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.",
+     "Ran weekly user research sessions and turned findings into a prioritized roadmap with product managers.",
+     "Designed the iOS and Android booking app from wireframes to high-fidelity prototypes."
+    ],
+    "engine": "template"
+   }
+  },
+  "product-designer/j08": {
+   "match": {
+    "score": 100,
+    "verdict": "strong",
+    "summary": "Meets 5 of 5 requirements.",
+    "met": [
+     {
+      "requirement": "3+ years designing mobile apps for iOS and Android",
+      "evidence": "Designed the iOS and Android booking app from wireframes to high-fidelity prototypes",
+      "experience": "Product Designer at Waypoint Travel"
+     },
+     {
+      "requirement": "Wireframing and interactive prototyping",
+      "evidence": "Designed the iOS and Android booking app from wireframes to high-fidelity prototypes",
+      "experience": "Product Designer at Waypoint Travel"
+     },
+     {
+      "requirement": "Fluent in Figma",
+      "evidence": "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%",
+      "experience": "Senior Product Designer at Brightcart"
+     },
+     {
+      "requirement": "Clear UX writing for small screens",
+      "evidence": "Partnered with engineers to ship 25+ features, writing interaction specs and UX copy",
+      "experience": "Product Designer at Waypoint Travel"
+     },
+     {
+      "requirement": "Experience partnering with engineers through launch",
+      "evidence": "Partnered with engineers to ship 25+ features, writing interaction specs and UX copy",
+      "experience": "Product Designer at Waypoint Travel"
+     }
+    ],
+    "missing": [],
+    "notes": [
+     {
+      "ok": true,
+      "text": "New York, NY (hybrid), one of your locations."
+     },
+     {
+      "ok": true,
+      "text": "Pays $120k–$145k, meets your $130k floor."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Theo Grant",
+     "title": "Design Director"
+    },
+    "subject": "UX Designer, Mobile: Product designer",
+    "body": "Hi Theo,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the UX Designer, Mobile role at Fieldnote. Your posting asks for 3+ years designing mobile apps for iOS and Android; wireframing and interactive prototyping; fluent in Figma, and that's the work I do.\n\nMost relevant to what you're looking for: I designed the iOS and Android booking app from wireframes to high-fidelity prototypes, and I designed the iOS and Android booking app from wireframes to high-fidelity prototypes.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
+    "bullets": [
+     "Designed the iOS and Android booking app from wireframes to high-fidelity prototypes.",
+     "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.",
+     "Partnered with engineers to ship 25+ features, writing interaction specs and UX copy.",
+     "Built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance."
+    ],
+    "engine": "template"
+   }
+  },
+  "product-designer/j09": {
+   "match": {
+    "score": 0,
+    "verdict": "none",
+    "summary": "Meets 0 of 4 requirements.",
+    "met": [],
+    "missing": [
+     {
+      "requirement": "Brand identity work across print and packaging",
+      "note": null
+     },
+     {
+      "requirement": "Adobe Illustrator and Photoshop",
+      "note": null
+     },
+     {
+      "requirement": "Motion graphics in After Effects",
+      "note": null
+     },
+     {
+      "requirement": "Designing seasonal marketing campaigns",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": false,
+      "text": "Los Angeles, CA (on-site), outside your locations, and not remote."
+     },
+     {
+      "ok": false,
+      "text": "Pays $85k–$100k, below your $130k floor."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": null,
+    "subject": "Brand and Marketing Designer: Product designer",
+    "body": "Hi there,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Brand and Marketing Designer role at Saltwater Co..\n\nI've spent the last few years as Senior Product Designer at Brightcart.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
+    "bullets": [
+     "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.",
+     "Built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance.",
+     "Ran weekly user research sessions and turned findings into a prioritized roadmap with product managers.",
+     "Designed the iOS and Android booking app from wireframes to high-fidelity prototypes."
+    ],
+    "engine": "template"
+   }
+  },
+  "product-designer/j10": {
+   "match": {
+    "score": 60,
+    "verdict": "partial",
+    "summary": "Meets 3 of 5 requirements.",
+    "met": [
+     {
+      "requirement": "Deep Figma expertise, including component libraries and variables",
+      "evidence": "Used Figma, Design Systems, Usability Testing, Accessibility (6 years of experience in total)",
+      "experience": "Senior Product Designer at Brightcart"
+     },
+     {
+      "requirement": "Accessibility expertise (WCAG AA)",
+      "evidence": "Built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance",
+      "experience": "Senior Product Designer at Brightcart"
+     },
+     {
+      "requirement": "Experience working with engineers on React component libraries",
+      "evidence": "Product designer with 6 years designing web and mobile products",
+      "experience": null
+     }
+    ],
+    "missing": [
+     {
+      "requirement": "7+ years of product design, including 2+ years leading design systems",
+      "note": "About 6 years of experience; they ask for 7+."
+     },
+     {
+      "requirement": "Leading and mentoring a team of designers",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": true,
+      "text": "Remote."
+     },
+     {
+      "ok": true,
+      "text": "Pays $170k–$200k, meets your $130k floor."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Rachel Kim",
+     "title": "VP of Design"
+    },
+    "subject": "Design Systems Lead: Product designer",
+    "body": "Hi Rachel,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Design Systems Lead role at Atlas Bank. Your posting asks for deep Figma expertise, including component libraries and variables; accessibility expertise (WCAG AA); experience working with engineers on React component libraries, and that's the work I do.\n\nMost relevant to what you're looking for: I built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
+    "bullets": [
+     "Built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance.",
+     "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.",
+     "Ran weekly user research sessions and turned findings into a prioritized roadmap with product managers.",
+     "Designed the iOS and Android booking app from wireframes to high-fidelity prototypes."
+    ],
+    "engine": "template"
+   }
+  },
+  "product-designer/j11": {
+   "match": {
+    "score": 0,
+    "verdict": "none",
+    "summary": "Meets 0 of 5 requirements. The role is outside your target roles.",
+    "met": [],
+    "missing": [
+     {
+      "requirement": "Expert SQL",
+      "note": null
+     },
+     {
+      "requirement": "Production dbt projects",
+      "note": null
+     },
+     {
+      "requirement": "Snowflake",
+      "note": null
+     },
+     {
+      "requirement": "Data modeling for analytics (dimensional or similar)",
+      "note": null
+     },
+     {
+      "requirement": "Building dashboards in Looker or Tableau",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": true,
+      "text": "Remote."
+     },
+     {
+      "ok": true,
+      "text": "Pays $95/hour–$120/hour, meets your $63/hour floor."
+     },
+     {
+      "ok": false,
+      "text": "Contract role; you're looking for full-time work."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Owen Park",
+     "title": "Head of Data"
+    },
+    "subject": "Analytics Engineer (Contract): Product designer",
+    "body": "Hi Owen,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Analytics Engineer (Contract) role at Hearth Analytics.\n\nI've spent the last few years as Senior Product Designer at Brightcart.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
+    "bullets": [
+     "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.",
+     "Built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance.",
+     "Ran weekly user research sessions and turned findings into a prioritized roadmap with product managers.",
+     "Designed the iOS and Android booking app from wireframes to high-fidelity prototypes."
+    ],
+    "engine": "template"
+   }
+  },
+  "product-designer/j12": {
+   "match": {
+    "score": 8,
+    "verdict": "none",
+    "summary": "Meets 1 of 4 requirements and 0 of 1 nice-to-haves. The role is outside your target roles.",
+    "met": [
+     {
+      "requirement": "Comfortable working with business stakeholders",
+      "evidence": "Ran weekly user research sessions and turned findings into a prioritized roadmap with product managers",
+      "experience": "Senior Product Designer at Brightcart"
+     }
+    ],
+    "missing": [
+     {
+      "requirement": "Python for data pipelines",
+      "note": null
+     },
+     {
+      "requirement": "Orchestrating ETL with Airflow",
+      "note": null
+     },
+     {
+      "requirement": "Loading and modeling data in BigQuery",
+      "note": null
+     },
+     {
+      "requirement": "Experience with Stripe or HubSpot data",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": true,
+      "text": "Remote."
+     },
+     {
+      "ok": true,
+      "text": "Pays $85/hour–$110/hour, meets your $63/hour floor."
+     },
+     {
+      "ok": false,
+      "text": "Contract role; you're looking for full-time work."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Ines Duarte",
+     "title": "COO"
+    },
+    "subject": "Freelance Data Engineer, Airflow and BigQuery: Product designer",
+    "body": "Hi Ines,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Freelance Data Engineer, Airflow and BigQuery role at Kitewing. Your posting asks for comfortable working with business stakeholders, and that's the work I do.\n\nMost relevant to what you're looking for: I ran weekly user research sessions and turned findings into a prioritized roadmap with product managers.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
+    "bullets": [
+     "Ran weekly user research sessions and turned findings into a prioritized roadmap with product managers.",
+     "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.",
+     "Built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance.",
+     "Designed the iOS and Android booking app from wireframes to high-fidelity prototypes."
+    ],
+    "engine": "template"
+   }
+  },
+  "product-designer/j13": {
+   "match": {
+    "score": 11,
+    "verdict": "none",
+    "summary": "Meets 1 of 4 requirements. The role is outside your target roles.",
+    "met": [
+     {
+      "requirement": "Presenting findings to clinical leadership",
+      "evidence": "Ran weekly user research sessions and turned findings into a prioritized roadmap with product managers",
+      "experience": "Senior Product Designer at Brightcart"
+     }
+    ],
+    "missing": [
+     {
+      "requirement": "5+ years of SQL analysis",
+      "note": null
+     },
+     {
+      "requirement": "Tableau dashboards for operations teams",
+      "note": null
+     },
+     {
+      "requirement": "Experience with healthcare claims data",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": false,
+      "text": "Chicago, IL (on-site), outside your locations, and not remote."
+     },
+     {
+      "ok": true,
+      "text": "Pays $110k–$130k, meets your $130k floor."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Grace Liu",
+     "title": "Analytics Manager"
+    },
+    "subject": "Senior Data Analyst: Product designer",
+    "body": "Hi Grace,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Senior Data Analyst role at Meadowlark Health. Your posting asks for presenting findings to clinical leadership, and that's the work I do.\n\nMost relevant to what you're looking for: I ran weekly user research sessions and turned findings into a prioritized roadmap with product managers.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
+    "bullets": [
+     "Ran weekly user research sessions and turned findings into a prioritized roadmap with product managers.",
+     "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.",
+     "Built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance.",
+     "Designed the iOS and Android booking app from wireframes to high-fidelity prototypes."
+    ],
+    "engine": "template"
+   }
+  },
+  "product-designer/j14": {
+   "match": {
+    "score": 0,
+    "verdict": "none",
+    "summary": "Meets 0 of 4 requirements. The role is outside your target roles.",
+    "met": [],
+    "missing": [
+     {
+      "requirement": "Building Looker dashboards and LookML models",
+      "note": null
+     },
+     {
+      "requirement": "Strong SQL",
+      "note": null
+     },
+     {
+      "requirement": "Data modeling",
+      "note": null
+     },
+     {
+      "requirement": "Working with Snowflake or BigQuery",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": true,
+      "text": "Remote."
+     },
+     {
+      "ok": true,
+      "text": "Pays $120k–$140k, meets your $130k floor."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Ben Adler",
+     "title": "Director of Analytics"
+    },
+    "subject": "BI Developer, Looker: Product designer",
+    "body": "Hi Ben,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the BI Developer, Looker role at Tidewater Logistics.\n\nI've spent the last few years as Senior Product Designer at Brightcart.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
+    "bullets": [
+     "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.",
+     "Built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance.",
+     "Ran weekly user research sessions and turned findings into a prioritized roadmap with product managers.",
+     "Designed the iOS and Android booking app from wireframes to high-fidelity prototypes."
+    ],
+    "engine": "template"
+   }
+  },
+  "product-designer/j15": {
+   "match": {
+    "score": 0,
+    "verdict": "none",
+    "summary": "Meets 0 of 4 requirements. The role is outside your target roles.",
+    "met": [],
+    "missing": [
+     {
+      "requirement": "3+ years closing SaaS deals with a quota",
+      "note": null
+     },
+     {
+      "requirement": "Running a full sales cycle from discovery to negotiation",
+      "note": null
+     },
+     {
+      "requirement": "Salesforce for pipeline management",
+      "note": null
+     },
+     {
+      "requirement": "Selling to healthcare practices",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": true,
+      "text": "Remote."
+     },
+     {
+      "ok": false,
+      "text": "Pays $90k–$110k, below your $130k floor."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Carla Mendes",
+     "title": "VP of Sales"
+    },
+    "subject": "Account Executive, Mid-Market: Product designer",
+    "body": "Hi Carla,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Account Executive, Mid-Market role at Harborview Software.\n\nI've spent the last few years as Senior Product Designer at Brightcart.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
+    "bullets": [
+     "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.",
+     "Built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance.",
+     "Ran weekly user research sessions and turned findings into a prioritized roadmap with product managers.",
+     "Designed the iOS and Android booking app from wireframes to high-fidelity prototypes."
+    ],
+    "engine": "template"
+   }
+  },
+  "freelance-contractor/j01": {
+   "match": {
+    "score": 14,
+    "verdict": "none",
+    "summary": "Meets 1 of 5 requirements and 0 of 2 nice-to-haves.",
+    "met": [
+     {
+      "requirement": "5+ years of professional software engineering experience",
+      "evidence": "Independent Analytics Engineer at Morgan Data Consulting (12 years of experience in total)",
+      "experience": "Independent Analytics Engineer at Morgan Data Consulting"
+     }
+    ],
+    "missing": [
+     {
+      "requirement": "Strong TypeScript and React skills",
+      "note": null
+     },
+     {
+      "requirement": "Experience building Node.js services and REST or GraphQL APIs",
+      "note": null
+     },
+     {
+      "requirement": "Solid PostgreSQL experience, including schema design and migrations",
+      "note": null
+     },
+     {
+      "requirement": "Experience deploying to AWS",
+      "note": null
+     },
+     {
+      "requirement": "Experience mentoring other engineers",
+      "note": null
+     },
+     {
+      "requirement": "Background in healthcare or billing products",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": true,
+      "text": "Remote, as you prefer."
+     },
+     {
+      "ok": true,
+      "text": "Pays $160k–$190k, meets your $187k floor."
+     },
+     {
+      "ok": false,
+      "text": "Full-time role; you're looking for contract work."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Dana Whitfield",
+     "title": "Engineering Manager"
+    },
+    "subject": "Senior Full-Stack Engineer: Freelance data and analytics engineer, 9 years in SQL, dbt and",
+    "body": "Hi Dana,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Senior Full-Stack Engineer role at Harborview Software. Your posting asks for 5+ years of professional software engineering experience, and that's the work I do.\n\nI've spent the last few years as Independent Analytics Engineer at Morgan Data Consulting.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
+    "bullets": [
+     "Built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting.",
+     "Designed data models and Looker dashboards used weekly by executive teams.",
+     "Migrated a client's nightly ETL from cron scripts to Airflow, cutting failures from weekly to rare.",
+     "Wrote Python pipelines that load Stripe, HubSpot and product events into BigQuery."
+    ],
+    "engine": "template"
+   }
+  },
+  "freelance-contractor/j02": {
+   "match": {
+    "score": 0,
+    "verdict": "none",
+    "summary": "Meets 0 of 5 requirements and 0 of 2 nice-to-haves.",
+    "met": [],
+    "missing": [
+     {
+      "requirement": "4+ years building backend services in Node.js or Go",
+      "note": null
+     },
+     {
+      "requirement": "PostgreSQL schema design for financial data",
+      "note": null
+     },
+     {
+      "requirement": "Designing REST or GraphQL APIs used by external developers",
+      "note": null
+     },
+     {
+      "requirement": "Experience with billing, invoicing or multi-currency payment systems",
+      "note": null
+     },
+     {
+      "requirement": "Writing automated tests and owning services in production",
+      "note": null
+     },
+     {
+      "requirement": "Kafka or another event streaming system",
+      "note": null
+     },
+     {
+      "requirement": "AWS Lambda",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": true,
+      "text": "Remote, as you prefer."
+     },
+     {
+      "ok": false,
+      "text": "Pays $155k–$180k, below your $187k floor."
+     },
+     {
+      "ok": false,
+      "text": "Full-time role; you're looking for contract work."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Luis Ortega",
+     "title": "Head of Engineering"
+    },
+    "subject": "Backend Engineer, Payments: Freelance data and analytics engineer, 9 years in SQL, dbt and",
+    "body": "Hi Luis,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Backend Engineer, Payments role at Fernpay.\n\nI've spent the last few years as Independent Analytics Engineer at Morgan Data Consulting.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
+    "bullets": [
+     "Built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting.",
+     "Designed data models and Looker dashboards used weekly by executive teams.",
+     "Migrated a client's nightly ETL from cron scripts to Airflow, cutting failures from weekly to rare.",
+     "Wrote Python pipelines that load Stripe, HubSpot and product events into BigQuery."
+    ],
+    "engine": "template"
+   }
+  },
+  "freelance-contractor/j03": {
+   "match": {
+    "score": 0,
+    "verdict": "none",
+    "summary": "Meets 0 of 5 requirements and 0 of 1 nice-to-haves.",
+    "met": [],
+    "missing": [
+     {
+      "requirement": "10+ years of infrastructure or platform engineering",
+      "note": null
+     },
+     {
+      "requirement": "Deep Kubernetes experience operating large multi-tenant clusters",
+      "note": null
+     },
+     {
+      "requirement": "Infrastructure as code with Terraform",
+      "note": null
+     },
+     {
+      "requirement": "Production Go programming",
+      "note": null
+     },
+     {
+      "requirement": "SRE practices: on-call, incident response, capacity planning",
+      "note": null
+     },
+     {
+      "requirement": "Service mesh experience (Istio or Linkerd)",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": false,
+      "text": "Not remote (San Francisco, CA (on-site)); you want remote work only."
+     },
+     {
+      "ok": true,
+      "text": "Pays $210k–$250k, meets your $187k floor."
+     },
+     {
+      "ok": false,
+      "text": "Full-time role; you're looking for contract work."
+     },
+     {
+      "ok": false,
+      "text": "Mentions \"on-site\", which you want to avoid."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Priya Raman",
+     "title": "Director of Infrastructure"
+    },
+    "subject": "Staff Platform Engineer, Kubernetes: Freelance data and analytics engineer, 9 years in SQL",
+    "body": "Hi Priya,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Staff Platform Engineer, Kubernetes role at Gridstack.\n\nI've spent the last few years as Independent Analytics Engineer at Morgan Data Consulting.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
+    "bullets": [
+     "Built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting.",
+     "Designed data models and Looker dashboards used weekly by executive teams.",
+     "Migrated a client's nightly ETL from cron scripts to Airflow, cutting failures from weekly to rare.",
+     "Wrote Python pipelines that load Stripe, HubSpot and product events into BigQuery."
+    ],
+    "engine": "template"
+   }
+  },
+  "freelance-contractor/j04": {
+   "match": {
+    "score": 0,
+    "verdict": "none",
+    "summary": "Meets 0 of 4 requirements and 0 of 2 nice-to-haves.",
+    "met": [],
+    "missing": [
+     {
+      "requirement": "3+ years building web products with React or Next.js",
+      "note": null
+     },
+     {
+      "requirement": "Comfortable with Node.js on the server",
+      "note": null
+     },
+     {
+      "requirement": "Product sense: you talk to users and shape what you build",
+      "note": null
+     },
+     {
+      "requirement": "Work closely with designers on interaction details",
+      "note": null
+     },
+     {
+      "requirement": "PostgreSQL",
+      "note": null
+     },
+     {
+      "requirement": "Experience at an early-stage startup",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": false,
+      "text": "Not remote (Denver, CO (hybrid)); you want remote work only."
+     },
+     {
+      "ok": false,
+      "text": "Pays $140k–$165k, below your $187k floor."
+     },
+     {
+      "ok": false,
+      "text": "Full-time role; you're looking for contract work."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Sam Okafor",
+     "title": "CTO"
+    },
+    "subject": "Product Engineer: Freelance data and analytics engineer, 9 years in SQL, dbt and BI",
+    "body": "Hi Sam,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Product Engineer role at Lumen Notes.\n\nI've spent the last few years as Independent Analytics Engineer at Morgan Data Consulting.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
+    "bullets": [
+     "Built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting.",
+     "Designed data models and Looker dashboards used weekly by executive teams.",
+     "Migrated a client's nightly ETL from cron scripts to Airflow, cutting failures from weekly to rare.",
+     "Wrote Python pipelines that load Stripe, HubSpot and product events into BigQuery."
+    ],
+    "engine": "template"
+   }
+  },
+  "freelance-contractor/j05": {
+   "match": {
+    "score": 0,
+    "verdict": "none",
+    "summary": "Meets 0 of 5 requirements.",
+    "met": [],
+    "missing": [
+     {
+      "requirement": "Expert React and TypeScript",
+      "note": null
+     },
+     {
+      "requirement": "Building accessible components that meet WCAG AA",
+      "note": null
+     },
+     {
+      "requirement": "Experience with design systems and Storybook",
+      "note": null
+     },
+     {
+      "requirement": "Next.js experience",
+      "note": null
+     },
+     {
+      "requirement": "Writing tests for UI components",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": true,
+      "text": "Remote, as you prefer."
+     },
+     {
+      "ok": true,
+      "text": "Pays $85/hour–$100/hour, meets your $90/hour floor."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Hannah Lee",
+     "title": "Design Systems Manager"
+    },
+    "subject": "Frontend Engineer (6-month contract): Freelance data and analytics engineer, 9 years in SQ",
+    "body": "Hi Hannah,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Frontend Engineer (6-month contract) role at Quillworks.\n\nI've spent the last few years as Independent Analytics Engineer at Morgan Data Consulting.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
+    "bullets": [
+     "Built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting.",
+     "Designed data models and Looker dashboards used weekly by executive teams.",
+     "Migrated a client's nightly ETL from cron scripts to Airflow, cutting failures from weekly to rare.",
+     "Wrote Python pipelines that load Stripe, HubSpot and product events into BigQuery."
+    ],
+    "engine": "template"
+   }
+  },
+  "freelance-contractor/j06": {
+   "match": {
+    "score": 0,
+    "verdict": "none",
+    "summary": "Meets 0 of 4 requirements.",
+    "met": [],
+    "missing": [
+     {
+      "requirement": "3+ years training deep learning models with PyTorch",
+      "note": null
+     },
+     {
+      "requirement": "Experience fine-tuning large language models",
+      "note": null
+     },
+     {
+      "requirement": "Distributed training on multi-GPU clusters with CUDA",
+      "note": null
+     },
+     {
+      "requirement": "Strong Python and ML research background, published work a plus",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": true,
+      "text": "Remote, as you prefer."
+     },
+     {
+      "ok": true,
+      "text": "Pays $180k–$220k, meets your $187k floor."
+     },
+     {
+      "ok": false,
+      "text": "Full-time role; you're looking for contract work."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Marcus Hale",
+     "title": "Research Lead"
+    },
+    "subject": "Machine Learning Engineer, LLM Training: Freelance data and analytics engineer, 9 years in",
+    "body": "Hi Marcus,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Machine Learning Engineer, LLM Training role at Cobalt AI.\n\nI've spent the last few years as Independent Analytics Engineer at Morgan Data Consulting.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
+    "bullets": [
+     "Built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting.",
+     "Designed data models and Looker dashboards used weekly by executive teams.",
+     "Migrated a client's nightly ETL from cron scripts to Airflow, cutting failures from weekly to rare.",
+     "Wrote Python pipelines that load Stripe, HubSpot and product events into BigQuery."
+    ],
+    "engine": "template"
+   }
+  },
+  "freelance-contractor/j07": {
+   "match": {
+    "score": 5,
+    "verdict": "none",
+    "summary": "Meets 1 of 5 requirements and 0 of 1 nice-to-haves. The role is outside your target roles.",
+    "met": [
+     {
+      "requirement": "5+ years of product design experience",
+      "evidence": "Designed data models and Looker dashboards used weekly by executive teams",
+      "experience": "Independent Analytics Engineer at Morgan Data Consulting"
+     }
+    ],
+    "missing": [
+     {
+      "requirement": "Expert in Figma, including prototyping",
+      "note": null
+     },
+     {
+      "requirement": "Experience running user research and usability testing",
+      "note": null
+     },
+     {
+      "requirement": "Built or maintained a design system",
+      "note": null
+     },
+     {
+      "requirement": "Designs for accessibility from the start",
+      "note": null
+     },
+     {
+      "requirement": "Fintech experience",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": true,
+      "text": "Remote, as you prefer."
+     },
+     {
+      "ok": false,
+      "text": "Pays $140k–$165k, below your $187k floor."
+     },
+     {
+      "ok": false,
+      "text": "Full-time role; you're looking for contract work."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Elena Novak",
+     "title": "Head of Design"
+    },
+    "subject": "Senior Product Designer: Freelance data and analytics engineer, 9 years in SQL, dbt and BI",
+    "body": "Hi Elena,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Senior Product Designer role at Brightloop. Your posting asks for 5+ years of product design experience, and that's the work I do.\n\nMost relevant to what you're looking for: I designed data models and Looker dashboards used weekly by executive teams.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
+    "bullets": [
+     "Designed data models and Looker dashboards used weekly by executive teams.",
+     "Built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting.",
+     "Migrated a client's nightly ETL from cron scripts to Airflow, cutting failures from weekly to rare.",
+     "Wrote Python pipelines that load Stripe, HubSpot and product events into BigQuery."
+    ],
+    "engine": "template"
+   }
+  },
+  "freelance-contractor/j08": {
+   "match": {
+    "score": 0,
+    "verdict": "none",
+    "summary": "Meets 0 of 5 requirements. The role is outside your target roles.",
+    "met": [],
+    "missing": [
+     {
+      "requirement": "3+ years designing mobile apps for iOS and Android",
+      "note": null
+     },
+     {
+      "requirement": "Wireframing and interactive prototyping",
+      "note": null
+     },
+     {
+      "requirement": "Fluent in Figma",
+      "note": null
+     },
+     {
+      "requirement": "Clear UX writing for small screens",
+      "note": null
+     },
+     {
+      "requirement": "Experience partnering with engineers through launch",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": false,
+      "text": "Not remote (New York, NY (hybrid)); you want remote work only."
+     },
+     {
+      "ok": false,
+      "text": "Pays $120k–$145k, below your $187k floor."
+     },
+     {
+      "ok": false,
+      "text": "Full-time role; you're looking for contract work."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Theo Grant",
+     "title": "Design Director"
+    },
+    "subject": "UX Designer, Mobile: Freelance data and analytics engineer, 9 years in SQL, dbt and BI",
+    "body": "Hi Theo,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the UX Designer, Mobile role at Fieldnote.\n\nI've spent the last few years as Independent Analytics Engineer at Morgan Data Consulting.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
+    "bullets": [
+     "Built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting.",
+     "Designed data models and Looker dashboards used weekly by executive teams.",
+     "Migrated a client's nightly ETL from cron scripts to Airflow, cutting failures from weekly to rare.",
+     "Wrote Python pipelines that load Stripe, HubSpot and product events into BigQuery."
+    ],
+    "engine": "template"
+   }
+  },
+  "freelance-contractor/j09": {
+   "match": {
+    "score": 0,
+    "verdict": "none",
+    "summary": "Meets 0 of 4 requirements. The role is outside your target roles.",
+    "met": [],
+    "missing": [
+     {
+      "requirement": "Brand identity work across print and packaging",
+      "note": null
+     },
+     {
+      "requirement": "Adobe Illustrator and Photoshop",
+      "note": null
+     },
+     {
+      "requirement": "Motion graphics in After Effects",
+      "note": null
+     },
+     {
+      "requirement": "Designing seasonal marketing campaigns",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": false,
+      "text": "Not remote (Los Angeles, CA (on-site)); you want remote work only."
+     },
+     {
+      "ok": false,
+      "text": "Pays $85k–$100k, below your $187k floor."
+     },
+     {
+      "ok": false,
+      "text": "Full-time role; you're looking for contract work."
+     },
+     {
+      "ok": false,
+      "text": "Mentions \"on-site\", which you want to avoid."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": null,
+    "subject": "Brand and Marketing Designer: Freelance data and analytics engineer, 9 years in SQL, dbt a",
+    "body": "Hi there,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Brand and Marketing Designer role at Saltwater Co..\n\nI've spent the last few years as Independent Analytics Engineer at Morgan Data Consulting.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
+    "bullets": [
+     "Built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting.",
+     "Designed data models and Looker dashboards used weekly by executive teams.",
+     "Migrated a client's nightly ETL from cron scripts to Airflow, cutting failures from weekly to rare.",
+     "Wrote Python pipelines that load Stripe, HubSpot and product events into BigQuery."
+    ],
+    "engine": "template"
+   }
+  },
+  "freelance-contractor/j10": {
+   "match": {
+    "score": 0,
+    "verdict": "none",
+    "summary": "Meets 0 of 5 requirements. The role is outside your target roles.",
+    "met": [],
+    "missing": [
+     {
+      "requirement": "7+ years of product design, including 2+ years leading design systems",
+      "note": null
+     },
+     {
+      "requirement": "Deep Figma expertise, including component libraries and variables",
+      "note": null
+     },
+     {
+      "requirement": "Accessibility expertise (WCAG AA)",
+      "note": null
+     },
+     {
+      "requirement": "Experience working with engineers on React component libraries",
+      "note": null
+     },
+     {
+      "requirement": "Leading and mentoring a team of designers",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": true,
+      "text": "Remote, as you prefer."
+     },
+     {
+      "ok": true,
+      "text": "Pays $170k–$200k, meets your $187k floor."
+     },
+     {
+      "ok": false,
+      "text": "Full-time role; you're looking for contract work."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Rachel Kim",
+     "title": "VP of Design"
+    },
+    "subject": "Design Systems Lead: Freelance data and analytics engineer, 9 years in SQL, dbt and BI",
+    "body": "Hi Rachel,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Design Systems Lead role at Atlas Bank.\n\nI've spent the last few years as Independent Analytics Engineer at Morgan Data Consulting.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
+    "bullets": [
+     "Built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting.",
+     "Designed data models and Looker dashboards used weekly by executive teams.",
+     "Migrated a client's nightly ETL from cron scripts to Airflow, cutting failures from weekly to rare.",
+     "Wrote Python pipelines that load Stripe, HubSpot and product events into BigQuery."
+    ],
+    "engine": "template"
+   }
+  },
+  "freelance-contractor/j11": {
+   "match": {
+    "score": 100,
+    "verdict": "strong",
+    "summary": "Meets 5 of 5 requirements.",
+    "met": [
+     {
+      "requirement": "Expert SQL",
+      "evidence": "Owned SQL reporting and Tableau dashboards for a 200-store retail chain",
+      "experience": "Senior Data Analyst at Northwind Retail"
+     },
+     {
+      "requirement": "Production dbt projects",
+      "evidence": "Built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting",
+      "experience": "Independent Analytics Engineer at Morgan Data Consulting"
+     },
+     {
+      "requirement": "Snowflake",
+      "evidence": "Built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting",
+      "experience": "Independent Analytics Engineer at Morgan Data Consulting"
+     },
+     {
+      "requirement": "Data modeling for analytics (dimensional or similar)",
+      "evidence": "Designed data models and Looker dashboards used weekly by executive teams",
+      "experience": "Independent Analytics Engineer at Morgan Data Consulting"
+     },
+     {
+      "requirement": "Building dashboards in Looker or Tableau",
+      "evidence": "Designed data models and Looker dashboards used weekly by executive teams",
+      "experience": "Independent Analytics Engineer at Morgan Data Consulting"
+     }
+    ],
+    "missing": [],
+    "notes": [
+     {
+      "ok": true,
+      "text": "Remote, as you prefer."
+     },
+     {
+      "ok": true,
+      "text": "Pays $95/hour–$120/hour, meets your $90/hour floor."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Owen Park",
+     "title": "Head of Data"
+    },
+    "subject": "Analytics Engineer (Contract): Freelance data and analytics engineer, 9 years in SQL, dbt ",
+    "body": "Hi Owen,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Analytics Engineer (Contract) role at Hearth Analytics. Your posting asks for expert SQL; production dbt projects; snowflake, and that's the work I do.\n\nMost relevant to what you're looking for: I owned SQL reporting and Tableau dashboards for a 200-store retail chain, and I built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
+    "bullets": [
+     "Owned SQL reporting and Tableau dashboards for a 200-store retail chain.",
+     "Built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting.",
+     "Designed data models and Looker dashboards used weekly by executive teams.",
+     "Migrated a client's nightly ETL from cron scripts to Airflow, cutting failures from weekly to rare."
+    ],
+    "engine": "template"
+   }
+  },
+  "freelance-contractor/j12": {
+   "match": {
+    "score": 100,
+    "verdict": "strong",
+    "summary": "Meets 4 of 4 requirements and 1 of 1 nice-to-haves.",
+    "met": [
+     {
+      "requirement": "Python for data pipelines",
+      "evidence": "Wrote Python pipelines that load Stripe, HubSpot and product events into BigQuery",
+      "experience": "Independent Analytics Engineer at Morgan Data Consulting"
+     },
+     {
+      "requirement": "Orchestrating ETL with Airflow",
+      "evidence": "Migrated a client's nightly ETL from cron scripts to Airflow, cutting failures from weekly to rare",
+      "experience": "Independent Analytics Engineer at Morgan Data Consulting"
+     },
+     {
+      "requirement": "Loading and modeling data in BigQuery",
+      "evidence": "Skills: SQL, dbt, Python, Snowflake, BigQuery, Looker, Tableau, Airflow, Data Modeling, ETL",
+      "experience": null
+     },
+     {
+      "requirement": "Comfortable working with business stakeholders",
+      "evidence": "Designed data models and Looker dashboards used weekly by executive teams",
+      "experience": "Independent Analytics Engineer at Morgan Data Consulting"
+     },
+     {
+      "requirement": "Experience with Stripe or HubSpot data",
+      "evidence": "Wrote Python pipelines that load Stripe, HubSpot and product events into BigQuery",
+      "experience": "Independent Analytics Engineer at Morgan Data Consulting"
+     }
+    ],
+    "missing": [],
+    "notes": [
+     {
+      "ok": true,
+      "text": "Remote, as you prefer."
+     },
+     {
+      "ok": true,
+      "text": "Pays $85/hour–$110/hour, meets your $90/hour floor."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Ines Duarte",
+     "title": "COO"
+    },
+    "subject": "Freelance Data Engineer, Airflow and BigQuery: Freelance data and analytics engineer, 9 ye",
+    "body": "Hi Ines,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Freelance Data Engineer, Airflow and BigQuery role at Kitewing. Your posting asks for python for data pipelines; orchestrating ETL with Airflow; loading and modeling data in BigQuery, and that's the work I do.\n\nMost relevant to what you're looking for: I wrote Python pipelines that load Stripe, HubSpot and product events into BigQuery, and I migrated a client's nightly ETL from cron scripts to Airflow, cutting failures from weekly to rare.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
+    "bullets": [
+     "Wrote Python pipelines that load Stripe, HubSpot and product events into BigQuery.",
+     "Migrated a client's nightly ETL from cron scripts to Airflow, cutting failures from weekly to rare.",
+     "Designed data models and Looker dashboards used weekly by executive teams.",
+     "Built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting."
+    ],
+    "engine": "template"
+   }
+  },
+  "freelance-contractor/j13": {
+   "match": {
+    "score": 28,
+    "verdict": "none",
+    "summary": "Meets 3 of 4 requirements.",
+    "met": [
+     {
+      "requirement": "5+ years of SQL analysis",
+      "evidence": "Owned SQL reporting and Tableau dashboards for a 200-store retail chain",
+      "experience": "Senior Data Analyst at Northwind Retail"
+     },
+     {
+      "requirement": "Tableau dashboards for operations teams",
+      "evidence": "Owned SQL reporting and Tableau dashboards for a 200-store retail chain",
+      "experience": "Senior Data Analyst at Northwind Retail"
+     },
+     {
+      "requirement": "Presenting findings to clinical leadership",
+      "evidence": "Designed data models and Looker dashboards used weekly by executive teams",
+      "experience": "Independent Analytics Engineer at Morgan Data Consulting"
+     }
+    ],
+    "missing": [
+     {
+      "requirement": "Experience with healthcare claims data",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": false,
+      "text": "Not remote (Chicago, IL (on-site)); you want remote work only."
+     },
+     {
+      "ok": false,
+      "text": "Pays $110k–$130k, below your $187k floor."
+     },
+     {
+      "ok": false,
+      "text": "Full-time role; you're looking for contract work."
+     },
+     {
+      "ok": false,
+      "text": "Mentions \"on-site\", which you want to avoid."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Grace Liu",
+     "title": "Analytics Manager"
+    },
+    "subject": "Senior Data Analyst: Freelance data and analytics engineer, 9 years in SQL, dbt and BI",
+    "body": "Hi Grace,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Senior Data Analyst role at Meadowlark Health. Your posting asks for 5+ years of SQL analysis; tableau dashboards for operations teams; presenting findings to clinical leadership, and that's the work I do.\n\nMost relevant to what you're looking for: I owned SQL reporting and Tableau dashboards for a 200-store retail chain, and I owned SQL reporting and Tableau dashboards for a 200-store retail chain.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
+    "bullets": [
+     "Owned SQL reporting and Tableau dashboards for a 200-store retail chain.",
+     "Designed data models and Looker dashboards used weekly by executive teams.",
+     "Built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting.",
+     "Migrated a client's nightly ETL from cron scripts to Airflow, cutting failures from weekly to rare."
+    ],
+    "engine": "template"
+   }
+  },
+  "freelance-contractor/j14": {
+   "match": {
+    "score": 64,
+    "verdict": "partial",
+    "summary": "Meets 4 of 4 requirements.",
+    "met": [
+     {
+      "requirement": "Building Looker dashboards and LookML models",
+      "evidence": "Designed data models and Looker dashboards used weekly by executive teams",
+      "experience": "Independent Analytics Engineer at Morgan Data Consulting"
+     },
+     {
+      "requirement": "Strong SQL",
+      "evidence": "Owned SQL reporting and Tableau dashboards for a 200-store retail chain",
+      "experience": "Senior Data Analyst at Northwind Retail"
+     },
+     {
+      "requirement": "Data modeling",
+      "evidence": "Designed data models and Looker dashboards used weekly by executive teams",
+      "experience": "Independent Analytics Engineer at Morgan Data Consulting"
+     },
+     {
+      "requirement": "Working with Snowflake or BigQuery",
+      "evidence": "Used Snowflake, dbt, Looker, Airflow, Python, BigQuery (12 years of experience in total)",
+      "experience": "Independent Analytics Engineer at Morgan Data Consulting"
+     }
+    ],
+    "missing": [],
+    "notes": [
+     {
+      "ok": true,
+      "text": "Remote, as you prefer."
+     },
+     {
+      "ok": false,
+      "text": "Pays $120k–$140k, below your $187k floor."
+     },
+     {
+      "ok": false,
+      "text": "Full-time role; you're looking for contract work."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Ben Adler",
+     "title": "Director of Analytics"
+    },
+    "subject": "BI Developer, Looker: Freelance data and analytics engineer, 9 years in SQL, dbt and BI",
+    "body": "Hi Ben,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the BI Developer, Looker role at Tidewater Logistics. Your posting asks for building Looker dashboards and LookML models; strong SQL; data modeling, and that's the work I do.\n\nMost relevant to what you're looking for: I designed data models and Looker dashboards used weekly by executive teams, and I owned SQL reporting and Tableau dashboards for a 200-store retail chain.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
+    "bullets": [
+     "Designed data models and Looker dashboards used weekly by executive teams.",
+     "Owned SQL reporting and Tableau dashboards for a 200-store retail chain.",
+     "Built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting.",
+     "Migrated a client's nightly ETL from cron scripts to Airflow, cutting failures from weekly to rare."
+    ],
+    "engine": "template"
+   }
+  },
+  "freelance-contractor/j15": {
+   "match": {
+    "score": 7,
+    "verdict": "none",
+    "summary": "Meets 1 of 4 requirements. The role is outside your target roles.",
+    "met": [
+     {
+      "requirement": "Salesforce for pipeline management",
+      "evidence": "Migrated a client's nightly ETL from cron scripts to Airflow, cutting failures from weekly to rare",
+      "experience": "Independent Analytics Engineer at Morgan Data Consulting"
+     }
+    ],
+    "missing": [
+     {
+      "requirement": "3+ years closing SaaS deals with a quota",
+      "note": null
+     },
+     {
+      "requirement": "Running a full sales cycle from discovery to negotiation",
+      "note": null
+     },
+     {
+      "requirement": "Selling to healthcare practices",
+      "note": null
+     }
+    ],
+    "notes": [
+     {
+      "ok": true,
+      "text": "Remote, as you prefer."
+     },
+     {
+      "ok": false,
+      "text": "Pays $90k–$110k, below your $187k floor."
+     },
+     {
+      "ok": false,
+      "text": "Full-time role; you're looking for contract work."
+     }
+    ],
+    "engine": "keyword"
+   },
+   "draft": {
+    "to": {
+     "name": "Carla Mendes",
+     "title": "VP of Sales"
+    },
+    "subject": "Account Executive, Mid-Market: Freelance data and analytics engineer, 9 years in SQL, dbt ",
+    "body": "Hi Carla,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Account Executive, Mid-Market role at Harborview Software. Your posting asks for salesforce for pipeline management, and that's the work I do.\n\nMost relevant to what you're looking for: I migrated a client's nightly ETL from cron scripts to Airflow, cutting failures from weekly to rare.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
+    "bullets": [
+     "Migrated a client's nightly ETL from cron scripts to Airflow, cutting failures from weekly to rare.",
+     "Built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting.",
+     "Designed data models and Looker dashboards used weekly by executive teams.",
+     "Wrote Python pipelines that load Stripe, HubSpot and product events into BigQuery."
+    ],
+    "engine": "template"
+   }
+  }
+ }
+}

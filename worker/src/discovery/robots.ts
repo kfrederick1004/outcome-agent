@@ -15,7 +15,10 @@ export function robotsAllows(robotsTxt: string, path: string, agent = "outcome-a
     const field = m[1]!.toLowerCase();
     const value = m[2]!.trim();
     if (field === "user-agent") {
-      if (!current || !lastWasAgent) groups.push((current = { agents: [], rules: [] }));
+      if (!current || !lastWasAgent) {
+        current = { agents: [], rules: [] };
+        groups.push(current);
+      }
       current.agents.push(value.toLowerCase());
       lastWasAgent = true;
     } else if ((field === "allow" || field === "disallow") && current) {
