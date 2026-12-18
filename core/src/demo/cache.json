@@ -7,23 +7,23 @@
  "entries": {
   "fullstack-engineer/j01": {
    "match": {
-    "score": 100,
+    "score": 96,
     "verdict": "strong",
     "summary": "Meets 5 of 5 requirements and 2 of 2 nice-to-haves.",
     "met": [
      {
       "requirement": "5+ years of professional software engineering experience",
-      "evidence": "Senior Software Engineer at Ledgerline (9 years of experience in total)",
+      "evidence": "9 years of experience, including this role",
       "experience": "Senior Software Engineer at Ledgerline"
      },
      {
       "requirement": "Strong TypeScript and React skills",
-      "evidence": "Used TypeScript, React, Node.js, PostgreSQL, GraphQL, AWS (9 years of experience in total)",
+      "evidence": "Used TypeScript, React",
       "experience": "Senior Software Engineer at Ledgerline"
      },
      {
       "requirement": "Experience building Node.js services and REST or GraphQL APIs",
-      "evidence": "Skills: TypeScript, JavaScript, React, Next.js, Node.js, PostgreSQL, GraphQL, REST APIs, AWS, Docker, CI/CD, Testing",
+      "evidence": "Skills: Node.js, GraphQL, REST APIs",
       "experience": null
      },
      {
@@ -65,8 +65,8 @@
      "name": "Dana Whitfield",
      "title": "Engineering Manager"
     },
-    "subject": "Senior Full-Stack Engineer: Full-stack engineer",
-    "body": "Hi Dana,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Senior Full-Stack Engineer role at Harborview Software. Your posting asks for 5+ years of professional software engineering experience; strong TypeScript and React skills; experience building Node.js services and REST or GraphQL APIs, and that's the work I do.\n\nMost relevant to what you're looking for: I designed the PostgreSQL schema and migrations for multi-currency billing serving 4,000 business customers, and I built a GraphQL API gateway on AWS Lambda with end-to-end tests in CI, reducing production incidents by 40%.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
+    "subject": "Senior Full-Stack Engineer at Harborview Software: Maya Chen",
+    "body": "Hi Dana,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Senior Full-Stack Engineer role at Harborview Software. You're looking for strong TypeScript and React skills and experience building Node.js services and REST or GraphQL APIs, which is the work I do.\n\nMost relevant to what you're looking for: I designed the PostgreSQL schema and migrations for multi-currency billing serving 4,000 business customers, and I built a GraphQL API gateway on AWS Lambda with end-to-end tests in CI, reducing production incidents by 40%.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
     "bullets": [
      "Designed the PostgreSQL schema and migrations for multi-currency billing serving 4,000 business customers.",
      "Built a GraphQL API gateway on AWS Lambda with end-to-end tests in CI, reducing production incidents by 40%.",
@@ -78,10 +78,15 @@
   },
   "fullstack-engineer/j02": {
    "match": {
-    "score": 76,
+    "score": 93,
     "verdict": "strong",
-    "summary": "Meets 4 of 5 requirements and 1 of 2 nice-to-haves.",
+    "summary": "Meets 5 of 5 requirements and 1 of 2 nice-to-haves.",
     "met": [
+     {
+      "requirement": "4+ years building backend services in Node.js or Go",
+      "evidence": "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%",
+      "experience": "Senior Software Engineer at Ledgerline"
+     },
      {
       "requirement": "PostgreSQL schema design for financial data",
       "evidence": "Designed the PostgreSQL schema and migrations for multi-currency billing serving 4,000 business customers",
@@ -89,8 +94,8 @@
      },
      {
       "requirement": "Designing REST or GraphQL APIs used by external developers",
-      "evidence": "Skills: TypeScript, JavaScript, React, Next.js, Node.js, PostgreSQL, GraphQL, REST APIs, AWS, Docker, CI/CD, Testing",
-      "experience": null
+      "evidence": "Shipped patient scheduling features in a Next.js and REST API stack used by 120 clinics",
+      "experience": "Software Engineer at Trailhead Health"
      },
      {
       "requirement": "Experience with billing, invoicing or multi-currency payment systems",
@@ -109,10 +114,6 @@
      }
     ],
     "missing": [
-     {
-      "requirement": "4+ years building backend services in Node.js or Go",
-      "note": null
-     },
      {
       "requirement": "Kafka or another event streaming system",
       "note": null
@@ -135,13 +136,13 @@
      "name": "Luis Ortega",
      "title": "Head of Engineering"
     },
-    "subject": "Backend Engineer, Payments: Full-stack engineer",
-    "body": "Hi Luis,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Backend Engineer, Payments role at Fernpay. Your posting asks for postgreSQL schema design for financial data; designing REST or GraphQL APIs used by external developers; experience with billing, invoicing or multi-currency payment systems, and that's the work I do.\n\nMost relevant to what you're looking for: I designed the PostgreSQL schema and migrations for multi-currency billing serving 4,000 business customers, and I led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
+    "subject": "Backend Engineer, Payments at Fernpay: Maya Chen",
+    "body": "Hi Luis,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Backend Engineer, Payments role at Fernpay. You're looking for postgreSQL schema design for financial data and designing REST or GraphQL APIs used by external developers, which is the work I do.\n\nMost relevant to what you're looking for: I led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%, and I designed the PostgreSQL schema and migrations for multi-currency billing serving 4,000 business customers.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
     "bullets": [
-     "Designed the PostgreSQL schema and migrations for multi-currency billing serving 4,000 business customers.",
      "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.",
-     "Built a GraphQL API gateway on AWS Lambda with end-to-end tests in CI, reducing production incidents by 40%.",
-     "Partnered with designers and talked to users every sprint to shape new product features."
+     "Designed the PostgreSQL schema and migrations for multi-currency billing serving 4,000 business customers.",
+     "Shipped patient scheduling features in a Next.js and REST API stack used by 120 clinics.",
+     "Built a GraphQL API gateway on AWS Lambda with end-to-end tests in CI, reducing production incidents by 40%."
     ],
     "engine": "template"
    }
@@ -195,7 +196,7 @@
      "name": "Priya Raman",
      "title": "Director of Infrastructure"
     },
-    "subject": "Staff Platform Engineer, Kubernetes: Full-stack engineer",
+    "subject": "Staff Platform Engineer, Kubernetes at Gridstack: Maya Chen",
     "body": "Hi Priya,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Staff Platform Engineer, Kubernetes role at Gridstack.\n\nI've spent the last few years as Senior Software Engineer at Ledgerline.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
     "bullets": [
      "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.",
@@ -214,8 +215,8 @@
     "met": [
      {
       "requirement": "3+ years building web products with React or Next.js",
-      "evidence": "Skills: TypeScript, JavaScript, React, Next.js, Node.js, PostgreSQL, GraphQL, REST APIs, AWS, Docker, CI/CD, Testing",
-      "experience": null
+      "evidence": "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%",
+      "experience": "Senior Software Engineer at Ledgerline"
      },
      {
       "requirement": "Comfortable with Node.js on the server",
@@ -260,8 +261,8 @@
      "name": "Sam Okafor",
      "title": "CTO"
     },
-    "subject": "Product Engineer: Full-stack engineer",
-    "body": "Hi Sam,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Product Engineer role at Lumen Notes. Your posting asks for 3+ years building web products with React or Next.js; comfortable with Node.js on the server; product sense: you talk to users and shape what you build, and that's the work I do.\n\nMost relevant to what you're looking for: I led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%, and I partnered with designers and talked to users every sprint to shape new product features.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
+    "subject": "Product Engineer at Lumen Notes: Maya Chen",
+    "body": "Hi Sam,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Product Engineer role at Lumen Notes. You're looking for comfortable with Node.js on the server and product sense: you talk to users and shape what you build, which is the work I do.\n\nMost relevant to what you're looking for: I led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%, and I led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
     "bullets": [
      "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.",
      "Partnered with designers and talked to users every sprint to shape new product features.",
@@ -279,7 +280,7 @@
     "met": [
      {
       "requirement": "Expert React and TypeScript",
-      "evidence": "Used TypeScript, React, Node.js, PostgreSQL, GraphQL, AWS (9 years of experience in total)",
+      "evidence": "Used TypeScript, React",
       "experience": "Senior Software Engineer at Ledgerline"
      },
      {
@@ -324,8 +325,8 @@
      "name": "Hannah Lee",
      "title": "Design Systems Manager"
     },
-    "subject": "Frontend Engineer (6-month contract): Full-stack engineer",
-    "body": "Hi Hannah,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Frontend Engineer (6-month contract) role at Quillworks. Your posting asks for expert React and TypeScript; next.js experience; writing tests for UI components, and that's the work I do.\n\nMost relevant to what you're looking for: I shipped patient scheduling features in a Next.js and REST API stack used by 120 clinics, and I built a GraphQL API gateway on AWS Lambda with end-to-end tests in CI, reducing production incidents by 40%.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
+    "subject": "Frontend Engineer (6-month contract) at Quillworks: Maya Chen",
+    "body": "Hi Hannah,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Frontend Engineer (6-month contract) role at Quillworks. You're looking for expert React and TypeScript and next.js experience, which is the work I do.\n\nMost relevant to what you're looking for: I shipped patient scheduling features in a Next.js and REST API stack used by 120 clinics, and I built a GraphQL API gateway on AWS Lambda with end-to-end tests in CI, reducing production incidents by 40%.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
     "bullets": [
      "Shipped patient scheduling features in a Next.js and REST API stack used by 120 clinics.",
      "Built a GraphQL API gateway on AWS Lambda with end-to-end tests in CI, reducing production incidents by 40%.",
@@ -376,7 +377,7 @@
      "name": "Marcus Hale",
      "title": "Research Lead"
     },
-    "subject": "Machine Learning Engineer, LLM Training: Full-stack engineer",
+    "subject": "Machine Learning Engineer, LLM Training at Cobalt AI: Maya Chen",
     "body": "Hi Marcus,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Machine Learning Engineer, LLM Training role at Cobalt AI.\n\nI've spent the last few years as Senior Software Engineer at Ledgerline.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
     "bullets": [
      "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.",
@@ -438,8 +439,8 @@
      "name": "Elena Novak",
      "title": "Head of Design"
     },
-    "subject": "Senior Product Designer: Full-stack engineer",
-    "body": "Hi Elena,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Senior Product Designer role at Brightloop. Your posting asks for 5+ years of product design experience, and that's the work I do.\n\nMost relevant to what you're looking for: I partnered with designers and talked to users every sprint to shape new product features.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
+    "subject": "Senior Product Designer at Brightloop: Maya Chen",
+    "body": "Hi Elena,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Senior Product Designer role at Brightloop.\n\nMost relevant to what you're looking for: I partnered with designers and talked to users every sprint to shape new product features.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
     "bullets": [
      "Partnered with designers and talked to users every sprint to shape new product features.",
      "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.",
@@ -496,8 +497,8 @@
      "name": "Theo Grant",
      "title": "Design Director"
     },
-    "subject": "UX Designer, Mobile: Full-stack engineer",
-    "body": "Hi Theo,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the UX Designer, Mobile role at Fieldnote. Your posting asks for experience partnering with engineers through launch, and that's the work I do.\n\nMost relevant to what you're looking for: I led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
+    "subject": "UX Designer, Mobile at Fieldnote: Maya Chen",
+    "body": "Hi Theo,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the UX Designer, Mobile role at Fieldnote. You're looking for experience partnering with engineers through launch, which is the work I do.\n\nMost relevant to what you're looking for: I led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
     "bullets": [
      "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.",
      "Designed the PostgreSQL schema and migrations for multi-currency billing serving 4,000 business customers.",
@@ -545,7 +546,7 @@
    },
    "draft": {
     "to": null,
-    "subject": "Brand and Marketing Designer: Full-stack engineer",
+    "subject": "Brand and Marketing Designer at Saltwater Co.: Maya Chen",
     "body": "Hi there,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Brand and Marketing Designer role at Saltwater Co..\n\nI've spent the last few years as Senior Software Engineer at Ledgerline.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
     "bullets": [
      "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.",
@@ -604,8 +605,8 @@
      "name": "Rachel Kim",
      "title": "VP of Design"
     },
-    "subject": "Design Systems Lead: Full-stack engineer",
-    "body": "Hi Rachel,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Design Systems Lead role at Atlas Bank. Your posting asks for experience working with engineers on React component libraries; leading and mentoring a team of designers, and that's the work I do.\n\nMost relevant to what you're looking for: I led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%, and I mentored two junior engineers through code review and pairing.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
+    "subject": "Design Systems Lead at Atlas Bank: Maya Chen",
+    "body": "Hi Rachel,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Design Systems Lead role at Atlas Bank. You're looking for experience working with engineers on React component libraries and leading and mentoring a team of designers, which is the work I do.\n\nMost relevant to what you're looking for: I led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%, and I mentored two junior engineers through code review and pairing.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
     "bullets": [
      "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.",
      "Mentored two junior engineers through code review and pairing.",
@@ -664,7 +665,7 @@
      "name": "Owen Park",
      "title": "Head of Data"
     },
-    "subject": "Analytics Engineer (Contract): Full-stack engineer",
+    "subject": "Analytics Engineer (Contract) at Hearth Analytics: Maya Chen",
     "body": "Hi Owen,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Analytics Engineer (Contract) role at Hearth Analytics.\n\nI've spent the last few years as Senior Software Engineer at Ledgerline.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
     "bullets": [
      "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.",
@@ -727,8 +728,8 @@
      "name": "Ines Duarte",
      "title": "COO"
     },
-    "subject": "Freelance Data Engineer, Airflow and BigQuery: Full-stack engineer",
-    "body": "Hi Ines,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Freelance Data Engineer, Airflow and BigQuery role at Kitewing. Your posting asks for python for data pipelines; orchestrating ETL with Airflow, and that's the work I do.\n\nMost relevant to what you're looking for: I introduced Docker-based local environments and a GitHub Actions CI/CD pipeline, and I introduced Docker-based local environments and a GitHub Actions CI/CD pipeline.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
+    "subject": "Freelance Data Engineer, Airflow and BigQuery at Kitewing: Maya Chen",
+    "body": "Hi Ines,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Freelance Data Engineer, Airflow and BigQuery role at Kitewing. You're looking for python for data pipelines and orchestrating ETL with Airflow, which is the work I do.\n\nMost relevant to what you're looking for: I introduced Docker-based local environments and a GitHub Actions CI/CD pipeline, and I introduced Docker-based local environments and a GitHub Actions CI/CD pipeline.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
     "bullets": [
      "Introduced Docker-based local environments and a GitHub Actions CI/CD pipeline.",
      "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.",
@@ -779,7 +780,7 @@
      "name": "Grace Liu",
      "title": "Analytics Manager"
     },
-    "subject": "Senior Data Analyst: Full-stack engineer",
+    "subject": "Senior Data Analyst at Meadowlark Health: Maya Chen",
     "body": "Hi Grace,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Senior Data Analyst role at Meadowlark Health.\n\nI've spent the last few years as Senior Software Engineer at Ledgerline.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
     "bullets": [
      "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.",
@@ -831,7 +832,7 @@
      "name": "Ben Adler",
      "title": "Director of Analytics"
     },
-    "subject": "BI Developer, Looker: Full-stack engineer",
+    "subject": "BI Developer, Looker at Tidewater Logistics: Maya Chen",
     "body": "Hi Ben,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the BI Developer, Looker role at Tidewater Logistics.\n\nI've spent the last few years as Senior Software Engineer at Ledgerline.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
     "bullets": [
      "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.",
@@ -885,8 +886,8 @@
      "name": "Carla Mendes",
      "title": "VP of Sales"
     },
-    "subject": "Account Executive, Mid-Market: Full-stack engineer",
-    "body": "Hi Carla,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Account Executive, Mid-Market role at Harborview Software. Your posting asks for salesforce for pipeline management, and that's the work I do.\n\nMost relevant to what you're looking for: I introduced Docker-based local environments and a GitHub Actions CI/CD pipeline.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
+    "subject": "Account Executive, Mid-Market at Harborview Software: Maya Chen",
+    "body": "Hi Carla,\n\nI'm Maya Chen, full-stack engineer with 7 years building B2B SaaS products. I'm interested in the Account Executive, Mid-Market role at Harborview Software. You're looking for salesforce for pipeline management, which is the work I do.\n\nMost relevant to what you're looking for: I introduced Docker-based local environments and a GitHub Actions CI/CD pipeline.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nMaya",
     "bullets": [
      "Introduced Docker-based local environments and a GitHub Actions CI/CD pipeline.",
      "Led a team of 3 engineers rebuilding the invoicing product in React and Node.js, cutting page load time by 60%.",
@@ -951,8 +952,8 @@
      "name": "Dana Whitfield",
      "title": "Engineering Manager"
     },
-    "subject": "Senior Full-Stack Engineer: Product designer",
-    "body": "Hi Dana,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Senior Full-Stack Engineer role at Harborview Software. Your posting asks for 5+ years of professional software engineering experience, and that's the work I do.\n\nMost relevant to what you're looking for: I partnered with engineers to ship 25+ features, writing interaction specs and UX copy.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
+    "subject": "Senior Full-Stack Engineer at Harborview Software: Jordan Rivera",
+    "body": "Hi Dana,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Senior Full-Stack Engineer role at Harborview Software.\n\nMost relevant to what you're looking for: I partnered with engineers to ship 25+ features, writing interaction specs and UX copy.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
     "bullets": [
      "Partnered with engineers to ship 25+ features, writing interaction specs and UX copy.",
      "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.",
@@ -1017,8 +1018,8 @@
      "name": "Luis Ortega",
      "title": "Head of Engineering"
     },
-    "subject": "Backend Engineer, Payments: Product designer",
-    "body": "Hi Luis,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Backend Engineer, Payments role at Fernpay. Your posting asks for writing automated tests and owning services in production, and that's the work I do.\n\nMost relevant to what you're looking for: I redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
+    "subject": "Backend Engineer, Payments at Fernpay: Jordan Rivera",
+    "body": "Hi Luis,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Backend Engineer, Payments role at Fernpay. You're looking for writing automated tests and owning services in production, which is the work I do.\n\nMost relevant to what you're looking for: I redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
     "bullets": [
      "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.",
      "Built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance.",
@@ -1077,7 +1078,7 @@
      "name": "Priya Raman",
      "title": "Director of Infrastructure"
     },
-    "subject": "Staff Platform Engineer, Kubernetes: Product designer",
+    "subject": "Staff Platform Engineer, Kubernetes at Gridstack: Jordan Rivera",
     "body": "Hi Priya,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Staff Platform Engineer, Kubernetes role at Gridstack.\n\nI've spent the last few years as Senior Product Designer at Brightcart.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
     "bullets": [
      "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.",
@@ -1139,8 +1140,8 @@
      "name": "Sam Okafor",
      "title": "CTO"
     },
-    "subject": "Product Engineer: Product designer",
-    "body": "Hi Sam,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Product Engineer role at Lumen Notes. Your posting asks for work closely with designers on interaction details, and that's the work I do.\n\nI've spent the last few years as Senior Product Designer at Brightcart.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
+    "subject": "Product Engineer at Lumen Notes: Jordan Rivera",
+    "body": "Hi Sam,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Product Engineer role at Lumen Notes. You're looking for work closely with designers on interaction details, which is the work I do.\n\nI've spent the last few years as Senior Product Designer at Brightcart.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
     "bullets": [
      "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.",
      "Built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance.",
@@ -1203,8 +1204,8 @@
      "name": "Hannah Lee",
      "title": "Design Systems Manager"
     },
-    "subject": "Frontend Engineer (6-month contract): Product designer",
-    "body": "Hi Hannah,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Frontend Engineer (6-month contract) role at Quillworks. Your posting asks for building accessible components that meet WCAG AA; experience with design systems and Storybook; writing tests for UI components, and that's the work I do.\n\nMost relevant to what you're looking for: I built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance, and I built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
+    "subject": "Frontend Engineer (6-month contract) at Quillworks: Jordan Rivera",
+    "body": "Hi Hannah,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Frontend Engineer (6-month contract) role at Quillworks. You're looking for building accessible components that meet WCAG AA and experience with design systems and Storybook, which is the work I do.\n\nMost relevant to what you're looking for: I built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance, and I built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
     "bullets": [
      "Built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance.",
      "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.",
@@ -1255,7 +1256,7 @@
      "name": "Marcus Hale",
      "title": "Research Lead"
     },
-    "subject": "Machine Learning Engineer, LLM Training: Product designer",
+    "subject": "Machine Learning Engineer, LLM Training at Cobalt AI: Jordan Rivera",
     "body": "Hi Marcus,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Machine Learning Engineer, LLM Training role at Cobalt AI.\n\nI've spent the last few years as Senior Product Designer at Brightcart.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
     "bullets": [
      "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.",
@@ -1274,17 +1275,17 @@
     "met": [
      {
       "requirement": "5+ years of product design experience",
-      "evidence": "Senior Product Designer at Brightcart (6 years of experience in total)",
+      "evidence": "6 years of experience, including this role",
       "experience": "Senior Product Designer at Brightcart"
      },
      {
       "requirement": "Expert in Figma, including prototyping",
-      "evidence": "Skills: Figma, Prototyping, User Research, Usability Testing, Design Systems, Interaction Design, Accessibility, Wireframing, Mobile Design, UX Writing",
+      "evidence": "Skills: Figma, Prototyping",
       "experience": null
      },
      {
       "requirement": "Experience running user research and usability testing",
-      "evidence": "Skills: Figma, Prototyping, User Research, Usability Testing, Design Systems, Interaction Design, Accessibility, Wireframing, Mobile Design, UX Writing",
+      "evidence": "Skills: User Research, Usability Testing",
       "experience": null
      },
      {
@@ -1321,8 +1322,8 @@
      "name": "Elena Novak",
      "title": "Head of Design"
     },
-    "subject": "Senior Product Designer: Product designer",
-    "body": "Hi Elena,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Senior Product Designer role at Brightloop. Your posting asks for 5+ years of product design experience; expert in Figma, including prototyping; experience running user research and usability testing, and that's the work I do.\n\nMost relevant to what you're looking for: I built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
+    "subject": "Senior Product Designer at Brightloop: Jordan Rivera",
+    "body": "Hi Elena,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Senior Product Designer role at Brightloop. You're looking for expert in Figma, including prototyping and experience running user research and usability testing, which is the work I do.\n\nMost relevant to what you're looking for: I built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
     "bullets": [
      "Built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance.",
      "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.",
@@ -1334,7 +1335,7 @@
   },
   "product-designer/j08": {
    "match": {
-    "score": 100,
+    "score": 96,
     "verdict": "strong",
     "summary": "Meets 5 of 5 requirements.",
     "met": [
@@ -1382,8 +1383,8 @@
      "name": "Theo Grant",
      "title": "Design Director"
     },
-    "subject": "UX Designer, Mobile: Product designer",
-    "body": "Hi Theo,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the UX Designer, Mobile role at Fieldnote. Your posting asks for 3+ years designing mobile apps for iOS and Android; wireframing and interactive prototyping; fluent in Figma, and that's the work I do.\n\nMost relevant to what you're looking for: I designed the iOS and Android booking app from wireframes to high-fidelity prototypes, and I designed the iOS and Android booking app from wireframes to high-fidelity prototypes.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
+    "subject": "UX Designer, Mobile at Fieldnote: Jordan Rivera",
+    "body": "Hi Theo,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the UX Designer, Mobile role at Fieldnote. You're looking for wireframing and interactive prototyping and fluent in Figma, which is the work I do.\n\nMost relevant to what you're looking for: I designed the iOS and Android booking app from wireframes to high-fidelity prototypes, and I designed the iOS and Android booking app from wireframes to high-fidelity prototypes.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
     "bullets": [
      "Designed the iOS and Android booking app from wireframes to high-fidelity prototypes.",
      "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.",
@@ -1431,7 +1432,7 @@
    },
    "draft": {
     "to": null,
-    "subject": "Brand and Marketing Designer: Product designer",
+    "subject": "Brand and Marketing Designer at Saltwater Co.: Jordan Rivera",
     "body": "Hi there,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Brand and Marketing Designer role at Saltwater Co..\n\nI've spent the last few years as Senior Product Designer at Brightcart.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
     "bullets": [
      "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.",
@@ -1450,7 +1451,7 @@
     "met": [
      {
       "requirement": "Deep Figma expertise, including component libraries and variables",
-      "evidence": "Used Figma, Design Systems, Usability Testing, Accessibility (6 years of experience in total)",
+      "evidence": "Used Figma, Design Systems",
       "experience": "Senior Product Designer at Brightcart"
      },
      {
@@ -1491,8 +1492,8 @@
      "name": "Rachel Kim",
      "title": "VP of Design"
     },
-    "subject": "Design Systems Lead: Product designer",
-    "body": "Hi Rachel,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Design Systems Lead role at Atlas Bank. Your posting asks for deep Figma expertise, including component libraries and variables; accessibility expertise (WCAG AA); experience working with engineers on React component libraries, and that's the work I do.\n\nMost relevant to what you're looking for: I built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
+    "subject": "Design Systems Lead at Atlas Bank: Jordan Rivera",
+    "body": "Hi Rachel,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Design Systems Lead role at Atlas Bank. You're looking for deep Figma expertise, including component libraries and variables and accessibility expertise (WCAG AA), which is the work I do.\n\nMost relevant to what you're looking for: I built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
     "bullets": [
      "Built and maintain the company design system: 80 components with accessibility (WCAG AA) guidance.",
      "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.",
@@ -1551,7 +1552,7 @@
      "name": "Owen Park",
      "title": "Head of Data"
     },
-    "subject": "Analytics Engineer (Contract): Product designer",
+    "subject": "Analytics Engineer (Contract) at Hearth Analytics: Jordan Rivera",
     "body": "Hi Owen,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Analytics Engineer (Contract) role at Hearth Analytics.\n\nI've spent the last few years as Senior Product Designer at Brightcart.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
     "bullets": [
      "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.",
@@ -1613,8 +1614,8 @@
      "name": "Ines Duarte",
      "title": "COO"
     },
-    "subject": "Freelance Data Engineer, Airflow and BigQuery: Product designer",
-    "body": "Hi Ines,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Freelance Data Engineer, Airflow and BigQuery role at Kitewing. Your posting asks for comfortable working with business stakeholders, and that's the work I do.\n\nMost relevant to what you're looking for: I ran weekly user research sessions and turned findings into a prioritized roadmap with product managers.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
+    "subject": "Freelance Data Engineer, Airflow and BigQuery at Kitewing: Jordan Rivera",
+    "body": "Hi Ines,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Freelance Data Engineer, Airflow and BigQuery role at Kitewing. You're looking for comfortable working with business stakeholders, which is the work I do.\n\nMost relevant to what you're looking for: I ran weekly user research sessions and turned findings into a prioritized roadmap with product managers.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
     "bullets": [
      "Ran weekly user research sessions and turned findings into a prioritized roadmap with product managers.",
      "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.",
@@ -1667,8 +1668,8 @@
      "name": "Grace Liu",
      "title": "Analytics Manager"
     },
-    "subject": "Senior Data Analyst: Product designer",
-    "body": "Hi Grace,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Senior Data Analyst role at Meadowlark Health. Your posting asks for presenting findings to clinical leadership, and that's the work I do.\n\nMost relevant to what you're looking for: I ran weekly user research sessions and turned findings into a prioritized roadmap with product managers.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
+    "subject": "Senior Data Analyst at Meadowlark Health: Jordan Rivera",
+    "body": "Hi Grace,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Senior Data Analyst role at Meadowlark Health. You're looking for presenting findings to clinical leadership, which is the work I do.\n\nMost relevant to what you're looking for: I ran weekly user research sessions and turned findings into a prioritized roadmap with product managers.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
     "bullets": [
      "Ran weekly user research sessions and turned findings into a prioritized roadmap with product managers.",
      "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.",
@@ -1719,7 +1720,7 @@
      "name": "Ben Adler",
      "title": "Director of Analytics"
     },
-    "subject": "BI Developer, Looker: Product designer",
+    "subject": "BI Developer, Looker at Tidewater Logistics: Jordan Rivera",
     "body": "Hi Ben,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the BI Developer, Looker role at Tidewater Logistics.\n\nI've spent the last few years as Senior Product Designer at Brightcart.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
     "bullets": [
      "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.",
@@ -1771,7 +1772,7 @@
      "name": "Carla Mendes",
      "title": "VP of Sales"
     },
-    "subject": "Account Executive, Mid-Market: Product designer",
+    "subject": "Account Executive, Mid-Market at Harborview Software: Jordan Rivera",
     "body": "Hi Carla,\n\nI'm Jordan Rivera, product designer with 6 years designing web and mobile products. I'm interested in the Account Executive, Mid-Market role at Harborview Software.\n\nI've spent the last few years as Senior Product Designer at Brightcart.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nJordan",
     "bullets": [
      "Redesigned the checkout flow in Figma based on usability testing with 30 shoppers, lifting conversion by 12%.",
@@ -1790,7 +1791,7 @@
     "met": [
      {
       "requirement": "5+ years of professional software engineering experience",
-      "evidence": "Independent Analytics Engineer at Morgan Data Consulting (12 years of experience in total)",
+      "evidence": "12 years of experience, including this role",
       "experience": "Independent Analytics Engineer at Morgan Data Consulting"
      }
     ],
@@ -1841,8 +1842,8 @@
      "name": "Dana Whitfield",
      "title": "Engineering Manager"
     },
-    "subject": "Senior Full-Stack Engineer: Freelance data and analytics engineer, 9 years in SQL, dbt and",
-    "body": "Hi Dana,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Senior Full-Stack Engineer role at Harborview Software. Your posting asks for 5+ years of professional software engineering experience, and that's the work I do.\n\nI've spent the last few years as Independent Analytics Engineer at Morgan Data Consulting.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
+    "subject": "Senior Full-Stack Engineer at Harborview Software: Alex Morgan",
+    "body": "Hi Dana,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Senior Full-Stack Engineer role at Harborview Software.\n\nI've spent the last few years as Independent Analytics Engineer at Morgan Data Consulting.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
     "bullets": [
      "Built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting.",
      "Designed data models and Looker dashboards used weekly by executive teams.",
@@ -1909,7 +1910,7 @@
      "name": "Luis Ortega",
      "title": "Head of Engineering"
     },
-    "subject": "Backend Engineer, Payments: Freelance data and analytics engineer, 9 years in SQL, dbt and",
+    "subject": "Backend Engineer, Payments at Fernpay: Alex Morgan",
     "body": "Hi Luis,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Backend Engineer, Payments role at Fernpay.\n\nI've spent the last few years as Independent Analytics Engineer at Morgan Data Consulting.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
     "bullets": [
      "Built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting.",
@@ -1977,7 +1978,7 @@
      "name": "Priya Raman",
      "title": "Director of Infrastructure"
     },
-    "subject": "Staff Platform Engineer, Kubernetes: Freelance data and analytics engineer, 9 years in SQL",
+    "subject": "Staff Platform Engineer, Kubernetes at Gridstack: Alex Morgan",
     "body": "Hi Priya,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Staff Platform Engineer, Kubernetes role at Gridstack.\n\nI've spent the last few years as Independent Analytics Engineer at Morgan Data Consulting.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
     "bullets": [
      "Built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting.",
@@ -2041,7 +2042,7 @@
      "name": "Sam Okafor",
      "title": "CTO"
     },
-    "subject": "Product Engineer: Freelance data and analytics engineer, 9 years in SQL, dbt and BI",
+    "subject": "Product Engineer at Lumen Notes: Alex Morgan",
     "body": "Hi Sam,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Product Engineer role at Lumen Notes.\n\nI've spent the last few years as Independent Analytics Engineer at Morgan Data Consulting.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
     "bullets": [
      "Built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting.",
@@ -2097,7 +2098,7 @@
      "name": "Hannah Lee",
      "title": "Design Systems Manager"
     },
-    "subject": "Frontend Engineer (6-month contract): Freelance data and analytics engineer, 9 years in SQ",
+    "subject": "Frontend Engineer (6-month contract) at Quillworks: Alex Morgan",
     "body": "Hi Hannah,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Frontend Engineer (6-month contract) role at Quillworks.\n\nI've spent the last few years as Independent Analytics Engineer at Morgan Data Consulting.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
     "bullets": [
      "Built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting.",
@@ -2153,7 +2154,7 @@
      "name": "Marcus Hale",
      "title": "Research Lead"
     },
-    "subject": "Machine Learning Engineer, LLM Training: Freelance data and analytics engineer, 9 years in",
+    "subject": "Machine Learning Engineer, LLM Training at Cobalt AI: Alex Morgan",
     "body": "Hi Marcus,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Machine Learning Engineer, LLM Training role at Cobalt AI.\n\nI've spent the last few years as Independent Analytics Engineer at Morgan Data Consulting.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
     "bullets": [
      "Built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting.",
@@ -2219,8 +2220,8 @@
      "name": "Elena Novak",
      "title": "Head of Design"
     },
-    "subject": "Senior Product Designer: Freelance data and analytics engineer, 9 years in SQL, dbt and BI",
-    "body": "Hi Elena,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Senior Product Designer role at Brightloop. Your posting asks for 5+ years of product design experience, and that's the work I do.\n\nMost relevant to what you're looking for: I designed data models and Looker dashboards used weekly by executive teams.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
+    "subject": "Senior Product Designer at Brightloop: Alex Morgan",
+    "body": "Hi Elena,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Senior Product Designer role at Brightloop.\n\nMost relevant to what you're looking for: I designed data models and Looker dashboards used weekly by executive teams.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
     "bullets": [
      "Designed data models and Looker dashboards used weekly by executive teams.",
      "Built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting.",
@@ -2279,7 +2280,7 @@
      "name": "Theo Grant",
      "title": "Design Director"
     },
-    "subject": "UX Designer, Mobile: Freelance data and analytics engineer, 9 years in SQL, dbt and BI",
+    "subject": "UX Designer, Mobile at Fieldnote: Alex Morgan",
     "body": "Hi Theo,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the UX Designer, Mobile role at Fieldnote.\n\nI've spent the last few years as Independent Analytics Engineer at Morgan Data Consulting.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
     "bullets": [
      "Built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting.",
@@ -2336,7 +2337,7 @@
    },
    "draft": {
     "to": null,
-    "subject": "Brand and Marketing Designer: Freelance data and analytics engineer, 9 years in SQL, dbt a",
+    "subject": "Brand and Marketing Designer at Saltwater Co.: Alex Morgan",
     "body": "Hi there,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Brand and Marketing Designer role at Saltwater Co..\n\nI've spent the last few years as Independent Analytics Engineer at Morgan Data Consulting.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
     "bullets": [
      "Built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting.",
@@ -2396,7 +2397,7 @@
      "name": "Rachel Kim",
      "title": "VP of Design"
     },
-    "subject": "Design Systems Lead: Freelance data and analytics engineer, 9 years in SQL, dbt and BI",
+    "subject": "Design Systems Lead at Atlas Bank: Alex Morgan",
     "body": "Hi Rachel,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Design Systems Lead role at Atlas Bank.\n\nI've spent the last few years as Independent Analytics Engineer at Morgan Data Consulting.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
     "bullets": [
      "Built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting.",
@@ -2409,7 +2410,7 @@
   },
   "freelance-contractor/j11": {
    "match": {
-    "score": 100,
+    "score": 96,
     "verdict": "strong",
     "summary": "Meets 5 of 5 requirements.",
     "met": [
@@ -2457,8 +2458,8 @@
      "name": "Owen Park",
      "title": "Head of Data"
     },
-    "subject": "Analytics Engineer (Contract): Freelance data and analytics engineer, 9 years in SQL, dbt ",
-    "body": "Hi Owen,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Analytics Engineer (Contract) role at Hearth Analytics. Your posting asks for expert SQL; production dbt projects; snowflake, and that's the work I do.\n\nMost relevant to what you're looking for: I owned SQL reporting and Tableau dashboards for a 200-store retail chain, and I built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
+    "subject": "Analytics Engineer (Contract) at Hearth Analytics: Alex Morgan",
+    "body": "Hi Owen,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Analytics Engineer (Contract) role at Hearth Analytics. You're looking for expert SQL and production dbt projects, which is the work I do.\n\nMost relevant to what you're looking for: I owned SQL reporting and Tableau dashboards for a 200-store retail chain, and I built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
     "bullets": [
      "Owned SQL reporting and Tableau dashboards for a 200-store retail chain.",
      "Built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting.",
@@ -2470,7 +2471,7 @@
   },
   "freelance-contractor/j12": {
    "match": {
-    "score": 100,
+    "score": 96,
     "verdict": "strong",
     "summary": "Meets 4 of 4 requirements and 1 of 1 nice-to-haves.",
     "met": [
@@ -2486,7 +2487,7 @@
      },
      {
       "requirement": "Loading and modeling data in BigQuery",
-      "evidence": "Skills: SQL, dbt, Python, Snowflake, BigQuery, Looker, Tableau, Airflow, Data Modeling, ETL",
+      "evidence": "Skills: BigQuery, Data Modeling",
       "experience": null
      },
      {
@@ -2518,8 +2519,8 @@
      "name": "Ines Duarte",
      "title": "COO"
     },
-    "subject": "Freelance Data Engineer, Airflow and BigQuery: Freelance data and analytics engineer, 9 ye",
-    "body": "Hi Ines,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Freelance Data Engineer, Airflow and BigQuery role at Kitewing. Your posting asks for python for data pipelines; orchestrating ETL with Airflow; loading and modeling data in BigQuery, and that's the work I do.\n\nMost relevant to what you're looking for: I wrote Python pipelines that load Stripe, HubSpot and product events into BigQuery, and I migrated a client's nightly ETL from cron scripts to Airflow, cutting failures from weekly to rare.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
+    "subject": "Freelance Data Engineer, Airflow and BigQuery at Kitewing: Alex Morgan",
+    "body": "Hi Ines,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Freelance Data Engineer, Airflow and BigQuery role at Kitewing. You're looking for python for data pipelines and orchestrating ETL with Airflow, which is the work I do.\n\nMost relevant to what you're looking for: I wrote Python pipelines that load Stripe, HubSpot and product events into BigQuery, and I migrated a client's nightly ETL from cron scripts to Airflow, cutting failures from weekly to rare.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
     "bullets": [
      "Wrote Python pipelines that load Stripe, HubSpot and product events into BigQuery.",
      "Migrated a client's nightly ETL from cron scripts to Airflow, cutting failures from weekly to rare.",
@@ -2582,8 +2583,8 @@
      "name": "Grace Liu",
      "title": "Analytics Manager"
     },
-    "subject": "Senior Data Analyst: Freelance data and analytics engineer, 9 years in SQL, dbt and BI",
-    "body": "Hi Grace,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Senior Data Analyst role at Meadowlark Health. Your posting asks for 5+ years of SQL analysis; tableau dashboards for operations teams; presenting findings to clinical leadership, and that's the work I do.\n\nMost relevant to what you're looking for: I owned SQL reporting and Tableau dashboards for a 200-store retail chain, and I owned SQL reporting and Tableau dashboards for a 200-store retail chain.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
+    "subject": "Senior Data Analyst at Meadowlark Health: Alex Morgan",
+    "body": "Hi Grace,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Senior Data Analyst role at Meadowlark Health. You're looking for tableau dashboards for operations teams and presenting findings to clinical leadership, which is the work I do.\n\nMost relevant to what you're looking for: I owned SQL reporting and Tableau dashboards for a 200-store retail chain, and I owned SQL reporting and Tableau dashboards for a 200-store retail chain.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
     "bullets": [
      "Owned SQL reporting and Tableau dashboards for a 200-store retail chain.",
      "Designed data models and Looker dashboards used weekly by executive teams.",
@@ -2616,7 +2617,7 @@
      },
      {
       "requirement": "Working with Snowflake or BigQuery",
-      "evidence": "Used Snowflake, dbt, Looker, Airflow, Python, BigQuery (12 years of experience in total)",
+      "evidence": "Built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting",
       "experience": "Independent Analytics Engineer at Morgan Data Consulting"
      }
     ],
@@ -2642,8 +2643,8 @@
      "name": "Ben Adler",
      "title": "Director of Analytics"
     },
-    "subject": "BI Developer, Looker: Freelance data and analytics engineer, 9 years in SQL, dbt and BI",
-    "body": "Hi Ben,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the BI Developer, Looker role at Tidewater Logistics. Your posting asks for building Looker dashboards and LookML models; strong SQL; data modeling, and that's the work I do.\n\nMost relevant to what you're looking for: I designed data models and Looker dashboards used weekly by executive teams, and I owned SQL reporting and Tableau dashboards for a 200-store retail chain.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
+    "subject": "BI Developer, Looker at Tidewater Logistics: Alex Morgan",
+    "body": "Hi Ben,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the BI Developer, Looker role at Tidewater Logistics. You're looking for building Looker dashboards and LookML models and strong SQL, which is the work I do.\n\nMost relevant to what you're looking for: I designed data models and Looker dashboards used weekly by executive teams, and I owned SQL reporting and Tableau dashboards for a 200-store retail chain.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
     "bullets": [
      "Designed data models and Looker dashboards used weekly by executive teams.",
      "Owned SQL reporting and Tableau dashboards for a 200-store retail chain.",
@@ -2700,8 +2701,8 @@
      "name": "Carla Mendes",
      "title": "VP of Sales"
     },
-    "subject": "Account Executive, Mid-Market: Freelance data and analytics engineer, 9 years in SQL, dbt ",
-    "body": "Hi Carla,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Account Executive, Mid-Market role at Harborview Software. Your posting asks for salesforce for pipeline management, and that's the work I do.\n\nMost relevant to what you're looking for: I migrated a client's nightly ETL from cron scripts to Airflow, cutting failures from weekly to rare.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
+    "subject": "Account Executive, Mid-Market at Harborview Software: Alex Morgan",
+    "body": "Hi Carla,\n\nI'm Alex Morgan, freelance data and analytics engineer, 9 years in SQL, dbt and BI. I'm interested in the Account Executive, Mid-Market role at Harborview Software. You're looking for salesforce for pipeline management, which is the work I do.\n\nMost relevant to what you're looking for: I migrated a client's nightly ETL from cron scripts to Airflow, cutting failures from weekly to rare.\n\nWould you be open to a 20-minute conversation in the next week or two? I'm happy to share more about any of this.\n\nThanks,\nAlex",
     "bullets": [
      "Migrated a client's nightly ETL from cron scripts to Airflow, cutting failures from weekly to rare.",
      "Built Snowflake warehouses and dbt projects for 11 startup clients, replacing spreadsheet reporting.",

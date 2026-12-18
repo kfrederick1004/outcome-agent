@@ -1,7 +1,7 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
 import { getResumeVersion, repoRoot } from "@outcome/db";
-import { getDb } from "../../../lib/db";
+import { getDb } from "../../../../lib/db";
 
 /** Serves a resume version's file, only from the repo's resumes/ folder. */
 export async function GET(_req: Request, { params }: { params: Promise<{ id: string }> }) {

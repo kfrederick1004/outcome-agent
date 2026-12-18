@@ -9,6 +9,7 @@ import { verdictFor, type Matcher, type MatchResult } from "./types";
  * It needs no API key, so the demo always works, and it is the baseline the evals grade.
  */
 export const KEYWORD_ENGINE = "keyword";
+const MAX_SCORE = 96;
 
 // Order matters: longer phrases first. Each canonical term is one token with no spaces.
 const SYNONYMS: [RegExp, string][] = [
@@ -147,7 +148,8 @@ export function extractRequirements(description: string): Requirements {
   return { required: [...new Set(required)].slice(0, 15), nice: [...new Set(nice)].slice(0, 6) };
 }
 
-type Unit = { text: string; experience: string | null; tokens: Set<string>; highlight: boolean };
+/** One piece of evidence. Skill lists keep their labels so evidence can name only the skills that matched. */
+type Unit = { text: string; experience: string | null; tokens: Set<string>; highlight: boolean; labels?: string[]; title?: boolean };
 
 function profileUnits(p: Profile): Unit[] {
   const units: Unit[] = [];
@@ -155,11 +157,11 @@ function profileUnits(p: Profile): Unit[] {
     const where = `${e.title} at ${e.company}`;
     for (const h of e.highlights) units.push({ text: h, experience: where, tokens: new Set(tokens(h)), highlight: true });
     if (e.skills.length) {
-      units.push({ text: `Used ${e.skills.join(", ")}`, experience: where, tokens: new Set(tokens(e.skills.join(" "))), highlight: false });
+      units.push({ text: "Used", experience: where, tokens: new Set(tokens(e.skills.join(" "))), highlight: false, labels: e.skills });
     }
-    units.push({ text: where, experience: where, tokens: new Set(tokens(e.title)), highlight: false });
+    units.push({ text: where, experience: where, tokens: new Set(tokens(e.title)), highlight: false, title: true });
   }
-  units.push({ text: `Skills: ${p.skills.join(", ")}`, experience: null, tokens: new Set(tokens(p.skills.join(" "))), highlight: false });
+  units.push({ text: "Skills:", experience: null, tokens: new Set(tokens(p.skills.join(" "))), highlight: false, labels: p.skills });
   const about = [p.headline, p.summary ?? ""].join(". ");
   units.push({ text: p.headline, experience: null, tokens: new Set(tokens(about)), highlight: false });
   return units;
@@ -190,7 +192,13 @@ export class KeywordMatcher implements Matcher {
 
     const assess = (req: string) => {
       const yearsMatch = /(\d+)\s*\+?\s*(?:or more\s+)?years?/i.exec(req);
-      const reqTokens = [...new Set(tokens(req))];
+      let reqTokens = [...new Set(tokens(req))];
+      // "Node.js or Go": either one is enough, so drop the alternative the profile lacks.
+      for (const m of req.matchAll(/([\w.+#/-]+)\s+or\s+(?:another\s+)?([\w.+#/-]+)/gi)) {
+        const [a, b] = [tokens(m[1]!), tokens(m[2]!)];
+        const drop = a.some((t) => all.has(t)) ? b.filter((t) => !a.includes(t)) : b.some((t) => all.has(t)) ? a.filter((t) => !b.includes(t)) : [];
+        reqTokens = reqTokens.filter((t) => !drop.includes(t));
+      }
       const total = reqTokens.reduce((s, t) => s + weight(t, skillTokens), 0);
       const skillsAsked = reqTokens.filter((t) => weight(t, skillTokens) === 3);
       let best: { unit: Unit; covered: number } | null = null;
@@ -213,6 +221,16 @@ export class KeywordMatcher implements Matcher {
       return { met, best, note };
     };
 
+    const describe = (unit: Unit, req: string): string => {
+      if (unit.title) return `${Math.floor(years)} years of experience, including this role`;
+      if (unit.labels) {
+        const wanted = new Set(tokens(req));
+        const hits = unit.labels.filter((l) => tokens(l).some((t) => wanted.has(t)));
+        return `${unit.text} ${(hits.length ? hits : unit.labels.slice(0, 4)).join(", ")}`;
+      }
+      return unit.text;
+    };
+
     const required = extractRequirements(job.description);
     const met: MatchResult["met"] = [];
     const missing: MatchResult["missing"] = [];
@@ -222,11 +240,7 @@ export class KeywordMatcher implements Matcher {
         const a = assess(req);
         if (a.met) {
           n++;
-          const evidence = a.best
-            ? a.best.unit.highlight || a.best.unit.experience === null
-              ? a.best.unit.text
-              : `${a.best.unit.text} (${Math.floor(years)} years of experience in total)`
-            : `${Math.floor(years)} years of experience`;
+          const evidence = a.best ? describe(a.best.unit, req) : `${Math.floor(years)} years of experience`;
           met.push({ requirement: req, evidence, experience: a.best?.unit.experience ?? null });
         } else {
           missing.push({ requirement: req, note: a.note });
@@ -305,7 +319,8 @@ export class KeywordMatcher implements Matcher {
       }
     }
 
-    const final = Math.max(0, Math.min(cap, Math.round(score)));
+    // A keyword engine can't be certain: the top of the scale is left for human judgment.
+    const final = Math.max(0, Math.min(cap, MAX_SCORE, Math.round(score)));
     const verdict = verdictFor(final);
     const totalReqs = required.required.length;
     const summary =

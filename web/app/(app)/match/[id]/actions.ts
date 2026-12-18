@@ -3,7 +3,7 @@
 import { addContact, draftOutreach, markApplied, recordOpened, unmarkApplied, type PacketAnswer } from "@outcome/db";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { getDb } from "../../../lib/db";
+import { getDb } from "../../../../lib/db";
 
 // Server actions answer any POST to this app, which only listens on 127.0.0.1 (see package.json).
 // Inputs are still validated: they come from the browser.

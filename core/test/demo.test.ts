@@ -120,7 +120,7 @@ describe("digest preview", () => {
   it("renders approved jobs with the same renderer as the email, and sends nothing", async () => {
     const items = ["j04", "j01"].map((id) => ({ job: SAMPLE_JOBS.find((j) => j.id === id)!, match: cache.entries[`fullstack-engineer/${id}`]!.match }));
     const email = demoDigest(items, "https://outcomeagent.app");
-    expect(email.subject).toMatch(/^Outcome Agent: 2 new matches · top 100: Senior Full-Stack Engineer at Harborview Software$/);
+    expect(email.subject).toMatch(/^Outcome Agent: 2 new matches · top 96: Senior Full-Stack Engineer at Harborview Software$/);
     expect(email.text.indexOf("Senior Full-Stack Engineer")).toBeLessThan(email.text.indexOf("Product Engineer"));
     expect(email.html).toContain("via Sample jobs");
     expect(email.text).toContain("Nothing has been sent or applied for.");

@@ -22,10 +22,13 @@
     "init": "pnpm --filter @outcome/worker init-profile",
     "demo:cache": "pnpm --filter @outcome/core demo:cache",
     "evals": "pnpm --filter @outcome/core evals",
-    "lint": "biome lint --error-on-warnings ."
+    "lint": "biome lint --error-on-warnings .",
+    "e2e": "playwright test",
+    "build": "pnpm --filter @outcome/web build"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",
+    "@playwright/test": "^1.66.0",
     "@types/node": "^22.19.0",
     "typescript": "^5.9.3",
     "vitest": "^5.1.2"

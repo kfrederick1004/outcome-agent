@@ -1,7 +1,7 @@
 import { APPLICATION_STATUSES, listPipeline, type ApplicationStatus } from "@outcome/db";
 import Link from "next/link";
-import { getDb } from "../../lib/db";
-import { REPLY_LABEL, STATUS_LABEL } from "../../lib/labels";
+import { getDb } from "../../../lib/db";
+import { REPLY_LABEL, STATUS_LABEL } from "../../../lib/labels";
 import { StatusSelect } from "./status-select";
 
 export const dynamic = "force-dynamic";

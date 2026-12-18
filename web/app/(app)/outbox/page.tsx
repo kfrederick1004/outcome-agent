@@ -1,6 +1,6 @@
 import { draftLabel, linkedinSearches, listContacts, listOutbox, listReplies, loadRootEnv, readGmailEnv } from "@outcome/db";
 import Link from "next/link";
-import { getDb } from "../../lib/db";
+import { getDb } from "../../../lib/db";
 import { DraftCard } from "./draft-card";
 
 export const dynamic = "force-dynamic";

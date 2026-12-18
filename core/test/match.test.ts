@@ -76,8 +76,8 @@ describe("KeywordMatcher", () => {
   });
 
   it("lowers the score for phrases the profile avoids", async () => {
-    const posting: JobPosting = { ...job("j01"), id: "x", description: `${job("j01").description}\nRequires an active security clearance.` };
-    const plain = await keyword.match(maya, job("j01"));
+    const posting: JobPosting = { ...job("j02"), id: "x", description: `${job("j02").description}\nRequires an active security clearance.` };
+    const plain = await keyword.match(maya, job("j02"));
     const avoided = await keyword.match(maya, posting);
     expect(avoided.score).toBe(plain.score - 20);
   });

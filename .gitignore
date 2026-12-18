@@ -47,3 +47,7 @@ next-env.d.ts
 
 # Written by pnpm run init
 profile.json
+
+# Playwright
+test-results/
+playwright-report/

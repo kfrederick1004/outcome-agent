@@ -3,7 +3,7 @@
 import { APPLICATION_STATUSES, setApplicationStatus } from "@outcome/db";
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { getDb } from "../../lib/db";
+import { getDb } from "../../../lib/db";
 
 const Input = z.object({ applicationId: z.number().int().positive(), status: z.enum(APPLICATION_STATUSES) });
 

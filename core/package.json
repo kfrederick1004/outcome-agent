@@ -4,7 +4,8 @@
   "type": "module",
   "exports": {
     ".": "./src/index.ts",
-    "./server": "./src/server.ts"
+    "./server": "./src/server.ts",
+    "./demo-cache.json": "./src/demo/cache.json"
   },
   "scripts": {
     "demo:cache": "tsx scripts/build-demo-cache.ts",

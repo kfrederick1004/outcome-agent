@@ -11,8 +11,8 @@ import {
 } from "@outcome/db";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { REPLY_LABEL } from "../../../lib/labels";
-import { getDb } from "../../../lib/db";
+import { REPLY_LABEL } from "../../../../lib/labels";
+import { getDb } from "../../../../lib/db";
 import { AddContact } from "./contacts";
 import { ApplyPanel } from "./packet";
 

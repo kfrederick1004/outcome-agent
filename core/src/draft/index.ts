@@ -47,8 +47,11 @@ export class TemplateDrafter implements Drafter {
     const proof = strongest.length
       ? `Most relevant to what you're looking for: I ${strongest.map((x) => lowerFirst(x.h).replace(/\.$/, "")).join(", and I ")}.`
       : `I've spent the last few years as ${profile.experience[0] ? `${profile.experience[0].title} at ${profile.experience[0].company}` : "a practitioner in this field"}.`;
-    const met = match.met.slice(0, 3).map((m) => m.requirement.replace(/\.$/, ""));
-    const fit = met.length ? ` Your posting asks for ${met.map(lowerFirst).join("; ")}, and that's the work I do.` : "";
+    const met = match.met
+      .map((m) => m.requirement.replace(/\.$/, ""))
+      .filter((r) => !/\byears?\b/i.test(r) && r.length < 70)
+      .slice(0, 2);
+    const fit = met.length ? ` You're looking for ${met.map(lowerFirst).join(" and ")}, which is the work I do.` : "";
     const body = [
       greeting,
       "",
@@ -61,7 +64,7 @@ export class TemplateDrafter implements Drafter {
       "Thanks,",
       firstName(profile.name),
     ].join("\n");
-    return { to: job.contact, subject: `${job.title}: ${profile.headline.split(" with ")[0]}`.slice(0, 90), body, bullets, engine: this.engine };
+    return { to: job.contact, subject: `${job.title} at ${job.company}: ${profile.name}`.slice(0, 90), body, bullets, engine: this.engine };
   }
 }
 

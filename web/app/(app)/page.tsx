@@ -10,7 +10,7 @@ import {
   type TodayItem,
 } from "@outcome/db";
 import Link from "next/link";
-import { getDb } from "../lib/db";
+import { getDb } from "../../lib/db";
 
 export const dynamic = "force-dynamic";
 
