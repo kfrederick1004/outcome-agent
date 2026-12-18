@@ -1,0 +1,37 @@
+{
+ "_source": "Hand-written mock of a Claude structured-output response, used to test the request, validation and verdict mapping for free. Replace with real responses with `pnpm evals:record` (paid).",
+ "model": "claude-haiku-5-5",
+ "output": {
+  "score": 16,
+  "summary": "This is brand and marketing design (print, packaging, motion), on-site in Los Angeles and below your pay floor.",
+  "met": [],
+  "missing": [
+   {
+    "requirement": "Brand identity work across print and packaging",
+    "note": null
+   },
+   {
+    "requirement": "Adobe Illustrator and Photoshop",
+    "note": null
+   },
+   {
+    "requirement": "Motion graphics in After Effects",
+    "note": null
+   },
+   {
+    "requirement": "Designing seasonal marketing campaigns",
+    "note": null
+   }
+  ],
+  "notes": [
+   {
+    "ok": false,
+    "text": "On-site in Los Angeles, outside your locations."
+   },
+   {
+    "ok": false,
+    "text": "$85k–$100k, below your $130k floor."
+   }
+  ]
+ }
+}

@@ -1,7 +1,7 @@
 import { readFileSync } from "node:fs";
 import { parse } from "yaml";
 import { z } from "zod";
-import { PROFILE_FACT_KINDS, SOURCE_TYPES } from "./schema";
+import { PROFILE_FACT_KINDS, type SOURCE_TYPES } from "./schema";
 
 const slug = z
   .string()

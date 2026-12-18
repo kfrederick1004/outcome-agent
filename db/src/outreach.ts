@@ -226,7 +226,7 @@ async function bestContact(db: Db, postingId: number) {
 export async function draftOutreach(db: Db, postingId: number, opts: { writer?: DraftWriter; now?: Date } = {}): Promise<boolean> {
   const writer = opts.writer ?? templateWriter;
   const [app] = await db.select().from(applications).where(eq(applications.postingId, postingId));
-  if (!app || app.status !== "applied") return false;
+  if (app?.status !== "applied") return false;
   const match = await getMatch(db, postingId);
   if (!match) return false;
   const to = await bestContact(db, postingId);

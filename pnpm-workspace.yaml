@@ -1,4 +1,5 @@
 packages:
+  - core
   - db
   - worker
   - web

@@ -1,0 +1,51 @@
+{
+ "_source": "Hand-written mock of a Claude structured-output response, used to test the request, validation and verdict mapping for free. Replace with real responses with `pnpm evals:record` (paid).",
+ "model": "claude-haiku-5-5",
+ "output": {
+  "score": 88,
+  "summary": "A close fit: you run research and usability testing, maintain a design system with WCAG AA guidance, and work in Figma daily.",
+  "met": [
+   {
+    "requirement": "5+ years of product design experience",
+    "evidence": "About 6 years as a product designer",
+    "experience": null
+   },
+   {
+    "requirement": "Expert in Figma, including prototyping",
+    "evidence": "Redesigned checkout in Figma; built high-fidelity prototypes",
+    "experience": "Senior Product Designer at Brightcart"
+   },
+   {
+    "requirement": "Experience running user research and usability testing",
+    "evidence": "Usability testing with 30 shoppers; weekly research sessions",
+    "experience": "Senior Product Designer at Brightcart"
+   },
+   {
+    "requirement": "Built or maintained a design system",
+    "evidence": "Maintains an 80-component design system",
+    "experience": "Senior Product Designer at Brightcart"
+   },
+   {
+    "requirement": "Designs for accessibility from the start",
+    "evidence": "WCAG AA guidance built into the design system",
+    "experience": "Senior Product Designer at Brightcart"
+   }
+  ],
+  "missing": [
+   {
+    "requirement": "Fintech experience",
+    "note": "Retail and travel, not finance."
+   }
+  ],
+  "notes": [
+   {
+    "ok": true,
+    "text": "Remote (US)."
+   },
+   {
+    "ok": true,
+    "text": "$140k–$165k, above your $130k floor."
+   }
+  ]
+ }
+}

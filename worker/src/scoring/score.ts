@@ -98,7 +98,7 @@ export async function scorePosting(args: {
     const toolUse = res.content.find((b) => b.type === "tool_use" && b.name === TOOL_NAME);
     messages.push({ role: "assistant", content: res.content });
 
-    if (!toolUse || toolUse.type !== "tool_use") {
+    if (toolUse?.type !== "tool_use") {
       lastProblem = "did not call record_fit_score";
       messages.push({ role: "user", content: `Record the result by calling ${TOOL_NAME}.` });
       continue;
