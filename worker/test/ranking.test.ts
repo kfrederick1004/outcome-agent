@@ -149,10 +149,10 @@ describe("location and employment", () => {
   });
 
   it("matches whole words only, so an unquoted YAML list can't match by accident", () => {
-    // `[New Orleans, LA]` in YAML is two items: "New Orleans" and "LA".
-    expect(matchLocation("Dallas, TX", ["New Orleans", "LA"])).toBeNull();
-    expect(matchLocation("Atlanta, GA", ["New Orleans", "LA"])).toBeNull();
-    expect(matchLocation("New Orleans, LA (Hybrid)", ["New Orleans, LA"])).toBe("New Orleans, LA");
+    // `[Portland, OR]` in YAML is two items: "Portland" and "LA".
+    expect(matchLocation("Dallas, TX", ["Portland", "OR"])).toBeNull();
+    expect(matchLocation("Atlanta, GA", ["Portland", "OR"])).toBeNull();
+    expect(matchLocation("Portland, OR (Hybrid)", ["Portland, OR"])).toBe("Portland, OR");
     expect(matchLocation("Remote; Kansas City, MO", ["Kansas City, KS"])).toBe("Kansas City, KS");
   });
 
@@ -241,7 +241,7 @@ describe("rankPosting", () => {
     const base = exampleRankerProfile();
     const profile = {
       ...base,
-      preferences: { ...base.preferences, locations: ["Austin, TX"], acceptable_locations: ["New Orleans, LA"], remote: true },
+      preferences: { ...base.preferences, locations: ["Austin, TX"], acceptable_locations: ["Portland, OR"], remote: true },
     };
     const ctx = await prepareRanker(fakeEmbedder(), profile, corpus());
     const at = async (location: string) =>
@@ -250,7 +250,7 @@ describe("rankPosting", () => {
 
     expect(await at("Austin, TX")).toBe(100);
     expect(await at("Remote - US")).toBe(95);
-    expect(await at("New Orleans, LA")).toBe(65);
+    expect(await at("Portland, OR")).toBe(65);
     expect(await at("Chicago, IL")).toBe(15);
   });
 
@@ -282,7 +282,7 @@ describe("rankPosting", () => {
     const base = exampleRankerProfile();
     const profile = {
       ...base,
-      preferences: { ...base.preferences, locations: ["Austin, TX"], acceptable_locations: ["New Orleans, LA"], prefer_remote: true },
+      preferences: { ...base.preferences, locations: ["Austin, TX"], acceptable_locations: ["Portland, OR"], prefer_remote: true },
     };
     const ctx = await prepareRanker(fakeEmbedder(), profile, corpus());
     const at = async (location: string) =>
@@ -292,7 +292,7 @@ describe("rankPosting", () => {
     expect(await at("Remote - US")).toBe(100);
     expect(await at("Austin, TX | Remote")).toBe(100);
     expect(await at("Austin, TX")).toBe(90);
-    expect(await at("New Orleans, LA")).toBe(65);
+    expect(await at("Portland, OR")).toBe(65);
     expect(await at("Chicago, IL")).toBe(15);
   });
 

@@ -52,7 +52,7 @@ body.demo {
   -webkit-font-smoothing: antialiased;
 }
 
-.demo a { color: var(--accent); }
+:where(.demo) a { color: var(--accent); }
 .demo h1, .demo h2, .demo h3, .demo h4 { line-height: 1.25; margin: 0; letter-spacing: -0.01em; }
 .demo p { margin: 0; }
 .wrap { max-width: 64rem; margin: 0 auto; padding: 0 1.25rem; }
@@ -68,7 +68,7 @@ body.demo {
 /* Header and footer */
 header.site { border-bottom: 1px solid var(--line); background: var(--surface); position: sticky; top: 0; z-index: 5; }
 .bar { display: flex; align-items: center; justify-content: space-between; height: 3.5rem; }
-.brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 650; color: var(--text) !important; text-decoration: none; }
+.brand { display: flex; align-items: center; gap: 0.6rem; font-weight: 650; color: var(--text); text-decoration: none; }
 .mark {
   display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 8px;
   background: var(--accent); color: var(--accent-ink); font-size: 0.75rem; font-weight: 800; letter-spacing: 0.02em;
@@ -85,22 +85,22 @@ footer.site p + p { margin-top: 0.5rem; }
   display: inline-flex; align-items: center; justify-content: center; gap: 0.4rem;
   font: inherit; font-weight: 600; font-size: 0.95rem; line-height: 1;
   padding: 0.7rem 1.1rem; border-radius: 10px; border: 1px solid var(--line);
-  background: var(--surface); color: var(--text) !important; text-decoration: none; cursor: pointer;
+  background: var(--surface); color: var(--text); text-decoration: none; cursor: pointer;
   transition: background 0.15s, border-color 0.15s, transform 0.05s;
 }
 .button:hover:not(:disabled) { border-color: var(--muted); }
 .button:active:not(:disabled) { transform: translateY(1px); }
 .button:disabled { opacity: 0.5; cursor: not-allowed; }
-.button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink) !important; }
+.button.primary { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); }
 .button.primary:hover:not(:disabled) { filter: brightness(1.08); border-color: var(--accent); }
-.button.ghost { background: transparent; border-color: transparent; color: var(--muted) !important; }
-.button.ghost:hover:not(:disabled) { color: var(--text) !important; border-color: var(--line); }
+.button.ghost { background: transparent; border-color: transparent; color: var(--muted); }
+.button.ghost:hover:not(:disabled) { color: var(--text); border-color: var(--line); }
 .button.small { padding: 0.45rem 0.75rem; font-size: 0.85rem; border-radius: 8px; }
 .button.wide { width: 100%; margin-top: 0.75rem; }
 
 /* Landing */
 .hero { padding: 5rem 1.25rem 3rem; max-width: 52rem; }
-.eyebrow { color: var(--accent); font-weight: 650; font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 1rem !important; }
+.eyebrow { color: var(--accent); font-weight: 650; font-size: 0.85rem; letter-spacing: 0.04em; text-transform: uppercase; margin-bottom: 1rem; }
 .hero h1 { font-size: clamp(1.9rem, 4vw, 2.75rem); font-weight: 720; letter-spacing: -0.02em; }
 .actions { display: flex; flex-wrap: wrap; gap: 0.75rem; margin: 2rem 0 1rem; }
 .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-top: 1rem; }
@@ -145,7 +145,7 @@ footer.site p + p { margin-top: 0.5rem; }
 .profile-summary { display: flex; justify-content: space-between; gap: 1rem; align-items: start; box-shadow: none; background: var(--surface-2); }
 .profile-summary > div { display: grid; gap: 0.3rem; }
 .profile-summary strong { font-size: 1.1rem; }
-.chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.3rem !important; }
+.chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.3rem; }
 .chip { font-size: 0.78rem; background: var(--surface); border: 1px solid var(--line); border-radius: 999px; padding: 0.1rem 0.55rem; }
 
 .paste { display: grid; gap: 0.5rem; }
