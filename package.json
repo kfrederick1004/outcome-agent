@@ -24,7 +24,8 @@
     "evals": "pnpm --filter @outcome/core evals",
     "lint": "biome lint --error-on-warnings .",
     "e2e": "playwright test",
-    "build": "pnpm --filter @outcome/web build"
+    "build": "pnpm --filter @outcome/web build",
+    "deploy": "scripts/deploy.sh"
   },
   "devDependencies": {
     "@biomejs/biome": "^2.6.11",

@@ -82,6 +82,7 @@ Use Node 22 (`nvm use`, see `.nvmrc`).
 - `pnpm lint`: Biome, warnings fail
 - `pnpm evals`: match quality on the labeled cases, keyword matcher and Claude fixtures (free); `--live` in `core` runs Claude for real (paid)
 - `pnpm e2e`: Playwright against the built demo on 127.0.0.1:3100 (run `OUTCOME_MODE=demo pnpm build` first); `BASE_URL=https://outcomeagent.app pnpm e2e` tests a deployment; `SCREENSHOTS=1` refreshes `docs/screenshots/`
+- `pnpm run deploy`: deploy the public demo to Vercel (`vercel login` first); uploads only what `.vercelignore` allows and sets production env vars from `.env` without printing them
 - `pnpm demo:cache`: rebuild `core/src/demo/cache.json` with the free engines (`--claude` for Claude, paid); rerun after changing matching or drafting
 - `pnpm --filter @outcome/core evals:record`: replace the Claude eval fixtures with real responses (paid)
 - `pnpm fixtures:record-claude`: replace the worker's Claude test fixture with a real recorded response (one paid API call)
