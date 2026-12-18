@@ -81,14 +81,9 @@ CI runs the evals on every push, so a change to matching that moves a verdict fa
 - `pnpm e2e`: Playwright runs the whole demo flow on desktop and a mobile smoke test, and checks that the private app returns 404 in demo mode. `BASE_URL=https://outcomeagent.app pnpm e2e` runs it against the live site.
 - GitHub Actions runs all of it on every push and pull request.
 
-## How I built this with Claude Code
+## How it was built
 
-<!-- Fill in: your own account of the process. Suggested prompts below. -->
-
-- **How I worked:** _[placeholder: e.g. a CLAUDE.md with rules the agent must never break, milestone by milestone, tests before each commit]_
-- **What Claude Code did well:** _[placeholder]_
-- **Where I stepped in:** _[placeholder: product decisions, privacy rules, reviewing drafts of the matcher]_
-- **What I learned:** _[placeholder]_
+Built with Claude Code, one milestone at a time. A `CLAUDE.md` holds the architecture and the rules the agent must never break, and tests run before every commit.
 
 Product choices made along the way are logged in [DECISIONS.md](DECISIONS.md), and the plan is in [PLAN.md](PLAN.md).
 
