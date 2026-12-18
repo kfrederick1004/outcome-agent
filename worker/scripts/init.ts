@@ -7,6 +7,7 @@
  *   pnpm run init --resume resume.txt   # start from a text file
  */
 import { existsSync, readFileSync, writeFileSync } from "node:fs";
+import { resolve as resolvePath } from "node:path";
 import { createInterface } from "node:readline/promises";
 import { fileURLToPath } from "node:url";
 import { parseArgs } from "node:util";
@@ -35,7 +36,8 @@ async function ask(question: string, fallback = ""): Promise<string> {
 
 async function readResume(): Promise<string> {
   const path = values.resume ?? (await ask("Path to your resume as plain text (.txt or .md), or press Enter to paste it"));
-  if (path) return readFileSync(path, "utf8");
+  // pnpm runs this in worker/; resolve a relative path from where the command was typed.
+  if (path) return readFileSync(resolvePath(process.env.INIT_CWD ?? process.cwd(), path), "utf8");
   console.log("Paste your resume, then type END on a line of its own:");
   const lines: string[] = [];
   for await (const line of rl) {
