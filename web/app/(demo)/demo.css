@@ -156,9 +156,9 @@ footer.site p + p { margin-top: 0.5rem; }
 }
 .paste textarea:focus, .paste input:focus { outline: 2px solid var(--accent); outline-offset: 0; border-color: transparent; }
 
-.segmented { display: inline-flex; background: var(--surface-2); border-radius: 10px; padding: 0.2rem; gap: 0.2rem; width: fit-content; }
+.segmented { border: 0; margin: 0; min-inline-size: 0; display: inline-flex; background: var(--surface-2); border-radius: 10px; padding: 0.2rem; gap: 0.2rem; width: fit-content; }
 .segmented button { font: inherit; font-size: 0.9rem; font-weight: 600; border: 0; background: transparent; color: var(--muted); padding: 0.45rem 0.9rem; border-radius: 8px; cursor: pointer; }
-.segmented button[aria-checked="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
+.segmented button[aria-pressed="true"] { background: var(--surface); color: var(--text); box-shadow: var(--shadow); }
 
 .alert { border-radius: 10px; padding: 0.75rem 1rem; font-size: 0.92rem; }
 .alert.error { background: color-mix(in srgb, var(--danger) 12%, transparent); color: var(--danger); }

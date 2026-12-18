@@ -110,11 +110,11 @@ export function DemoFlow({ samples, sampleJobCount }: { samples: SampleOption[];
           <ProfileSummary profile={profile} sample={state.profileId ? samples.find((s) => s.id === state.profileId)?.label : undefined} onChange={() => update((s) => ({ ...s, profile: undefined, profileId: undefined }))} />
         ) : (
           <>
-            <div className="grid profiles" role="list">
+            <div className="grid profiles">
               {samples.map((s) => (
                 <button
                   type="button"
-                  role="listitem"
+                 
                   key={s.id}
                   className="card choose"
                   data-testid={`profile-${s.id}`}
@@ -129,7 +129,7 @@ export function DemoFlow({ samples, sampleJobCount }: { samples: SampleOption[];
                   </span>
                 </button>
               ))}
-              <button type="button" role="listitem" className="card choose dashed" data-testid="profile-paste" onClick={() => setResumeOpen(true)}>
+              <button type="button" className="card choose dashed" data-testid="profile-paste" onClick={() => setResumeOpen(true)}>
                 <span className="tag">Your own</span>
                 <strong>Paste a resume</strong>
                 <span className="muted">Plain text works best. It becomes a profile in your browser; it isn't stored.</span>
@@ -165,14 +165,15 @@ export function DemoFlow({ samples, sampleJobCount }: { samples: SampleOption[];
         <h2 id="step-jobs">
           <span className="num">2</span> Which jobs?
         </h2>
-        <div className="segmented" role="radiogroup" aria-label="Job source">
-          <button type="button" role="radio" aria-checked={jobMode === "sample"} onClick={() => setJobMode("sample")} data-testid="jobs-sample">
+        <fieldset className="segmented">
+          <legend className="sr-only">Job source</legend>
+          <button type="button" aria-pressed={jobMode === "sample"} onClick={() => setJobMode("sample")} data-testid="jobs-sample">
             {sampleJobCount} sample postings
           </button>
-          <button type="button" role="radio" aria-checked={jobMode === "pasted"} onClick={() => setJobMode("pasted")} data-testid="jobs-pasted">
+          <button type="button" aria-pressed={jobMode === "pasted"} onClick={() => setJobMode("pasted")} data-testid="jobs-pasted">
             Paste a job
           </button>
-        </div>
+        </fieldset>
         {jobMode === "sample" ? (
           <p className="muted">Fictional postings across engineering, design, data and sales, so you can see strong, partial and non-matches.</p>
         ) : (

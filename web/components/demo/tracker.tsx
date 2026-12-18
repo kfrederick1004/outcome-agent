@@ -101,14 +101,15 @@ export function Tracker() {
         <section className="panel" aria-labelledby="digest-title" data-testid="digest-preview">
           <div className="results-head">
             <h2 id="digest-title">Morning email preview</h2>
-            <div className="segmented" role="radiogroup" aria-label="Email format">
-              <button type="button" role="radio" aria-checked={view === "html"} onClick={() => setView("html")}>
+            <fieldset className="segmented">
+          <legend className="sr-only">Email format</legend>
+              <button type="button" aria-pressed={view === "html"} onClick={() => setView("html")}>
                 Email
               </button>
-              <button type="button" role="radio" aria-checked={view === "text"} onClick={() => setView("text")}>
+              <button type="button" aria-pressed={view === "text"} onClick={() => setView("text")}>
                 Plain text
               </button>
-            </div>
+            </fieldset>
           </div>
           <dl className="email">
             <dt>To</dt>

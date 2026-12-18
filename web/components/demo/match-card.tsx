@@ -80,8 +80,9 @@ export function MatchCard({
   return (
     <article className={`card match ${match.verdict}${decision ? ` ${decision}` : ""}`} data-testid="match-card" data-job={job.id} data-verdict={match.verdict}>
       <div className="match-head">
-        <div className={`score ${match.verdict}`} aria-label={`Score ${match.score} of 100`}>
+        <div className={`score ${match.verdict}`}>
           {match.score}
+          <span className="sr-only"> out of 100</span>
         </div>
         <div className="match-title">
           <h3>{job.title}</h3>

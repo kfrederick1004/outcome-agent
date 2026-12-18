@@ -2,7 +2,7 @@ import "server-only";
 import { anthropicCaller, DemoCacheSchema, DemoLimitError, DemoService, JobInputError, ResumeParseError, resolveSettings, ProfileValidationError } from "@outcome/core";
 import cacheJson from "@outcome/core/demo-cache.json";
 import { NextResponse } from "next/server";
-import { z } from "zod";
+import type { z } from "zod";
 import settingsJson from "../../outcome.settings.json";
 
 export const isDemoMode = () => process.env.OUTCOME_MODE === "demo";
