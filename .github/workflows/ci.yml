@@ -1,9 +1,9 @@
 name: CI
 
 on:
+  # Every branch push runs the checks; pull requests from this repo show those runs.
   push:
-    branches: [main]
-  pull_request:
+  workflow_dispatch:
 
 concurrency:
   group: ci-${{ github.ref }}
