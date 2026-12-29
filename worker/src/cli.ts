@@ -2,6 +2,7 @@ import { parseArgs } from "node:util";
 import Anthropic from "@anthropic-ai/sdk";
 import { createDb, loadRootEnv, readDailyLimit, readMatchThreshold, readMaxAgeHours, readRequirePay } from "@outcome/db";
 import { readWorkerConfig } from "./config";
+import { loadSettings } from "./settings";
 import { readDiscoveryConfig } from "./discovery/yc";
 import { createGmailReader, createGmailSelfMailer, readGmailEnv } from "@outcome/db";
 import { createLocalEmbedder, type Embedder } from "./ranking/embedder";
@@ -86,7 +87,18 @@ const discovery = values["no-discover"] ? undefined : (readDiscoveryConfig() ?? 
 
 const { db, close } = createDb();
 try {
-  const result = await runWorker({ db, embedder, createMessage, digest, inbox, discovery, ...config, log: (line) => console.log(line) });
+  const settings = loadSettings();
+  const result = await runWorker({
+    db,
+    embedder,
+    createMessage,
+    digest,
+    inbox,
+    discovery,
+    ...config,
+    enabledSourceTypes: settings.sources.enabled,
+    log: (line) => console.log(line),
+  });
   const r = result.stats.ranking;
   const s = result.stats.scoring;
   console.log(`\nRun ${result.runId}: ${result.status}`);

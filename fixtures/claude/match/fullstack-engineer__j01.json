@@ -1,0 +1,56 @@
+{
+ "_source": "Hand-written mock of a Claude structured-output response, used to test the request, validation and verdict mapping for free. Replace with real responses with `pnpm evals:record` (paid).",
+ "model": "claude-haiku-5-5",
+ "output": {
+  "score": 91,
+  "summary": "You meet every requirement: seven years of TypeScript, React and Node.js product work with PostgreSQL and AWS, remote, and the pay clears your floor.",
+  "met": [
+   {
+    "requirement": "5+ years of professional software engineering experience",
+    "evidence": "About 9 years across three engineering roles",
+    "experience": null
+   },
+   {
+    "requirement": "Strong TypeScript and React skills",
+    "evidence": "Rebuilt the invoicing product in React and Node.js",
+    "experience": "Senior Software Engineer at Ledgerline"
+   },
+   {
+    "requirement": "Experience building Node.js services and REST or GraphQL APIs",
+    "evidence": "Built a GraphQL API gateway on AWS Lambda",
+    "experience": "Senior Software Engineer at Ledgerline"
+   },
+   {
+    "requirement": "Solid PostgreSQL experience, including schema design and migrations",
+    "evidence": "Designed the PostgreSQL schema and migrations for multi-currency billing",
+    "experience": "Senior Software Engineer at Ledgerline"
+   },
+   {
+    "requirement": "Experience deploying to AWS",
+    "evidence": "GraphQL gateway on AWS Lambda",
+    "experience": "Senior Software Engineer at Ledgerline"
+   },
+   {
+    "requirement": "Experience mentoring other engineers",
+    "evidence": "Mentored two junior engineers",
+    "experience": "Senior Software Engineer at Ledgerline"
+   }
+  ],
+  "missing": [
+   {
+    "requirement": "Background in healthcare or billing products",
+    "note": "Billing yes (Ledgerline); healthcare only through clinic scheduling at Trailhead Health."
+   }
+  ],
+  "notes": [
+   {
+    "ok": true,
+    "text": "Remote (US), which you prefer."
+   },
+   {
+    "ok": true,
+    "text": "$160k–$190k, above your $150k floor."
+   }
+  ]
+ }
+}

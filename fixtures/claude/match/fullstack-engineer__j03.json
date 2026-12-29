@@ -1,0 +1,37 @@
+{
+ "_source": "Hand-written mock of a Claude structured-output response, used to test the request, validation and verdict mapping for free. Replace with real responses with `pnpm evals:record` (paid).",
+ "model": "claude-haiku-5-5",
+ "output": {
+  "score": 14,
+  "summary": "This is an infrastructure role built on Kubernetes, Terraform and Go, which your profile doesn't show, and it's on-site in San Francisco.",
+  "met": [],
+  "missing": [
+   {
+    "requirement": "10+ years of infrastructure or platform engineering",
+    "note": "About 9 years, in product engineering rather than infrastructure."
+   },
+   {
+    "requirement": "Deep Kubernetes experience operating large multi-tenant clusters",
+    "note": null
+   },
+   {
+    "requirement": "Infrastructure as code with Terraform",
+    "note": null
+   },
+   {
+    "requirement": "Production Go programming",
+    "note": null
+   },
+   {
+    "requirement": "SRE practices: on-call, incident response, capacity planning",
+    "note": null
+   }
+  ],
+  "notes": [
+   {
+    "ok": false,
+    "text": "On-site in San Francisco; you're in Denver and prefer remote."
+   }
+  ]
+ }
+}

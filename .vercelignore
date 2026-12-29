@@ -1,0 +1,28 @@
+# Upload allowlist for `vercel deploy`. The CLI uploads the working folder, which on the owner's
+# machine also holds personal files (profile.yaml, .env, resumes/). Only code goes up.
+/*
+!/core
+!/db
+!/web
+!/worker
+!/package.json
+!/pnpm-lock.yaml
+!/pnpm-workspace.yaml
+!/tsconfig.base.json
+!/outcome.settings.json
+!/.nvmrc
+
+# Never, wherever they are
+node_modules
+.next
+.env
+.env.*
+*.log
+.cache
+profile.yaml
+profile.json
+resumes
+logs
+test-results
+playwright-report
+*.tsbuildinfo

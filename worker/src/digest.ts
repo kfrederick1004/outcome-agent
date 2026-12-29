@@ -1,9 +1,11 @@
 import { digests, draftLabel, listOutbox, listReplies, listTodayPostings, sources, type Db, type OutboxItem, type ReplyItem, type TodayItem } from "@outcome/db";
 import { and, asc, desc, eq, gt } from "drizzle-orm";
 import type { SelfMailer } from "@outcome/db";
+import { listNames, renderDigest as renderSharedDigest, type DigestEmail, type Notifier } from "@outcome/core";
 
 /** Most matches in one email when MATCH_DAILY_LIMIT isn't given. */
 export const DIGEST_MAX_ITEMS = 25;
+/** Where the review app runs; set APP_URL when it is somewhere else. */
 const TODAY_URL = "http://localhost:3000";
 
 export type DigestStats =
@@ -55,15 +57,7 @@ export async function newBoards(db: Db): Promise<string[]> {
   return rows.map((r) => (typeof r.config.company === "string" ? r.config.company : r.name));
 }
 
-/** "Acme, Beta and Gamma", or "Acme, Beta, … and 12 more". */
-export function listNames(names: string[], max = 12): string {
-  if (names.length <= 1) return names.join("");
-  if (names.length <= max) return `${names.slice(0, -1).join(", ")} and ${names.at(-1)}`;
-  return `${names.slice(0, max).join(", ")} and ${names.length - max} more`;
-}
-
-const esc = (s: string) =>
-  s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
+export { listNames };
 
 const VIA: Partial<Record<TodayItem["sourceType"], string>> = {
   remotive: "via Remotive",
@@ -97,8 +91,12 @@ export function replyLine(r: ReplyItem): string {
   return [`${REPLY_WORD[r.kind]} from ${who}: ${r.title} at ${r.company}.`, next].filter(Boolean).join(" ");
 }
 
-export type DigestEmail = { subject: string; text: string; html: string };
+export type { DigestEmail } from "@outcome/core";
 
+/** Base URL of the review app in digest links. */
+export const appUrl = () => process.env.APP_URL?.replace(/\/$/, "") || TODAY_URL;
+
+/** Maps the database's matches, replies and Outbox to the shared renderer in @outcome/core. */
 export function renderDigest(opts: {
   items: TodayItem[];
   total: number;
@@ -113,109 +111,46 @@ export function renderDigest(opts: {
   /** Only postings posted this recently were included. */
   maxAgeHours?: number;
 }): DigestEmail {
-  const { items, total, threshold } = opts;
-  const replies = opts.replies ?? [];
-  const replyLines = replies.map(replyLine);
-  const PIPELINE_URL = `${TODAY_URL}/pipeline`;
-  const replyIntro = replies.length ? `Replies about your applications (${PIPELINE_URL}):` : null;
-  const outbox = opts.outbox ?? [];
-  const OUTBOX_URL = `${TODAY_URL}/outbox`;
-  const outboxLines = outbox.map(
-    (d) => `${draftLabel(d)}: ${d.title} at ${d.company}${d.toEmail ? ` (to ${d.toEmail})` : " (needs a recipient)"}`,
-  );
-  const outboxIntro = outbox.length
-    ? `${outbox.length} email${outbox.length === 1 ? "" : "s"} ready for you to review and send: ${OUTBOX_URL}`
-    : null;
-  const problems = opts.problems ?? [];
-  const more = total - items.length;
-  const top = items[0];
-  const counted = (kind: ReplyItem["kind"], one: string, many: string) => {
-    const n = replies.filter((r) => r.kind === kind).length;
-    return n ? `${n} ${n === 1 ? one : many} · ` : "";
-  };
-  const toSend =
-    counted("interview", "interview request", "interview requests") +
-    counted("question", "question", "questions") +
-    counted("rejection", "rejection", "rejections") +
-    (outbox.length ? `${outbox.length} email${outbox.length === 1 ? "" : "s"} to send · ` : "");
-  const subject = top
-    ? `Outcome Agent: ${toSend}${total} new match${total === 1 ? "" : "es"} · top ${top.score.overall}: ${top.title} at ${top.company}`
-    : `Outcome Agent: ${toSend}no new matches${toSend ? "" : " today"}`;
-
   const meta = (i: TodayItem) =>
     [i.company, i.location, i.score.employmentType !== "unknown" && i.score.employmentType.replace("_", " "), VIA[i.sourceType]]
       .filter(Boolean)
       .join(" · ");
-  const strengths = (i: TodayItem) => i.score.reasons.filter((r) => r.polarity === "strength").slice(0, 2);
-  const gaps = (i: TodayItem) => i.score.reasons.filter((r) => r.polarity === "gap").slice(0, 1);
-
-  const posted = opts.maxAgeHours ? `, posted in the last ${opts.maxAgeHours} hours` : " since your last digest";
-  const intro = top
-    ? `${total} new posting${total === 1 ? "" : "s"} scored ${threshold} or higher${posted}.`
-    : `Nothing new scored ${threshold} or higher${posted}. The run finished; there's nothing to review.`;
-  const boards = opts.newBoards ?? [];
-  const footer = [
-    more > 0 ? `${more} more matched but ranked below these; they're on the Today page.` : null,
-    boards.length
-      ? `Now watching ${boards.length} new startup job board${boards.length === 1 ? "" : "s"} found through YC: ${listNames(boards)}.`
-      : null,
-    `Full list with reasons: ${TODAY_URL}`,
-    "Nothing has been sent or applied for. Open a posting to apply.",
-  ].filter(Boolean) as string[];
-
-  const text = [
-    ...(replyIntro ? [replyIntro, ...replyLines.map((l) => `  - ${l}`), ""] : []),
-    ...(outboxIntro ? [outboxIntro, ...outboxLines.map((l) => `  - ${l}`), ""] : []),
-    intro,
-    ...problems.map((p) => `Note: ${p}`),
-    "",
-    ...items.flatMap((i) => [
-      `${i.score.overall}  ${i.title}`,
-      `    ${meta(i)}`,
-      `    ${i.score.summary}`,
-      ...strengths(i).map((r) => `    + ${r.claim} "${r.postingQuote}"`),
-      ...gaps(i).map((r) => `    - ${r.claim} "${r.postingQuote}"`),
-      ...(i.recommendedResume ? [`    Resume: ${i.recommendedResume}`] : []),
-      `    ${i.url}`,
-      "",
-    ]),
-    ...footer,
-  ].join("\n");
-
-  const muted = "color:#666;font-size:13px";
-  const html = `<!doctype html><html><body style="font:15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif;max-width:640px;margin:0 auto;padding:16px;color:#1a1a1a">
-${
-  replyIntro
-    ? `<div style="background:#f0fdf4;border-radius:8px;padding:10px 14px;margin-bottom:12px"><b>Replies about your applications.</b> <a href="${PIPELINE_URL}">Open your pipeline</a><ul style="margin:6px 0 0;padding-left:18px">${replyLines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></div>`
-    : ""
+  const quoted = (r: TodayItem["score"]["reasons"][number]) => ({ claim: r.claim, quote: r.postingQuote });
+  return renderSharedDigest({
+    appUrl: appUrl(),
+    total: opts.total,
+    threshold: opts.threshold,
+    problems: opts.problems,
+    newBoards: opts.newBoards,
+    maxAgeHours: opts.maxAgeHours,
+    items: opts.items.map((i) => ({
+      score: i.score.overall,
+      title: i.title,
+      company: i.company,
+      url: i.url,
+      meta: meta(i),
+      summary: i.score.summary,
+      strengths: i.score.reasons.filter((r) => r.polarity === "strength").map(quoted),
+      gaps: i.score.reasons.filter((r) => r.polarity === "gap").map(quoted),
+      resume: i.recommendedResume,
+    })),
+    outbox: (opts.outbox ?? []).map(
+      (d) => `${draftLabel(d)}: ${d.title} at ${d.company}${d.toEmail ? ` (to ${d.toEmail})` : " (needs a recipient)"}`,
+    ),
+    replies: (opts.replies ?? []).map((r) => ({ kind: r.kind, line: replyLine(r) })),
+  });
 }
-${
-  outboxIntro
-    ? `<div style="background:#eff6ff;border-radius:8px;padding:10px 14px;margin-bottom:12px"><b>${outbox.length} email${outbox.length === 1 ? "" : "s"} ready to send.</b> <a href="${OUTBOX_URL}">Review in your Outbox</a><ul style="margin:6px 0 0;padding-left:18px">${outboxLines.map((l) => `<li>${esc(l)}</li>`).join("")}</ul></div>`
-    : ""
-}
-<p>${esc(intro)}</p>
-${problems.map((p) => `<p style="color:#b42318;font-size:13px">Note: ${esc(p)}</p>`).join("\n")}
-${items
-  .map(
-    (i) => `<div style="border-top:1px solid #e5e5e5;padding:12px 0">
-<div><span style="font-weight:700;font-size:20px;margin-right:8px">${i.score.overall}</span><a href="${esc(i.url)}" style="font-weight:600;font-size:16px">${esc(i.title)}</a></div>
-<div style="${muted}">${esc(meta(i))}</div>
-<p style="margin:6px 0">${esc(i.score.summary)}</p>
-${[...strengths(i).map((r) => ["#1a7f37", "+", r] as const), ...gaps(i).map((r) => ["#b42318", "−", r] as const)]
-  .map(
-    ([color, sign, r]) =>
-      `<div style="font-size:14px"><b style="color:${color}">${sign}</b> ${esc(r.claim)} <i style="color:#666">“${esc(r.postingQuote)}”</i></div>`,
-  )
-  .join("\n")}
-${i.recommendedResume ? `<div style="${muted};margin-top:4px">Resume: ${esc(i.recommendedResume)}</div>` : ""}
-</div>`,
-  )
-  .join("\n")}
-<div style="border-top:1px solid #e5e5e5;padding-top:12px;${muted}">${footer.map((f) => esc(f).replace(TODAY_URL, `<a href="${TODAY_URL}">${TODAY_URL}</a>`)).join("<br>")}</div>
-</body></html>`;
 
-  return { subject, text, html };
+/** The Gmail digest as a Notifier: sends to your own address only. */
+export function gmailNotifier(mailer: SelfMailer): Notifier {
+  return {
+    name: "gmail",
+    recipient: mailer.address,
+    async deliver(email) {
+      const { id } = await mailer.sendToSelf(email);
+      return { delivered: true, id };
+    },
+  };
 }
 
 /** Sends today's digest to you and records it. A failed send is recorded but not counted as sent. */
@@ -244,7 +179,7 @@ export async function sendDigest(
   };
   let gmailMessageId: string;
   try {
-    gmailMessageId = (await opts.mailer.sendToSelf(email)).id;
+    gmailMessageId = (await gmailNotifier(opts.mailer).deliver(email)).id ?? "";
   } catch (err) {
     const error = (err as Error).message;
     await db.insert(digests).values({ ...base, status: "failed", error });

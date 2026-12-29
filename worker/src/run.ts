@@ -48,6 +48,8 @@ export type WorkerOptions = {
   inbox?: { reader: GmailReader; classifier?: ReplyClassifier };
   /** The morning email to yourself. Omit to skip it. */
   digest?: { mailer: SelfMailer; threshold: number; maxAgeHours?: number; limit?: number; requirePay?: boolean };
+  /** Source types to fetch (from outcome.settings.json). Omit for all. */
+  enabledSourceTypes?: readonly string[];
   log?: (line: string) => void;
 };
 
@@ -118,7 +120,9 @@ export async function runWorker(opts: WorkerOptions): Promise<RunResult> {
     }
 
     // 1. Ingest
-    const enabled = await db.select().from(sources).where(eq(sources.enabled, true));
+    const enabled = (await db.select().from(sources).where(eq(sources.enabled, true))).filter(
+      (s) => !opts.enabledSourceTypes || opts.enabledSourceTypes.includes(s.type),
+    );
     if (enabled.length === 0) log("No enabled sources. Add one to sources.yaml and run pnpm db:seed.");
     for (const source of enabled) {
       try {
@@ -405,7 +409,7 @@ async function scoreNewPostings(
   await forEachConcurrent(batch, opts.concurrency, async (posting) => {
     if (abort) return;
     stats.attempted++;
-    let outcome;
+    let outcome: Awaited<ReturnType<typeof scorePosting>>;
     try {
       outcome = await scorePosting({ createMessage, config: opts.scoring, systemPrompt, posting, factKeys });
     } catch (err) {

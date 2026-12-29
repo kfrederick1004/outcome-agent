@@ -1,0 +1,45 @@
+{
+ "_source": "Hand-written mock of a Claude structured-output response, used to test the request, validation and verdict mapping for free. Replace with real responses with `pnpm evals:record` (paid).",
+ "model": "claude-haiku-5-5",
+ "output": {
+  "score": 55,
+  "summary": "Your Looker, SQL and modeling skills fit well, but it's a full-time salaried role that pays below your contract rate.",
+  "met": [
+   {
+    "requirement": "Building Looker dashboards and LookML models",
+    "evidence": "Looker dashboards used weekly by executive teams",
+    "experience": "Independent Analytics Engineer at Morgan Data Consulting"
+   },
+   {
+    "requirement": "Strong SQL",
+    "evidence": "Nine years of SQL",
+    "experience": null
+   },
+   {
+    "requirement": "Data modeling",
+    "evidence": "Designed data models for clients",
+    "experience": "Independent Analytics Engineer at Morgan Data Consulting"
+   },
+   {
+    "requirement": "Working with Snowflake or BigQuery",
+    "evidence": "Snowflake warehouses and BigQuery pipelines",
+    "experience": "Independent Analytics Engineer at Morgan Data Consulting"
+   }
+  ],
+  "missing": [],
+  "notes": [
+   {
+    "ok": true,
+    "text": "Remote (US)."
+   },
+   {
+    "ok": false,
+    "text": "Full-time role; you want contract work."
+   },
+   {
+    "ok": false,
+    "text": "$120k–$140k, about $58–$67 an hour, below your $90 floor."
+   }
+  ]
+ }
+}

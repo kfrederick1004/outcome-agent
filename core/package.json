@@ -1,0 +1,25 @@
+{
+  "name": "@outcome/core",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts",
+    "./server": "./src/server.ts",
+    "./demo-cache.json": "./src/demo/cache.json"
+  },
+  "scripts": {
+    "demo:cache": "tsx scripts/build-demo-cache.ts",
+    "evals": "tsx scripts/run-evals.ts",
+    "evals:record": "tsx scripts/record-evals.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "he": "^1.2.0",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/he": "^1.2.3",
+    "tsx": "^4.23.15"
+  }
+}

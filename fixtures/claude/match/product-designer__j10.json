@@ -1,0 +1,45 @@
+{
+ "_source": "Hand-written mock of a Claude structured-output response, used to test the request, validation and verdict mapping for free. Replace with real responses with `pnpm evals:record` (paid).",
+ "model": "claude-haiku-5-5",
+ "output": {
+  "score": 61,
+  "summary": "Your design-system and accessibility work fit, but they ask for 7+ years and experience leading a team of designers.",
+  "met": [
+   {
+    "requirement": "Deep Figma expertise, including component libraries and variables",
+    "evidence": "Built an 80-component Figma design system",
+    "experience": "Senior Product Designer at Brightcart"
+   },
+   {
+    "requirement": "Accessibility expertise (WCAG AA)",
+    "evidence": "WCAG AA guidance in the design system",
+    "experience": "Senior Product Designer at Brightcart"
+   },
+   {
+    "requirement": "Experience working with engineers on React component libraries",
+    "evidence": "Partnered with engineers to ship 25+ features",
+    "experience": "Product Designer at Waypoint Travel"
+   }
+  ],
+  "missing": [
+   {
+    "requirement": "7+ years of product design, including 2+ years leading design systems",
+    "note": "About 6 years; the design system for about 4."
+   },
+   {
+    "requirement": "Leading and mentoring a team of designers",
+    "note": null
+   }
+  ],
+  "notes": [
+   {
+    "ok": true,
+    "text": "Remote (US)."
+   },
+   {
+    "ok": true,
+    "text": "$170k–$200k, above your floor."
+   }
+  ]
+ }
+}

@@ -1,0 +1,45 @@
+{
+ "_source": "Hand-written mock of a Claude structured-output response, used to test the request, validation and verdict mapping for free. Replace with real responses with `pnpm evals:record` (paid).",
+ "model": "claude-haiku-5-5",
+ "output": {
+  "score": 57,
+  "summary": "Your React and TypeScript fit the core of this contract, but you haven't shown design-system or accessibility work, and you're looking for full-time roles.",
+  "met": [
+   {
+    "requirement": "Expert React and TypeScript",
+    "evidence": "Seven years of React and TypeScript product work",
+    "experience": "Senior Software Engineer at Ledgerline"
+   },
+   {
+    "requirement": "Next.js experience",
+    "evidence": "Shipped scheduling features in Next.js",
+    "experience": "Software Engineer at Trailhead Health"
+   },
+   {
+    "requirement": "Writing tests for UI components",
+    "evidence": "Raised test coverage from 35% to 80%",
+    "experience": "Software Engineer at Trailhead Health"
+   }
+  ],
+  "missing": [
+   {
+    "requirement": "Building accessible components that meet WCAG AA",
+    "note": null
+   },
+   {
+    "requirement": "Experience with design systems and Storybook",
+    "note": null
+   }
+  ],
+  "notes": [
+   {
+    "ok": true,
+    "text": "Remote."
+   },
+   {
+    "ok": false,
+    "text": "A 6-month contract; you want full-time work."
+   }
+  ]
+ }
+}
