@@ -1,0 +1,24 @@
+{
+  "name": "outcome-agent",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@11.9.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "db:generate": "pnpm --filter @outcome/db generate",
+    "db:migrate": "pnpm --filter @outcome/db migrate",
+    "db:seed": "pnpm --filter @outcome/db seed",
+    "worker:run": "pnpm --filter @outcome/worker run:once",
+    "fixtures:record-claude": "pnpm --filter @outcome/worker record-claude-fixture",
+    "dev": "pnpm --filter @outcome/web dev",
+    "test": "vitest run",
+    "typecheck": "pnpm -r typecheck"
+  },
+  "devDependencies": {
+    "@types/node": "^22.19.0",
+    "typescript": "^5.9.3",
+    "vitest": "^5.1.2"
+  }
+}

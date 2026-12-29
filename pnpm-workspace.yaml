@@ -1,0 +1,11 @@
+packages:
+  - db
+  - worker
+  - web
+
+allowBuilds:
+  esbuild: true
+  # Mac binaries ship inside the package; its install script only fetches Linux GPU files.
+  onnxruntime-node: false
+  # Its install script only prints a version-check message.
+  protobufjs: false

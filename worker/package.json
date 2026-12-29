@@ -1,0 +1,23 @@
+{
+  "name": "@outcome/worker",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "run:once": "tsx src/cli.ts",
+    "record-claude-fixture": "tsx scripts/record-claude-fixture.ts",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/sdk": "^1.18.0",
+    "@huggingface/transformers": "^4.3.2",
+    "@outcome/db": "workspace:*",
+    "drizzle-orm": "^0.45.4",
+    "he": "^1.2.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@types/he": "^1.2.3",
+    "tsx": "^4.23.15"
+  }
+}
