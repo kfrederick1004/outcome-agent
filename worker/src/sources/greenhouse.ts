@@ -1,7 +1,10 @@
 import he from "he";
 import { z } from "zod";
 import { htmlToText } from "../text";
+import { SourceFetchError } from "./http";
 import type { FetchFn, NormalizedPosting } from "./types";
+
+export { SourceFetchError };
 
 /**
  * Greenhouse public Job Board API: one unauthenticated GET per board.
@@ -31,13 +34,6 @@ export type GreenhouseJob = z.infer<typeof GreenhouseJobSchema>;
 export const GreenhouseBoardSchema = z.looseObject({
   jobs: z.array(z.unknown()),
 });
-
-export class SourceFetchError extends Error {
-  constructor(message: string, readonly status?: number) {
-    super(message);
-    this.name = "SourceFetchError";
-  }
-}
 
 export type GreenhouseFetchResult = {
   postings: NormalizedPosting[];

@@ -1,0 +1,137 @@
+{
+ "comments": "Search results come 20 to a page. Pass ?page=2, ?page=3 and so on for more; there is no cursor on search. Cursor pagination (nextCursor) is only on /jobs/api, the browse feed. 13/03/2026: The API has been updated to include the companySlug field in the response.",
+ "updatedAt": 1796931075,
+ "offset": 0,
+ "limit": 20,
+ "totalCount": 2234,
+ "jobs": [
+  {
+   "title": "Lead Fleet Engineer [Remote]",
+   "excerpt": "Scope of Position About Us: EDF power solutions North America has been providing clean energy solutions throughout the U.",
+   "companyName": "EDF Renewables North America",
+   "companySlug": "edf-renewables-north-america",
+   "companyLogo": "https://cdn-images.himalayas.app/gsske1310z4ymryu77zr8agsy60i",
+   "employmentType": "Full Time",
+   "minSalary": 107200,
+   "maxSalary": 178600,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Senior"
+   ],
+   "currency": "USD",
+   "locationRestrictions": [
+    "United States"
+   ],
+   "timezoneRestrictions": [
+    -10,
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    14
+   ],
+   "categories": [
+    "Lead-Engineer",
+    "Fleet-Engineer",
+    "Reliability-Engineer",
+    "Performance-Engineer"
+   ],
+   "parentCategories": [],
+   "description": "<h3>Scope of Position</h3><h3>About Us:</h3><p>EDF power solutions North America has been providing clean energy solutions throughout the U.S., Canada, and Mexico since 1987. We are a market-leading independent power producer and service provider, serving utilities, corporations, industries, communities, institutions, and investors with reliable, low-carbon energy solutions that help meet growing demand.</p><p>From developing and building scalable wind (onshore and offshore), solar, storage (battery and pumped storage hydro), smart EV charging, microgrids, green hydrogen, and transmission projects, to maximizing performance and profitability through skilled operations and maintenance and innovative asset optimization, our teams deliver expert solutions along the entire value chain\u2014from origination to commercial operation.</p><p>Be a part of an innovative and collaborative team environment that fosters our goal of delivering renewable solutions to lead the transition to a sustainable energy future.</p><h3>Benefits &amp; Perks:</h3><p>EDF power solutions offers best-in-class employee benefits, including the following:</p><ul> <li>\n<strong>Competitive bonus incentives</strong>. This position is eligible for our annual bonus program.</li> <li>\n<strong>Comprehensive health coverage</strong>. We provide low-cost health &amp; wellness coverage for employees and their eligible dependents.</li> <li>\n<strong>Rewarding 401k. </strong>We provide a generous matching contribution.</li> </u",
+   "pubDate": 1796931075,
+   "expiryDate": 1802115075,
+   "applicationLink": "https://himalayas.app/companies/edf-renewables-north-america/jobs/lead-fleet-engineer-remote?utm_source=api",
+   "guid": "https://himalayas.app/companies/edf-renewables-north-america/jobs/lead-fleet-engineer-remote"
+  },
+  {
+   "title": "Systems Administrator",
+   "excerpt": "BlueAlly is developing the IT solutions that will propel businesses forward over the next 10 years and beyond.",
+   "companyName": "BlueAlly",
+   "companySlug": "blueally",
+   "companyLogo": "",
+   "employmentType": "Full Time",
+   "minSalary": 70000,
+   "maxSalary": 78000,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Mid-level"
+   ],
+   "currency": "USD",
+   "locationRestrictions": [
+    "United States"
+   ],
+   "timezoneRestrictions": [
+    -10,
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    14
+   ],
+   "categories": [
+    "Systems-Administrator",
+    "Systems-Engineer",
+    "Infrastructure-Engineer",
+    "Server-Administrator",
+    "Cloud-Infrastructure-Engineer"
+   ],
+   "parentCategories": [
+    "Operations",
+    "Developer"
+   ],
+   "description": "<p><a href=\"https://himalayas.app/companies/blueally\">BlueAlly</a> is developing the IT solutions that will propel businesses forward over the next 10 years and beyond. Using a combination of shared and private/dedicated platforms, along with incredibly talented engineers, <a href=\"https://himalayas.app/companies/blueally\">BlueAlly</a> has been successful in offering businesses alternatives that streamline operations and improve reliability for over 20 years. If you are passionate about creating, supporting and managing real solutions that provide businesses with cutting-edge technology, want to be challenged to think creatively, and be in a position where you can impact the company on a daily basis, then <a href=\"https://himalayas.app/companies/blueally\">BlueAlly</a> is the place for you with a dynamic corporate environment built on teamwork and personal responsibility.</p><h3>Position Summary:</h3><p><a href=\"https://himalayas.app/companies/blueally\">BlueAlly</a> is looking for experienced technical individuals for our Systems Administrator 2 position! As a part of the <a href=\"https://himalayas.app/companies/blueally\">BlueAlly</a> Managed Services team, you will be accountable for understanding client business and technical requirements, technical design based on best practices, solution implementation, solution support and management along with documentation and communication between your team and client.</p><p>As a Systems Administrator 2, you will provide services to cu",
+   "pubDate": 1796929783,
+   "expiryDate": 1802113782,
+   "applicationLink": "https://himalayas.app/companies/blueally/jobs/systems-administrator?utm_source=api",
+   "guid": "https://himalayas.app/companies/blueally/jobs/systems-administrator"
+  },
+  {
+   "title": "Sr Sales Manager 3 - Digital Solution Architecture",
+   "excerpt": "Job Description Summary GE Vernova is seeking a dynamic and experienced Pre-Sales Solution Architect with deep expertise in Enterprise Asset Performance Management and Predictive Analytics software and best practices.",
+   "companyName": "GE Vernova",
+   "companySlug": "ge-vernova",
+   "companyLogo": "https://cdn-images.himalayas.app/a6uhyybu4nq9a266pw45omhxui7w",
+   "employmentType": "Full Time",
+   "minSalary": 108600,
+   "maxSalary": 181000,
+   "salaryPeriod": "annual",
+   "seniority": [
+    "Senior"
+   ],
+   "currency": "USD",
+   "locationRestrictions": [
+    "Canada",
+    "United States"
+   ],
+   "timezoneRestrictions": [
+    -10,
+    -9,
+    -8,
+    -7,
+    -6,
+    -5,
+    -4,
+    -3.5,
+    14
+   ],
+   "categories": [
+    "Presales-Solution-Architect",
+    "Solutions-Engineer",
+    "Sales-Engineer",
+    "Solutions-Consultant",
+    "Technical-Sales-Manager"
+   ],
+   "parentCategories": [
+    "Developer",
+    "Sales"
+   ],
+   "description": "<h3><b><b><b>Job Description Summary</b></b></b></h3><a href=\"https://himalayas.app/companies/ge-vernova\">GE Vernova</a> is seeking a dynamic and experienced Pre-Sales Solution Architect with deep expertise in Enterprise Asset Performance Management and Predictive Analytics software and best practices. Experience within Power Generation, Oil and Gas, Chemical, Petrochemical, Metals and Mining industries in operations and maintenance, predictive analytics and reliability studies is critical to success in this role. <br><br>As a key member of our commercial team, you will act as a trusted advisor, leveraging your deep domain knowledge to identify customer needs, deliver contextualized solutions, and drive significant ROI across these industries. Your work will influence product strategy, foster team development, and position you as a technical expert in the Asset Performance Management space. <br><br>Additionally, you will play a pivotal role in shaping solutions that improve operational performance and maximize value for <a href=\"https://himalayas.app/companies/ge-vernova\">GE Vernova</a> customers. You will engage with both direct end-users and internal <a href=\"https://himalayas.app/companies/ge-vernova\">GE Vernova</a> business units (Gas Power, Steam Power, Hydro, Renewables, etc.) to help expand our service agreements and improve customer value. <br><br>This role involves up to 50% national and international travel across North America.<h3><b>Job Description</b></h3><h3>Rol",
+   "pubDate": 1796929231,
+   "expiryDate": 1802113230,
+   "applicationLink": "https://himalayas.app/companies/ge-vernova/jobs/sr-sales-manager-3-digital-solution-architecture?utm_source=api",
+   "guid": "https://himalayas.app/companies/ge-vernova/jobs/sr-sales-manager-3-digital-solution-architecture"
+  }
+ ]
+}

@@ -114,6 +114,23 @@ export function detectSeniority(title: string, chunks: Chunk[]): SeniorityFindin
 
 // ---------------------------------------------------------------- location
 
+/** Places that put a remote role outside the US. */
+const NON_US_REGION =
+  /\b(europe|european|eu|emea|uk|united kingdom|england|germany|france|spain|netherlands|poland|portugal|ireland|sweden|india|apac|asia|australia|new zealand|canada|canadian|latam|latin america|brazil|mexico|argentina|japan|singapore|israel|africa|ontario|toronto|ottawa|calgary|vancouver|montreal|london|berlin|paris|amsterdam|cet|gmt|bst)\b/i;
+/** Signs a role is open to someone in the US. */
+const US_OPEN =
+  /\b(us|usa|u\.s\.a?\.?|united states|north america|americas|amer|anywhere|worldwide|world-wide|global|globally|est|edt|cst|cdt|mst|pst|pdt|et|ct|pt)\b|,\s*(A[LKZR]|C[AOT]|D[EC]|FL|GA|HI|I[ADLN]|K[SY]|LA|M[ADEINOST]|N[CDEHJMVY]|O[HKR]|PA|RI|S[CD]|T[NX]|UT|V[AT]|W[AIVY])\b/i;
+
+/**
+ * For a remote posting, the non-US region it's limited to ("Europe", "Canada"), or null when
+ * it's open to the US. Listing the US anywhere ("Canada, USA") makes it open.
+ */
+export function remoteRegionLock(texts: (string | null | undefined)[]): string | null {
+  const text = texts.filter(Boolean).join(" | ");
+  if (US_OPEN.test(text)) return null;
+  return text.match(NON_US_REGION)?.[0] ?? null;
+}
+
 export type LocationFinding = { remote: boolean; hybrid: boolean; evidence: string | null };
 
 export function detectWorkplace(location: string | null, lines: string[]): LocationFinding {
@@ -157,9 +174,16 @@ function amount(digits: string, k: string | undefined): number {
   return Number(digits.replace(/,/g, "")) * (k ? 1000 : 1);
 }
 
-/** First US-dollar pay figure in the posting. Non-USD amounts (£, €, "CAD") are ignored. */
+/** Lines a job board wrote from its own pay field ("Salary: …", "Compensation: …"). */
+const PAY_LABEL = /^(salary|compensation|pay|annual salary|base pay|pay range)\s*:/i;
+
+/**
+ * First US-dollar pay figure in the posting, preferring labelled pay lines over figures in
+ * the prose. Non-USD amounts (£, €, "CAD") are ignored.
+ */
 export function parsePay(lines: string[]): PayFinding | null {
-  for (const text of lines) {
+  const ordered = [...lines.filter((l) => PAY_LABEL.test(l)), ...lines.filter((l) => !PAY_LABEL.test(l))];
+  for (const text of ordered) {
     if (!text.includes("$") || /\b(CAD|AUD|SGD|NZD|HKD|MXN)\b|C\$|A\$/.test(text)) continue;
     const range = text.match(RANGE);
     const single = range ? null : text.match(SINGLE);

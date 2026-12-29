@@ -10,6 +10,7 @@ import {
   matchLocation,
   parsePay,
   postingLines,
+  remoteRegionLock,
   requirementChunks,
 } from "../src/ranking/extract";
 import { prepareRanker, rankPosting, type RankerProfile } from "../src/ranking/rank";
@@ -251,6 +252,30 @@ describe("rankPosting", () => {
     expect(await at("Remote - US")).toBe(95);
     expect(await at("New Orleans, LA")).toBe(65);
     expect(await at("Chicago, IL")).toBe(15);
+  });
+
+  it.each([
+    ["Remote | Europe", "Europe"],
+    ["Remote | Ottawa, ON | Toronto, ON | Calgary, AB", "Ottawa"],
+    ["Remote(Canada)", "Canada"],
+    ["REMOTE (EU time zone)", "EU"],
+  ])("treats %s as remote outside the US", async (location, region) => {
+    const base = exampleRankerProfile();
+    const ctx = await prepareRanker(fakeEmbedder(), { ...base, preferences: { ...base.preferences, prefer_remote: true } }, corpus());
+    const r = await rankPosting(ctx, { title: "Senior Software Engineer", company: "Acme", location, descriptionText: "About\nYou will build APIs." });
+    expect(r.subScores.location).toBe(15);
+    expect(r.reasons).toContainEqual(expect.objectContaining({ dimension: "location", claim: `Remote, but only from ${region}.` }));
+  });
+
+  it.each([
+    "Remote | North America",
+    "Canada Remote | USA Remote",
+    "REMOTE (US; East Coast time preferred)",
+    "LATAM, Europe, USA, Canada, APAC",
+    "London, UK; Remote-Friendly (Travel-Required) | San Francisco, CA | Seattle, WA",
+    "REMOTE (worldwide)",
+  ])("treats %s as remote you can take", (location) => {
+    expect(remoteRegionLock([location])).toBeNull();
   });
 
   it("puts remote above preferred cities when remote is your first choice", async () => {

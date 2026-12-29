@@ -1,0 +1,111 @@
+{
+ "apiVersion": "2.4.1",
+ "documentationUrl": "https://jobi.cy/apidocs",
+ "unifiedEndpoint": "https://jobicy.com/api/jobs",
+ "friendlyNotice": "Thanks for using Jobicy API! Please ensure Jobicy is clearly credited with a direct link to the source, and all application buttons redirect to the original job URL provided in this feed. That\u2019s all! You might be building something amazing, we wish you the best of luck!",
+ "jobCount": 5,
+ "lastUpdate": "2026-12-10T16:00:21+00:00",
+ "nextCursor": "AwAAAABrGxgOAAAAAGsaxKkAAAAAAAKRvgpyLOcEGTsjcG97tD6EddQtk1VX7qpGwK4j3O3pdtrbym7HmSXft_4k2YR0aUMICELN-qvM4YEN4gj2UJvhDJY",
+ "hasMore": true,
+ "appliedFilters": {
+  "count": 5,
+  "geo": "usa"
+ },
+ "jobs": [
+  {
+   "id": 168393,
+   "url": "https://jobicy.com/jobs/168393-engineering-manager-rewards",
+   "jobSlug": "168393-engineering-manager-rewards",
+   "jobTitle": "Engineering Manager, Rewards",
+   "companySlug": "consensys",
+   "companyName": "Consensys",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2025/06/19bbacf3-221.jpeg",
+   "jobIndustry": [
+    "Software Engineering"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobTypeSlugs": [
+    "full-time"
+   ],
+   "jobLevelSlugs": [
+    "senior"
+   ],
+   "jobGeo": "EMEA,  USA",
+   "jobLevel": "Senior",
+   "jobExcerpt": "Please note that we are unable to consider applications from candidates based in France, Italy, or Germany for this role. Money is moving onto the internet, and the shift has a name: Open Money. This is money that is open, portable, agentic, and owned by you. MetaMask spent the last ten years building it; with&hellip;",
+   "jobDescription": "<p><em><strong>Please note that we are unable to consider applications from candidates based in France, Italy, or Germany for this role.</strong></em></p>\n<p>Money is moving onto the internet, and the shift has a name: <strong>Open Money. </strong>This is money that is open, portable, agentic, and owned by you. MetaMask spent the last ten years building it; with 100M+ downloads, users in ~190 countries, and trillions in cumulative transaction volume, it's the most trusted self-custodial financial platform on the internet. Now we're building the operating system for your money: one place to hold, move, grow, and use anything you own. Join a remote-first, global team rebuilding how money works: a problem that touches everyone, every day.</p>\n<p><strong>About MetaMask</strong></p>\n<p>We\u2019re building for a future where the internet and world economy empower people through interactions based on consent, privacy, and free association. Where both communities and individuals flourish. To accomplish that, we\u2019re working hard to make web3 accessible for everyone around the world.</p>\n<p>MetaMask is both a crypto wallet and a gateway to the decentralized web. Our tools help people create communities, play video games, access financial services, make payments, invest in assets, protect against economic turmoil, and more. Our browser extension and mobile platforms meet the needs of millions of users and developers across the world.</p>\n<p>Originally a humble key manager, today MetaMask serv",
+   "pubDate": "2026-12-10T16:00:21+00:00",
+   "expiryDate": "2027-01-09T23:59:59+00:00",
+   "salaryMin": 185000,
+   "salaryMax": 261000,
+   "salaryCurrency": "USD",
+   "salaryPeriod": "yearly"
+  },
+  {
+   "id": 168385,
+   "url": "https://jobicy.com/jobs/168385-vp-partner-ecosystem-2",
+   "jobSlug": "168385-vp-partner-ecosystem-2",
+   "jobTitle": "VP, Partner Ecosystem",
+   "companySlug": "instructure",
+   "companyName": "Instructure",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2022/04/430057884baf037dd2aa1e1e017e72b6.jpg",
+   "jobIndustry": [
+    "Business Development"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobTypeSlugs": [
+    "full-time"
+   ],
+   "jobLevelSlugs": [
+    "director"
+   ],
+   "jobGeo": "Australia,  Canada,  Singapore,  UK,  USA",
+   "jobLevel": "Director",
+   "jobExcerpt": "At Instructure, we believe in the power of people to grow and succeed throughout their lives. Our goal is to amplify that power by creating intuitive products that simplify learning and personal development, facilitate meaningful relationships, and inspire people to go further in their education and careers.We do this by giving smart, creative, passionate people&hellip;",
+   "jobDescription": "<p><strong>At <a href=\"https://jobicy.com/company/instructure\" target=\"_blank\" rel=\"noopener\">Instructure</a></strong>, we believe in the power of people to grow and succeed throughout their lives. Our goal is to amplify that power by creating intuitive products that simplify learning and personal development, facilitate meaningful relationships, and inspire people to go further in their education and careers.<br>We do this by giving smart, creative, passionate people opportunities to create awesome. And that's where you come in:</p>\n<p><strong>VP, Partner Ecosystem</strong></p>\n<p>Instructure is seeking a VP, Partner Ecosystem to shape and execute our partner ecosystem strategy, driving significant business growth. As a senior leader, you will leverage your expertise in building and scaling strategic alliances, particularly within technology, to transform our Alliances and Partnerships programs into key competitive differentiators across the edtech industry. You will be instrumental in generating value for Instructure, our clients, and partners by developing, scaling, and optimizing partner programs and relationships, with a focus on revenue growth through partnerships, alliances, and business development.</p>\n<p>This role works closely with senior leaders across Sales, Product, Revenue Operations, Corporate, and Marketing to align partner ecosystem goals, driving broad support for partnership initiatives. You will deliver measurable results against defined targets, includin",
+   "pubDate": "2026-12-10T15:58:58+00:00",
+   "expiryDate": "2027-01-09T23:59:59+00:00",
+   "salaryMin": 250000,
+   "salaryMax": 290000,
+   "salaryCurrency": "USD",
+   "salaryPeriod": "yearly"
+  },
+  {
+   "id": 168384,
+   "url": "https://jobicy.com/jobs/168384-director-of-account-management-2",
+   "jobSlug": "168384-director-of-account-management-2",
+   "jobTitle": "Director of Account Management",
+   "companySlug": "vynca",
+   "companyName": "Vynca",
+   "companyLogo": "https://jobicy.com/data/server-nyc0409/galaxy/mercury/2026/11/731fdf40fd02-221.webp",
+   "jobIndustry": [
+    "Customer Support & Success"
+   ],
+   "jobType": [
+    "Full-Time"
+   ],
+   "jobTypeSlugs": [
+    "full-time"
+   ],
+   "jobLevelSlugs": [
+    "director"
+   ],
+   "jobGeo": "USA",
+   "jobLevel": "Director",
+   "jobExcerpt": "Join the dynamic journey at Vynca, where we're passionate about transforming care for individuals with complex needs. We\u2019re more than just a team; we're a close-knit community. Our shared commitment to caring for each other and those we serve is what sets us apart. Guided by our unwavering core values: Excellence, Compassion, Curiosity, and Integrity,&hellip;",
+   "jobDescription": "<p>Join the dynamic journey at <a href=\"https://jobicy.com/company/vynca\" target=\"_blank\" rel=\"noopener\">Vynca</a>, where we're passionate about transforming care for individuals with complex needs.</p>\n<p>We\u2019re more than just a team; we're a close-knit community. Our shared commitment to caring for each other and those we serve is what sets us apart. Guided by our unwavering core values: Excellence, Compassion, Curiosity, and Integrity, we forge paths of success together. Join us in this transformative movement where you can contribute to making a profound difference every day.</p>\n<p>At Vynca, our mission is to provide comprehensive care for more quality days at home.</p>\n\n<h3><strong>About the job</strong></h3>\n<p>As the Director of Account Management, you will build and lead the success, growth, and retention of our health plan partnerships. A key focus of this role is ensuring clients achieve measurable outcomes through the successful adoption and expansion of Vynca\u2019s core CalAIM lines of business - Enhanced Care Management (ECM) and Community Supports (CS) - along with our active California Integrated Care Management (CICM) partnerships.</p>\n<p>This role combines strategic partnership leadership and growth accountability. You will guide account strategy, ensure successful delivery across complex value-based healthcare partnerships, and drive portfolio growth through renewals, expansions and strong client outcomes. Deep working knowledge of Medi-Cal managed care contract",
+   "pubDate": "2026-12-10T15:26:37+00:00",
+   "expiryDate": "2027-01-09T23:59:59+00:00",
+   "salaryMin": 140000,
+   "salaryMax": 150000,
+   "salaryCurrency": "USD",
+   "salaryPeriod": "yearly"
+  }
+ ],
+ "statusCode": 200,
+ "success": true
+}

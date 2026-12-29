@@ -25,7 +25,7 @@ describe("profile file validation", () => {
     expect(profile.facts.length).toBeGreaterThan(5);
     expect(profile.resume_versions.filter((r) => r.default)).toHaveLength(1);
     const s = parseYamlFile(sourcesPath, readFileSync(sourcesPath, "utf8"), SourcesFileSchema);
-    expect(s.sources[0]).toMatchObject({ type: "greenhouse", board_token: "anthropic", enabled: true });
+    expect(s.sources).toContainEqual(expect.objectContaining({ type: "greenhouse", board_token: "anthropic", enabled: true }));
   });
 
   it("reports each problem with its path", () => {

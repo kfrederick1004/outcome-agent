@@ -1,4 +1,9 @@
 import {
+  scheduleFollowUps,
+  watchInbox,
+  type GmailReader,
+  type InboxStats,
+  type ReplyClassifier,
   LOCAL_MODEL_PREFIX,
   PREFERENCES_FACT_KEY,
   PreferencesSchema,
@@ -13,6 +18,9 @@ import {
 } from "@outcome/db";
 import { and, desc, eq, isNull, notLike, sql } from "drizzle-orm";
 import { createHash } from "node:crypto";
+import { sendDigest, type DigestStats } from "./digest";
+import { discoverYc, type DiscoveryConfig, type DiscoveryStats } from "./discovery/yc";
+import type { SelfMailer } from "@outcome/db";
 import { ingestPostings, type IngestStats } from "./ingest";
 import type { Embedder } from "./ranking/embedder";
 import { RANKER_VERSION, prepareRanker, rankPosting, type RankerProfile } from "./ranking/rank";
@@ -21,6 +29,7 @@ import { loadPrompt, profileHash, renderSystemPrompt, type ProfileForScoring } f
 import { ScoringAbortError, scorePosting, type CreateMessage, type ScoringConfig } from "./scoring/score";
 import { fetchSource } from "./sources";
 import type { FetchFn } from "./sources/types";
+import { forEachConcurrent } from "./concurrency";
 
 export type WorkerOptions = {
   db: Db;
@@ -33,10 +42,17 @@ export type WorkerOptions = {
   concurrency: number;
   /** Most postings Claude scores in one run, to bound cost. */
   maxToScore: number;
+  /** Find YC startups' job boards and add them as sources before ingesting. Omit to skip it. */
+  discovery?: DiscoveryConfig;
+  /** Read replies to your applications in Gmail. Omit to skip it. */
+  inbox?: { reader: GmailReader; classifier?: ReplyClassifier };
+  /** The morning email to yourself. Omit to skip it. */
+  digest?: { mailer: SelfMailer; threshold: number; maxAgeHours?: number; limit?: number; requirePay?: boolean };
   log?: (line: string) => void;
 };
 
 export type RunStats = {
+  discovery: DiscoveryStats | { skipped: string } | { failed: string };
   sources: Record<string, IngestStats & { invalid: number }>;
   sourceErrors: { source: string; error: string }[];
   ranking:
@@ -55,6 +71,9 @@ export type RunStats = {
         unknownResumeLabels: string[];
         remaining: number;
       };
+  inbox: InboxStats | { skipped: string } | { failed: string };
+  followThrough: { outreach: number; followUps: number } | { failed: string };
+  digest: DigestStats;
 };
 
 export type RunResult = { runId: number; status: RunStatus; stats: RunStats; usage: TokenUsage; error?: string };
@@ -65,15 +84,39 @@ export async function runWorker(opts: WorkerOptions): Promise<RunResult> {
   const [run] = await db.insert(runs).values({}).returning({ id: runs.id });
   const runId = run!.id;
   const stats: RunStats = {
+    discovery: { skipped: "not started" },
     sources: {},
     sourceErrors: [],
     ranking: { skipped: "not started" },
     scoring: { skipped: "not started" },
+    inbox: { skipped: "not started" },
+    followThrough: { outreach: 0, followUps: 0 },
+    digest: { skipped: "not started" },
   };
   let usage = zeroUsage();
   let error: string | undefined;
 
   try {
+    // 0. Discover new startup job boards (YC). A failure here doesn't stop the run.
+    if (!opts.discovery) {
+      stats.discovery = { skipped: "discovery off" };
+    } else {
+      try {
+        const d = await discoverYc(db, { config: opts.discovery, fetchFn: opts.fetchFn, log });
+        stats.discovery = d;
+        if (d.checked) {
+          log(
+            `YC discovery: checked ${d.checked}, found ${d.found} boards (${d.added.length} new)` +
+              (d.errors.length ? `, ${d.errors.length} errors (retried tomorrow)` : "") +
+              (d.backlog ? `; ${d.backlog} companies left for later runs` : ""),
+          );
+        }
+      } catch (err) {
+        stats.discovery = { failed: (err as Error).message };
+        log(`YC discovery failed: ${(err as Error).message}`);
+      }
+    }
+
     // 1. Ingest
     const enabled = await db.select().from(sources).where(eq(sources.enabled, true));
     if (enabled.length === 0) log("No enabled sources. Add one to sources.yaml and run pnpm db:seed.");
@@ -111,6 +154,59 @@ export async function runWorker(opts: WorkerOptions): Promise<RunResult> {
       usage = result.usage;
       error = result.abort;
     }
+
+    // 4. Inbox: replies to your applications move them along and stop follow-ups. Read only.
+    if (!opts.inbox) {
+      stats.inbox = { skipped: "inbox watcher off" };
+    } else {
+      try {
+        stats.inbox = await watchInbox(db, opts.inbox.reader, { classifier: opts.inbox.classifier, log });
+        const i = stats.inbox;
+        if ("matched" in i) {
+          log(
+            `Inbox: ${i.matched} new email${i.matched === 1 ? "" : "s"} about your applications` +
+              (i.drafted ? `, ${i.drafted} repl${i.drafted === 1 ? "y" : "ies"} drafted for your Outbox` : ""),
+          );
+        }
+      } catch (err) {
+        stats.inbox = { failed: (err as Error).message };
+        log(`Inbox watcher failed: ${(err as Error).message}`);
+      }
+    }
+
+    // 5. Follow-through: outreach and follow-up drafts for your Outbox. Nothing is sent here.
+    try {
+      stats.followThrough = await scheduleFollowUps(db);
+      const f = stats.followThrough;
+      if (f.outreach || f.followUps) log(`Follow-through: drafted ${f.outreach} outreach and ${f.followUps} follow-up emails for your Outbox`);
+    } catch (err) {
+      stats.followThrough = { failed: (err as Error).message };
+      log(`Follow-through failed: ${(err as Error).message}`);
+    }
+
+    // 6. Morning digest to yourself. Sent even after problems, with a note about them.
+    if (!opts.digest) {
+      stats.digest = { skipped: "digest off" };
+    } else {
+      const problems = [
+        ...("failed" in stats.discovery && typeof stats.discovery.failed === "string"
+          ? [`YC discovery failed: ${stats.discovery.failed}`]
+          : []),
+        ...("failed" in stats.inbox && typeof stats.inbox.failed === "string" ? [`inbox watcher failed: ${stats.inbox.failed}`] : []),
+        ...stats.sourceErrors.map((e) => `couldn't fetch ${e.source}: ${e.error}`),
+        ...("failed" in stats.ranking && stats.ranking.failed.length ? [`${stats.ranking.failed.length} postings failed to rank`] : []),
+        ...(error ? [`Claude scoring stopped: ${error}`] : []),
+      ];
+      const digest = await sendDigest(db, { runId, ...opts.digest, problems });
+      stats.digest = digest;
+      if ("status" in digest) {
+        log(
+          digest.status === "sent"
+            ? `Digest sent to ${digest.recipient}: ${digest.included} of ${digest.matches} new matches`
+            : `Digest failed: ${digest.error}`,
+        );
+      }
+    }
   } catch (err) {
     error = (err as Error).message;
     throw err;
@@ -135,7 +231,11 @@ function runStatus(stats: RunStats, error: string | undefined, opts: WorkerOptio
   const invalidJobs = Object.values(stats.sources).some((s) => s.invalid > 0);
   const skippedForMissingProfile =
     "skipped" in stats.ranking && stats.ranking.skipped === "no profile facts" && !!opts.embedder;
-  return stats.sourceErrors.length || failedScores || invalidJobs || skippedForMissingProfile ? "partial" : "succeeded";
+  const digestFailed = "status" in stats.digest && stats.digest.status === "failed";
+  const discoveryFailed = "failed" in stats.discovery || "failed" in stats.followThrough || "failed" in stats.inbox;
+  return stats.sourceErrors.length || failedScores || invalidJobs || skippedForMissingProfile || digestFailed || discoveryFailed
+    ? "partial"
+    : "succeeded";
 }
 
 type LoadedProfile = ProfileForScoring & RankerProfile & { resumeIds: Map<string, number> };
@@ -354,10 +454,3 @@ async function scoreNewPostings(
   return { stats, usage, abort };
 }
 
-async function forEachConcurrent<T>(items: T[], limit: number, fn: (item: T) => Promise<void>): Promise<void> {
-  let next = 0;
-  const worker = async () => {
-    while (next < items.length) await fn(items[next++]!);
-  };
-  await Promise.all(Array.from({ length: Math.max(1, Math.min(limit, items.length)) }, worker));
-}

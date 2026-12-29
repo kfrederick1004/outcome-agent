@@ -1,7 +1,7 @@
 import { and, eq, notInArray, sql } from "drizzle-orm";
 import type { Db } from "./client";
-import { PREFERENCES_FACT_KEY, renderPreferences, type ProfileFile, type SourcesFile } from "./profile-file";
-import { profileFacts, resumeVersions, sources } from "./schema";
+import { APPLICANT_SETTINGS_KEY, PREFERENCES_FACT_KEY, renderPreferences, sourceConfig, type ProfileFile, type SourcesFile } from "./profile-file";
+import { profileFacts, resumeVersions, settings, sources } from "./schema";
 
 export type SeedResult = { facts: number; factsRemoved: number; resumeVersions: number; sources: number };
 
@@ -35,6 +35,16 @@ export async function seed(db: Db, profile: ProfileFile, sourceFile?: SourcesFil
       .where(notInArray(profileFacts.key, facts.map((f) => f.key)))
       .returning({ id: profileFacts.id });
 
+    // Contact details for application forms live in settings, never in facts.
+    if (profile.applicant) {
+      await tx
+        .insert(settings)
+        .values({ key: APPLICANT_SETTINGS_KEY, value: profile.applicant })
+        .onConflictDoUpdate({ target: settings.key, set: { value: profile.applicant, updatedAt: sql`now()` } });
+    } else {
+      await tx.delete(settings).where(eq(settings.key, APPLICANT_SETTINGS_KEY));
+    }
+
     if (profile.resume_versions.some((r) => r.default)) {
       await tx.update(resumeVersions).set({ isDefault: false });
     }
@@ -47,13 +57,13 @@ export async function seed(db: Db, profile: ProfileFile, sourceFile?: SourcesFil
     }
 
     for (const s of sourceFile?.sources ?? []) {
-      const config = { boardToken: s.board_token };
+      const config = sourceConfig(s);
       const [existing] = await tx
         .select({ id: sources.id })
         .from(sources)
         .where(and(eq(sources.type, s.type), eq(sources.name, s.name)));
       if (existing) {
-        await tx.update(sources).set({ config, enabled: s.enabled }).where(eq(sources.id, existing.id));
+        await tx.update(sources).set({ config, enabled: s.enabled, origin: "config" }).where(eq(sources.id, existing.id));
       } else {
         await tx.insert(sources).values({ type: s.type, name: s.name, config, enabled: s.enabled });
       }

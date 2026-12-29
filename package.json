@@ -14,7 +14,11 @@
     "fixtures:record-claude": "pnpm --filter @outcome/worker record-claude-fixture",
     "dev": "pnpm --filter @outcome/web dev",
     "test": "vitest run",
-    "typecheck": "pnpm -r typecheck"
+    "gmail:auth": "pnpm --filter @outcome/worker gmail-auth",
+    "typecheck": "pnpm -r typecheck",
+    "schedule:install": "scripts/schedule.sh install",
+    "schedule:uninstall": "scripts/schedule.sh uninstall",
+    "schedule:status": "scripts/schedule.sh status"
   },
   "devDependencies": {
     "@types/node": "^22.19.0",

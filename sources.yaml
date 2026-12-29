@@ -1,10 +1,482 @@
 # Job boards to watch. Run `pnpm db:seed` after editing.
 #
-# Greenhouse: board_token is the slug in the company's board URL, for example
-# https://job-boards.greenhouse.io/<board_token>. The worker reads the public
-# Job Board API (boards-api.greenhouse.io), one request per board per run.
+# Every entry has a type, a unique name, and optionally:
+#   company: name to show on postings (defaults to name)
+#   size:    a note for yourself, such as approximate headcount ("~150")
+#   enabled: false to stop fetching without deleting the entry
+#
+# Each source is fetched once per run from the company's public job-board API:
+#   greenhouse  board_token: the slug in job-boards.greenhouse.io/<board_token>
+#   ashby       board:       the name in jobs.ashbyhq.com/<board>
+#   lever       site:        the name in jobs.lever.co/<site>
+#   hn_whos_hiring           the newest monthly "Ask HN: Who is hiring?" thread, read through
+#                            Algolia's public HN API (two requests per run)
+#   remotive                 Remotive's public remote-jobs API (one request per run). Its terms
+#                            ask for at most a few requests a day, a link back to the Remotive
+#                            URL and credit to Remotive; postings keep both.
+#
+# YC discovery (YC_DISCOVERY in .env, on by default) adds hiring YC startups' boards to the
+# database on its own; they don't appear here. To stop one, add it here with enabled: false and
+# run `pnpm db:seed`: an entry here always wins.
+#
+# We Work Remotely is not included: its site blocks automated readers and its terms
+# couldn't be checked.
 
 sources:
+  - type: remotive
+    name: remotive
+
+  - type: hn_whos_hiring
+    name: hn-whos-hiring
+
+  # Remote-only boards (added 2026-12-10). Each one's terms were checked: credit and link back
+  # to them (postings say "via ..." and keep their link), one pass a day.
+  - type: remoteok
+    name: remoteok
+
+  - type: jobicy
+    name: jobicy
+
+  # Searched by role (the defaults match your titles), not read in bulk, per Himalayas' terms.
+  - type: himalayas
+    name: himalayas
+
   - type: greenhouse
     name: anthropic
     board_token: anthropic
+
+  # Startups (about 11-500 people) in AI, developer tools and SaaS, many hiring forward deployed,
+  # solutions or integration engineers. Every board was checked against its public API on
+  # 2026-12-09. Sizes are rough estimates; "maybe 500+" means the company may have outgrown the
+  # range. All enabled on 2026-12-10.
+  # Left out: Glean and ClickHouse (well over 500 people); Pylon on Ashby is a mortgage company,
+  # not the support-tool startup.
+
+  - type: ashby
+    name: decagon
+    board: decagon
+    company: Decagon
+    size: "~300, AI customer support"
+
+  - type: ashby
+    name: sierra
+    board: sierra
+    company: Sierra
+    size: "maybe 500+ now, AI customer agents"
+
+  - type: ashby
+    name: harvey
+    board: harvey
+    company: Harvey
+    size: "maybe 500+ now, legal AI"
+
+  - type: ashby
+    name: writer
+    board: writer
+    company: Writer
+    size: "~300, enterprise AI"
+
+  - type: ashby
+    name: cohere
+    board: cohere
+    company: Cohere
+    size: "maybe 500+ now, enterprise LLMs"
+
+  - type: ashby
+    name: perplexity
+    board: perplexity
+    company: Perplexity
+    size: "maybe 500+ now, AI search"
+
+  - type: ashby
+    name: elevenlabs
+    board: elevenlabs
+    company: ElevenLabs
+    size: "~400, voice AI"
+
+  - type: ashby
+    name: cognition
+    board: cognition
+    company: Cognition
+    size: "~300, AI coding agents"
+
+  - type: ashby
+    name: rogo
+    board: rogo
+    company: Rogo
+    size: "~150, AI for finance"
+
+  - type: ashby
+    name: tennr
+    board: tennr
+    company: Tennr
+    size: "~100, healthcare AI"
+
+  - type: ashby
+    name: mercor
+    board: mercor
+    company: Mercor
+    size: "~200, AI talent and data"
+
+  - type: ashby
+    name: factory
+    board: factory
+    company: Factory
+    size: "~100, AI coding agents"
+
+  - type: ashby
+    name: unify
+    board: unify
+    company: Unify
+    size: "~50, AI outbound"
+
+  - type: ashby
+    name: vapi
+    board: vapi
+    company: Vapi
+    size: "~50, voice AI"
+
+  - type: ashby
+    name: bland
+    board: bland
+    company: Bland
+    size: "~100, voice AI"
+
+  - type: ashby
+    name: rilla
+    board: rilla
+    company: Rilla
+    size: "~150, sales coaching AI"
+
+  - type: ashby
+    name: baseten
+    board: baseten
+    company: Baseten
+    size: "~200, AI inference"
+
+  - type: ashby
+    name: modal
+    board: modal
+    company: Modal
+    size: "~100, AI infrastructure"
+
+  - type: ashby
+    name: fireworks
+    board: fireworks
+    company: Fireworks AI
+    size: "~200, AI inference"
+
+  - type: ashby
+    name: anyscale
+    board: anyscale
+    company: Anyscale
+    size: "~200, Ray / AI compute"
+
+  - type: greenhouse
+    name: togetherai
+    board_token: togetherai
+    company: Together AI
+    size: "~300, AI cloud"
+
+  - type: ashby
+    name: langchain
+    board: langchain
+    company: LangChain
+    size: "~200, LLM tooling"
+
+  - type: ashby
+    name: pinecone
+    board: pinecone
+    company: Pinecone
+    size: "~150, vector database"
+
+  - type: ashby
+    name: n8n
+    board: n8n
+    company: n8n
+    size: "~300, workflow automation"
+
+  - type: ashby
+    name: lovable
+    board: lovable
+    company: Lovable
+    size: "~200, AI app builder"
+
+  - type: ashby
+    name: replit
+    board: replit
+    company: Replit
+    size: "~200, AI app builder"
+
+  - type: ashby
+    name: supabase
+    board: supabase
+    company: Supabase
+    size: "~200, developer platform"
+
+  - type: ashby
+    name: temporal
+    board: temporal
+    company: Temporal
+    size: "~300, developer platform"
+
+  - type: ashby
+    name: hex
+    board: hex
+    company: Hex
+    size: "~150, data platform"
+
+  - type: ashby
+    name: attio
+    board: attio
+    company: Attio
+    size: "~150, CRM"
+
+  - type: ashby
+    name: linear
+    board: linear
+    company: Linear
+    size: "~100, developer tools"
+
+  - type: ashby
+    name: mintlify
+    board: mintlify
+    company: Mintlify
+    size: "~50, developer docs"
+
+  - type: greenhouse
+    name: vercel
+    board_token: vercel
+    company: Vercel
+    size: "maybe 500+ now, developer platform"
+
+  # Larger AI, developer-tool and SaaS companies (any size), added 2026-12-10. Each board was
+  # verified the way YC discovery does it: the company's own site links it, or its postings
+  # mention the company's website. Checked but left out (job system the agent can't read, or no
+  # provable board): Airbyte, ClickHouse, Confluent, Cursor, Deel, Drata, Glean, Gong, Gusto,
+  # Hightouch, Intercom, Palantir, PostHog, Postman, Retool, Rippling, Snyk, Weights & Biases, dbt Labs.
+
+  - type: ashby
+    name: abridge
+    board: abridge
+    company: Abridge
+
+  - type: greenhouse
+    name: airtable
+    board_token: airtable
+    company: Airtable
+
+  - type: greenhouse
+    name: algolia
+    board_token: algolia
+    company: Algolia
+
+  - type: ashby
+    name: amplitude
+    board: amplitude
+    company: Amplitude
+
+  - type: greenhouse
+    name: asana
+    board_token: asana
+    company: Asana
+
+  - type: ashby
+    name: benchling
+    board: benchling
+    company: Benchling
+
+  - type: greenhouse
+    name: braze
+    board_token: braze
+    company: Braze
+
+  - type: greenhouse
+    name: brex
+    board_token: brex
+    company: Brex
+
+  - type: greenhouse
+    name: checkr
+    board_token: checkr
+    company: Checkr
+
+  - type: ashby
+    name: clerk
+    board: clerk
+    company: Clerk
+
+  - type: greenhouse
+    name: cloudflare
+    board_token: cloudflare
+    company: Cloudflare
+
+  - type: greenhouse
+    name: cockroach-labs
+    board_token: cockroachlabs
+    company: Cockroach Labs
+
+  - type: greenhouse
+    name: contentful
+    board_token: contentful
+    company: Contentful
+
+  - type: greenhouse
+    name: databricks
+    board_token: databricks
+    company: Databricks
+
+  - type: greenhouse
+    name: datadog
+    board_token: datadog
+    company: Datadog
+
+  - type: greenhouse
+    name: dropbox
+    board_token: dropbox
+    company: Dropbox
+
+  - type: greenhouse
+    name: elastic
+    board_token: elastic
+    company: Elastic
+
+  - type: greenhouse
+    name: figma
+    board_token: figma
+    company: Figma
+
+  - type: greenhouse
+    name: fivetran
+    board_token: fivetran
+    company: Fivetran
+
+  - type: greenhouse
+    name: gitlab
+    board_token: gitlab
+    company: GitLab
+
+  - type: greenhouse
+    name: grafana-labs
+    board_token: grafanalabs
+    company: Grafana Labs
+
+  - type: ashby
+    name: hebbia
+    board: hebbia-ai
+    company: Hebbia
+
+  - type: ashby
+    name: ironclad
+    board: ironcladhq
+    company: Ironclad
+
+  - type: greenhouse
+    name: launchdarkly
+    board_token: launchdarkly
+    company: LaunchDarkly
+
+  - type: greenhouse
+    name: mercury
+    board_token: mercury
+    company: Mercury
+
+  - type: ashby
+    name: mistral-ai
+    board: mistral.ai
+    company: Mistral AI
+
+  - type: greenhouse
+    name: mongodb
+    board_token: mongodb
+    company: MongoDB
+
+  - type: greenhouse
+    name: netlify
+    board_token: netlify
+    company: Netlify
+
+  - type: ashby
+    name: notion
+    board: notion
+    company: Notion
+
+  - type: greenhouse
+    name: okta
+    board_token: okta
+    company: Okta
+
+  - type: ashby
+    name: openai
+    board: openai
+    company: OpenAI
+
+  - type: greenhouse
+    name: pagerduty
+    board_token: pagerduty
+    company: PagerDuty
+
+  - type: ashby
+    name: plaid
+    board: plaid
+    company: Plaid
+
+  - type: ashby
+    name: ramp
+    board: ramp
+    company: Ramp
+
+  - type: ashby
+    name: render
+    board: render
+    company: Render
+
+  - type: ashby
+    name: runway
+    board: runway-ml
+    company: Runway
+
+  - type: greenhouse
+    name: samsara
+    board_token: samsara
+    company: Samsara
+
+  - type: ashby
+    name: sentry
+    board: sentry
+    company: Sentry
+
+  - type: greenhouse
+    name: sourcegraph
+    board_token: sourcegraph91
+    company: Sourcegraph
+
+  - type: greenhouse
+    name: stripe
+    board_token: stripe
+    company: Stripe
+
+  - type: greenhouse
+    name: twilio
+    board_token: twilio
+    company: Twilio
+
+  - type: ashby
+    name: vanta
+    board: vanta
+    company: Vanta
+
+  - type: ashby
+    name: webflow
+    board: webflow
+    company: Webflow
+
+  - type: ashby
+    name: workos
+    board: workos
+    company: WorkOS
+
+  - type: ashby
+    name: zapier
+    board: zapier
+    company: Zapier
